@@ -16,15 +16,40 @@
       "url": "https://penangfoodie.com/feed/"
     },
     {
-      "name": "Lyana Ishak \u00b7 Penang food leads",
+      "name": "Lyana Ishak · Penang food leads",
       "city": "Penang",
       "url": "https://www.lyanaishak.my/feeds/posts/default?alt=rss"
+    },
+    {
+      "name": "Eatbook · Johor Bahru",
+      "city": "Johor Bahru",
+      "url": "https://eatbook.sg/category/johor-bahru/feed/"
     }
   ],
   "muis_queries": [
     "ramen",
     "buffet",
-    "chicken"
+    "chicken",
+    "McDonald",
+    "KFC",
+    "Burger King",
+    "Texas Chicken",
+    "Popeyes",
+    "Long John Silver",
+    "Subway",
+    "Jollibee",
+    "4Fingers",
+    "Jinjja",
+    "Chic-A-Boo",
+    "Wingstop",
+    "Arnold",
+    "Marrybrown",
+    "Domino",
+    "Pizza Hut",
+    "Canadian Pizza",
+    "Pezzo",
+    "NeNe Chicken",
+    "Fried Chicken Master"
   ],
   "cache_hours": 24
 }

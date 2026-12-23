@@ -102,9 +102,9 @@ func run() error {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "refresh-menus", "probe":
+	case "serve", "refresh", "render", "import-evidence", "import-seed", "refresh-menus", "refresh-fast-food", "probe":
 	default:
-		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, refresh-menus or probe", command)
+		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, refresh-menus, refresh-fast-food or probe", command)
 	}
 	if flags.NArg() > 0 {
 		return errors.New("unexpected positional arguments")
@@ -120,7 +120,7 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "probe" || command == "refresh-menus" {
+	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" {
 		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
 		defer stop()
 		ctx = bounded
@@ -143,12 +143,17 @@ func run() error {
 			return e
 		}
 		return render(ctx, s, *root, *out)
-	case "refresh-menus":
+	case "refresh-menus", "refresh-fast-food":
 		c, e := readConfig(filepath.Join(*root, "sources.json"))
 		if e != nil {
 			return e
 		}
-		if e = refreshMenus(ctx, s, *root, c.Hours); e != nil {
+		if command == "refresh-fast-food" {
+			e = refreshFastFood(ctx, s, *root, c.Hours)
+		} else {
+			e = refreshMenus(ctx, s, *root, c.Hours)
+		}
+		if e != nil {
 			return e
 		}
 		return render(ctx, s, *root, *out)
@@ -164,6 +169,9 @@ func run() error {
 			return e
 		}
 		if e = refreshMenus(ctx, s, *root, c.Hours); e != nil {
+			return e
+		}
+		if e = refreshFastFood(ctx, s, *root, c.Hours); e != nil {
 			return e
 		}
 		return render(ctx, s, *root, *out)

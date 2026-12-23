@@ -16,4 +16,12 @@ nodes.sort.value='discovery';vm.runInContext('render()',context);assert.equal(or
 nodes.search.value='truffle';vm.runInContext('render()',context);assert.deepEqual(order(),['Z Newer']);assert.match(nodes.cards.innerHTML,/Truffle Mushroom Ramen/);assert.match(nodes.cards.innerHTML,/1 matching/);
 nodes.search.value='';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.deepEqual(order(),['Z Newer']);
 nodes.menuOnly.checked=false;nodes.sort.value='opening';vm.runInContext('render()',context);assert.match(nodes.context.textContent,/unknown opening dates/);
-console.log('Dashboard menu search, menu filter and date sorting passed.');
+const product={item:'Maple BBQ Burger',cities:['Singapore'],availability:'Availability needs checking',start:'2026-11-26',reason:'Limited run',references:[{url:'https://example.com/one',date:'2026-12-23'},{url:'https://example.com/two',date:'2026-12-23'}]};
+vm.runInContext('DATA.seasonal='+JSON.stringify([{chain_id:'mcdonalds',chain:"McDonald's",market:'Singapore',cities:['Singapore'],items:[product]},{chain_id:'mcdonalds',chain:"McDonald's",market:'Malaysia',cities:['Johor Bahru','Penang'],items:[{...product,item:'Choco McGriddles',cities:['Johor Bahru','Penang']}]}])+';',context);
+nodes.view.value='seasonal';nodes.city.value='Singapore';vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Maple BBQ Burger/);assert.match(nodes.cards.innerHTML,/example.com\/one/);assert.match(nodes.cards.innerHTML,/example.com\/two/);
+nodes.city.value='Johor Bahru';vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Choco McGriddles/);assert.doesNotMatch(nodes.cards.innerHTML,/Maple BBQ Burger/);
+const profile={chain_id:'mcdonalds',name:"McDonald's",market:'Singapore',cities:['Singapore'],url:'https://example.com',status:'MUIS outlet observations',references:[],outlets:[],announcements:[],collection_status:'ERROR',collection_detail:'Manual check needed'};
+vm.runInContext('DATA.fast_food='+JSON.stringify([profile,{...profile,market:'Malaysia',cities:['Johor Bahru','Penang']}])+';',context);
+nodes.view.value='fastfood';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Malaysia/);assert.match(nodes.cards.innerHTML,/Manual check needed/);
+assert.match(html,/<option>Johor Bahru<\/option>/);
+console.log('Dashboard search, menus, sorting, Johor Bahru and grouped fast food passed.');

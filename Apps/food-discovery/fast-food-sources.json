@@ -1,0 +1,705 @@
+[
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "McDonald",
+      "McDonalds"
+    ],
+    "url": "https://www.mcdonalds.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.youtube.com/watch?v=ZyLxPNJow3s",
+        "label": "MUIS feature on McDonald’s halal certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "kfc",
+    "name": "KFC",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "KFC",
+      "Kentucky Fried Chicken"
+    ],
+    "url": "https://www.kfc.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.visitsingapore.com/content/dam/desktop/global/tourism-editorials/mv2_main_en_compressed.pdf",
+        "label": "Singapore tourism halal dining guide; confirm current outlet certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "burger-king",
+    "name": "Burger King",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.burgerking.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.visitsingapore.com/content/dam/desktop/global/tourism-editorials/mv2_main_en_compressed.pdf",
+        "label": "Singapore tourism halal dining guide; confirm current outlet certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "texas-chicken",
+    "name": "Texas Chicken",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://sg.texaschicken.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.visitsingapore.com/content/dam/desktop/global/tourism-editorials/mv2_main_en_compressed.pdf",
+        "label": "Singapore tourism halal dining guide; confirm current outlet certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "popeyes",
+    "name": "Popeyes",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.popeyes.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.visitsingapore.com/content/dam/desktop/global/tourism-editorials/mv2_main_en_compressed.pdf",
+        "label": "Singapore tourism halal dining guide; confirm current outlet certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "long-john-silvers",
+    "name": "Long John Silver's",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Long John Silver"
+    ],
+    "url": "https://www.longjohnsilvers.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.visitsingapore.com/content/dam/desktop/global/tourism-editorials/mv2_main_en_compressed.pdf",
+        "label": "Singapore tourism halal dining guide; confirm current outlet certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "subway",
+    "name": "Subway",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.subwayisfresh.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.capitaland.com/sg/en/shop/malls/stores/subway.html",
+        "label": "Mall operator lists certified outlets; renewal is outlet-specific",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "jollibee",
+    "name": "Jollibee",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.jollibee.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.vivocity.com.sg/stores/jollibee-3/",
+        "label": "Mall operator marks the VivoCity outlet halal-certified",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "4fingers",
+    "name": "4Fingers",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "4FINGERS CRISPY CHICKEN"
+    ],
+    "url": "https://www.4fingers.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://safra.sg/promotions/4FingersCrispyChicken",
+        "label": "Partner describes MUIS halal requirements",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "jinjja",
+    "name": "Jinjja Chicken",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.jinjjachicken.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.jinjjachicken.com/about-us",
+        "label": "Operator states its outlets are halal-certified",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "chic-a-boo",
+    "name": "Chic-A-Boo",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Chic A Boo"
+    ],
+    "url": "https://www.astons.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.astons.com.sg/wp-content/uploads/ASTONS-20th-Anniversary-2025-Press-Release_V4.pdf",
+        "label": "Operator describes brand as halal-certified in a 2025 release",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "wingstop",
+    "name": "Wingstop",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.wingstop.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.halal-navi.com/blog/en/is-it-halal-in-singapore-wingstop-jollibee-ya-kun-genki-sushi-2026/",
+        "label": "Publisher reports matched MUIS outlet records in December 2026",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "arnolds",
+    "name": "Arnold's Fried Chicken",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Arnold",
+      "Arnold's"
+    ],
+    "url": "https://arnoldsfriedchicken.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://arnoldsfriedchicken.com/arnolds-story/",
+        "label": "Operator describes its history as a halal eatery",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "marrybrown",
+    "name": "Marrybrown",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://marrybrown.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://marrybrown.com/corporate/",
+        "label": "Operator describes its halal fast-food business, including Singapore",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "dominos",
+    "name": "Domino's Pizza",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Dominos"
+    ],
+    "url": "https://www.dominos.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Historical MUIS listing; current outlet check pending",
+    "references": [
+      {
+        "url": "https://www.muis.gov.sg/-/media/Files/Halal/Documents/EE-List---16-Oct-18.pdf",
+        "label": "Historical 2018 MUIS directory; not current certification evidence",
+        "date": "2026-12-23T12:26:32+00:00"
+      }
+    ]
+  },
+  {
+    "id": "pizza-hut",
+    "name": "Pizza Hut",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.pizzahut.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.capitaland.com/sg/en/shop/malls/stores/pizza-hut.html",
+        "label": "Mall operator identifies halal-certified outlets; check current certificate",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "canadian-pizza",
+    "name": "Canadian Pizza",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Canadian 2 For 1 Pizza",
+      "Canadian 2 For 1"
+    ],
+    "url": "https://www.canadian-pizza.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.chope.co/singapore-restaurants/restaurant/canadian-pizza-yishun-sg",
+        "label": "Reservation directory marks the Yishun outlet halal-certified",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "pezzo",
+    "name": "Pezzo",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.pezzo.com.sg/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.capitaland.com/sg/en/shop/malls/stores/pezzo.html",
+        "label": "Mall operator lists certified outlets, subject to renewal",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [
+      "McDonald",
+      "McDonalds"
+    ],
+    "url": "https://www.mcdonalds.com.my/promotion",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.mcdonalds.com.my/halal",
+        "label": "Operator describes its JAKIM halal policy",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "kfc",
+    "name": "KFC",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [
+      "Kentucky Fried Chicken"
+    ],
+    "url": "https://kfc.com.my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://kfc.com.my/jaminan",
+        "label": "Operator halal assurance page",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "burger-king",
+    "name": "Burger King",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.burgerking.com.my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.sunwaypyramid.com/directory/burger-king",
+        "label": "Mall operator labels its Burger King outlet halal",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "texas-chicken",
+    "name": "Texas Chicken",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://malaysia.texaschicken.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://malaysia.texaschicken.com/faq",
+        "label": "Operator halal FAQ; check the chosen outlet",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "marrybrown",
+    "name": "Marrybrown",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://marrybrown.com/promotion/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://marrybrown.com/corporate/halal/",
+        "label": "Operator describes JAKIM certification and assurance",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "aw",
+    "name": "A&W",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.muiglobal.com/business-operations/food/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.ioicitymall.com.my/cn/about-tenant?pid=1360",
+        "label": "Mall operator describes A&W Malaysia halal certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "subway",
+    "name": "Subway",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.subway.com/en-my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://subway.com.hk/subway_franchise/hk-en/fresh-hub/index.html",
+        "label": "Brand franchise site describes Malaysian restaurant halal certification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "jollibee",
+    "name": "Jollibee",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://jollibee-malaysia.squarespace.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Outlet-specific certification; others pending",
+    "references": [
+      {
+        "url": "https://jollibee-malaysia.squarespace.com/faqs",
+        "label": "Operator reports IOI City Mall certified; other branches need verification",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "4fingers",
+    "name": "4Fingers",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.4fingers.com.my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.4fingers.com.my/about-us/",
+        "label": "Operator halal policy; certification remains outlet-specific",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "pizza-hut",
+    "name": "Pizza Hut",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.pizzahut.com.my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.pizzahut.com.my/c/halal-policy",
+        "label": "Operator halal policy",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "dominos",
+    "name": "Domino's Pizza",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [
+      "Dominos"
+    ],
+    "url": "https://www.dominos.com.my/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.dominos.com.my/top-chicken-pizzas-malaysia/",
+        "label": "Operator states its pizzas are halal-certified",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "sugarbun",
+    "name": "SugarBun",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.sugarbun.com/",
+    "checked": "2026-12-23T12:19:48+00:00",
+    "halal_status": "Local outlet certification pending",
+    "references": [
+      {
+        "url": "https://halalketak.com/brands/sugarbun/",
+        "label": "Publisher reports certified Sarawak outlets; target-city certificates need checking",
+        "date": "2026-12-23T12:19:48+00:00"
+      }
+    ]
+  },
+  {
+    "id": "nene-chicken",
+    "name": "NeNe Chicken",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "NeNeChicken"
+    ],
+    "url": "https://www.nenechicken.com.sg/",
+    "checked": "2026-12-23T12:26:32+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.capitaland.com/sg/en/shop/malls/stores/nene-chicken.html",
+        "label": "Mall operator identifies certified outlets, subject to renewal",
+        "date": "2026-12-23T12:26:32+00:00"
+      }
+    ]
+  },
+  {
+    "id": "fried-chicken-master",
+    "name": "Fried Chicken Master",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.chickenmaster.com.sg/",
+    "checked": "2026-12-23T12:26:32+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.northpointcity.com.sg/stores/fried-chicken-master",
+        "label": "Mall operator reports MUIS certification for its outlet",
+        "date": "2026-12-23T12:26:32+00:00"
+      }
+    ]
+  },
+  {
+    "id": "kyochon",
+    "name": "KyoChon",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://kyochon.com.my/",
+    "checked": "2026-12-23T12:26:32+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://kyochon.com.my/halal/",
+        "label": "Operator describes outlet-specific JAKIM certificates",
+        "date": "2026-12-23T12:26:32+00:00"
+      }
+    ]
+  },
+  {
+    "id": "jinjja",
+    "name": "Jinjja Chicken",
+    "market": "Malaysia",
+    "cities": [
+      "Kuala Lumpur",
+      "Penang",
+      "Johor Bahru"
+    ],
+    "aliases": [],
+    "url": "https://www.jinjjachicken.com/",
+    "checked": "2026-12-23T12:26:32+00:00",
+    "halal_status": "Attributed halal evidence; check outlet",
+    "references": [
+      {
+        "url": "https://www.jinjjachicken.com/about-us",
+        "label": "Operator describes halal outlets in Singapore, Malaysia and Indonesia",
+        "date": "2026-12-23T12:26:32+00:00"
+      }
+    ]
+  }
+]

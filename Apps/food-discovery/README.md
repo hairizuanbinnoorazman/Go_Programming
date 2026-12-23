@@ -1,6 +1,6 @@
 # Food discovery in Go
 
-A Go recreation of the Singapore, Kuala Lumpur and Penang food discovery tool. It preserves RSS/Atom ingestion, conditional caching, MUIS watchlist searches, evidence imports, restaurant curation, chain exclusions, seasonal products, source health, offline HTML, and JSON exports. Menu dish search, sourced opening-date sorting and Google Maps links are included. No AI calls or food API keys are used.
+A Go food discovery tool covering Singapore, Kuala Lumpur, Penang and Johor Bahru. It preserves RSS/Atom ingestion, conditional caching, MUIS watchlist searches, evidence imports, restaurant curation, chain exclusions, seasonal products, source health, offline HTML, and JSON exports. Menu dish search, sourced opening-date sorting and Google Maps links are included. No AI calls or food API keys are used.
 
 The database is **Firestore Native**, accessed by the Go server using Application Default Credentials. Cloud Run has zero minimum instances. There is no provisioned SQL server. Cloud Scheduler triggers the refresh job every Sunday at 08:00 Asia/Singapore; no container runs continuously for scheduling. Firestore storage, reads and writes, container image storage, and builds can incur charges. Opening the dashboard can start a cold instance.
 
@@ -41,6 +41,7 @@ The emulator is for testing; its records are not durable. Unset `FIRESTORE_EMULA
 ```sh
 go run . refresh
 go run . refresh-menus
+go run . refresh-fast-food
 go run . render --out=output
 go run . import-evidence --file=evidence.json
 go run . import-seed --file=seed.json
@@ -120,7 +121,28 @@ The script reads project, region, service and hostname from environment variable
 
 ## Data and behavior
 
+### Fast-food coverage and source merging
+
+Eatbook's main feed remains configured. Its verified Johor Bahru category feed adds city-specific leads at `https://eatbook.sg/category/johor-bahru/feed/`. Feeds supply research leads; they do not automatically create restaurant cards or establish halal suitability.
+
+`fast-food-sources.json` tracks 20 Singapore and 14 Malaysian chain records, with explicit aliases, official websites and attributed halal references. The **Fast-food chains** list combines each chain's sources and MUIS outlet observations into one record per market. Malaysia's target cities are KL, Penang and Johor Bahru; these are areas to check, not a claim that every chain operates in every city. Pending and historical certification evidence is labelled. Individual outlet certificates still need current verification. This watchlist is not an exhaustive halal register.
+
+The Singapore MUIS watchlist now searches the tracked chain names as well as the original food keywords. The directory can return partial results; returned outlets remain separate within each chain card. Malaysian outlets are not inferred from Singapore certification.
+
+`refresh` checks each chain website, respecting robots.txt, using the existing cache and an eight-second budget per source. It collects text/image-alt announcement links as review leads and combines them with matching publisher feed articles. Failures retain prior links and appear in source health. Access challenges, JavaScript-only pages, image-only advertising, apps and social posts may require manual review. A successful page check does not mean its full menu or all offers were collected. The isolated command is `go run . refresh-fast-food`.
+
+**Seasonal fast food** groups products by chain and market, merging duplicate item reports into multiple references on one product. Different products remain listed inside that single chain card, and the city filter respects each product's scope. `seasonal.json` now includes Singapore's Maple BBQ burgers, KFC's dated Doom menu, and Malaysia's limited-run Choco McGriddles. Unpublished closing dates remain unknown. Generic discounts, merchandise and new permanent menu items do not qualify by themselves. Announcement leads require review before being added to this file.
+
+Optional read-only live website verification, without Firestore writes:
+
+```sh
+FOOD_LIVE_SOURCE_CHECK=1 FOOD_SOURCE_REPORT=/tmp/fast-food-report.json go test -run '^TestLiveFastFoodSources$' -v -count=1
+```
+
+These source and template changes take effect in the deployed service after a new deployment; local edits do not update the running container.
+
 - `sources.json`: feed URLs, cities, MUIS keyword watchlist and 24-hour cache TTL.
+- `fast-food-sources.json`: chain/market identities, aliases, official websites and attributed halal references.
 - `restaurants.json`: explicit restaurant mappings and references; `fast_food` overrides the chain-name heuristic.
 - `menu-sources.json`: official menu URLs, exact restaurant names/aliases, extraction selectors and pagination limits.
 - `openings.json`: sourced, outlet-specific opening dates.

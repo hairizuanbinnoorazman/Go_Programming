@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var fastFood = regexp.MustCompile(`(?i)\b(?:KFC|Kentucky Fried Chicken|McDonald'?s?|Burger King|4Fingers|Jinjja|Chic[- ]?A[- ]?Boo|Popeyes|Texas Chicken|Subway|MOS Burger|Long John Silver|A&W|Wendy'?s?|Marrybrown|Domino'?s?|Pizza Hut|Jollibee|Five Guys|Shake Shack|Wingstop|Fried Chicken Master)\b`)
+var fastFood = regexp.MustCompile(`(?i)\b(?:KFC|Kentucky Fried Chicken|McDonald'?s?|Burger King|4Fingers|Jinjja|Chic[- ]?A[- ]?Boo|Popeyes|Texas Chicken|Subway|MOS Burger|Long John Silver|A&W|Wendy'?s?|Marrybrown|Domino'?s?|Pizza Hut|Jollibee|Five Guys|Shake Shack|Wingstop|NeNe ?Chicken|KyoChon|Arnold'?s?|Canadian (?:2 For 1 )?Pizza|Pezzo|Fried Chicken Master)\b`)
 var kinds = map[string]bool{"official_directory": true, "operator_statement": true, "muslim_owned_claim": true, "publisher_recommendation": true, "personal_acceptance": true}
 
 func readRows(path string) ([]Row, error) {
@@ -34,7 +34,7 @@ func validateEvidence(r Row) error {
 		return errors.New("unknown evidence kind")
 	}
 	switch str(r, "city") {
-	case "Singapore", "Kuala Lumpur", "Penang":
+	case "Singapore", "Kuala Lumpur", "Penang", "Johor Bahru":
 	default:
 		return errors.New("unknown city")
 	}
@@ -194,7 +194,21 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	attachMapLinks(filtered)
 	sortRestaurants(filtered, "opening")
 	data["restaurants"] = filtered
-	data["seasonal"] = seasonal
+	data["seasonal"] = groupSeasonal(seasonal)
+	sources, e := readFastFoodSources(root)
+	if e != nil {
+		return nil, e
+	}
+	chains := fastFoodRecords(sources, data["outlets"].([]Row), data["health"].([]Row), data["leads"].([]Row))
+	for _, chain := range chains {
+		chain["seasonal_items"] = []Row{}
+		for _, group := range data["seasonal"].([]Row) {
+			if str(chain, "chain_id") == str(group, "chain_id") && str(chain, "market") == str(group, "market") {
+				chain["seasonal_items"] = group["items"]
+			}
+		}
+	}
+	data["fast_food"] = chains
 	data["pending_articles"] = len(data["leads"].([]Row))
 	data["generated"] = now()
 	return data, nil

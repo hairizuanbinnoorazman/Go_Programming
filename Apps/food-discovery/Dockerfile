@@ -9,7 +9,7 @@ RUN go build -trimpath -ldflags="-s -w" -o /food-discovery .
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app
 COPY --from=build /food-discovery /app/food-discovery
-COPY template.html sources.json restaurants.json seasonal.json evidence.json seed.json menu-sources.json openings.json ./
+COPY template.html sources.json restaurants.json seasonal.json evidence.json seed.json menu-sources.json openings.json fast-food-sources.json ./
 ENV PORT=8080
 EXPOSE 8080
 ENTRYPOINT ["/app/food-discovery"]
