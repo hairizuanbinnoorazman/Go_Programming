@@ -1,0 +1,193 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestMenuItemsAndPrices(t *testing.T) {
+	source := MenuSource{ItemSelector: ".dish", NameSelector: ".name", PriceSelector: ".price", RequirePrice: true}
+	body := `<div class="dish"><span class="name">Chicken &amp; Mushroom <br>Ramen</span><span class="price">SGD 14.90</span></div><div class="dish"><span class="name">Opening hours</span></div><div class="dish"><span class="name">Chicken &amp; Mushroom Ramen</span><span class="price">$14.90</span></div><a class="next" href="https://other.example/menu">Next</a>`
+	source.URL = "https://example.com/menu/"
+	source.NextSelector = ".next"
+	rows, next, e := parseMenuPage([]byte(body), source, source.URL)
+	if e != nil || len(rows) != 1 || next != "" {
+		t.Fatal(rows, next, e)
+	}
+	if rows[0]["name"] != "Chicken & Mushroom Ramen" || rows[0]["price"] != "SGD 14.90" {
+		t.Fatal(rows)
+	}
+}
+func TestChainMenuSharingAndBranchOverride(t *testing.T) {
+	rs := []Row{{"name": "  Woke  Ramen ", "address": "A"}, {"name": "WOKE RAMEN", "address": "B"}, {"name": "Different Ramen", "address": "C"}}
+	menus := []Row{{"names": []string{"WOKE RAMEN"}, "items": []Row{{"name": "Chain ramen"}}}, {"names": []string{"woke ramen"}, "branch": "B", "items": []Row{{"name": "Branch special"}}}}
+	attachMenus(rs, menus)
+	if asRows(rs[0]["menu_items"])[0]["name"] != "Chain ramen" {
+		t.Fatal(rs[0])
+	}
+	if asRows(rs[1]["menu_items"])[0]["name"] != "Branch special" {
+		t.Fatal(rs[1])
+	}
+	if len(asRows(rs[2]["menu_items"])) != 0 {
+		t.Fatal("menu assigned to unrelated brand")
+	}
+}
+func TestOpeningSortAndValidation(t *testing.T) {
+	rs := []Row{{"name": "Unknown newer discovery", "first_seen": "2026-12-20"}, {"name": "Older opening", "opening_date": "2025-01-01"}, {"name": "Newest opening", "opening_date": "2026-12-01"}, {"name": "Unknown old discovery", "first_seen": "2026-01-01"}}
+	sortRestaurants(rs, "opening")
+	if rs[0]["name"] != "Newest opening" || rs[1]["name"] != "Older opening" || rs[2]["name"] != "Unknown newer discovery" {
+		t.Fatal(rs)
+	}
+	sortRestaurants(rs, "discovery")
+	if rs[0]["name"] != "Unknown newer discovery" {
+		t.Fatal(rs)
+	}
+	if validateOpening(Row{"name": "Test", "opening_date": "2026-01-01"}) == nil {
+		t.Fatal("unsourced opening accepted")
+	}
+	if e := validateOpening(Row{"name": "Test", "opening_date": "2026-01-01", "opening_url": "https://example.com/opening"}); e != nil {
+		t.Fatal(e)
+	}
+}
+func TestMenuRefreshRobotsPaginationAndFailureRetention(t *testing.T) {
+	ctx := context.Background()
+	m := newMemory()
+	requests := map[string]int{}
+	fail := false
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests[r.URL.Path]++
+		switch r.URL.Path {
+		case "/robots.txt":
+			_, _ = w.Write([]byte("User-agent: *\nDisallow: /private\n"))
+		case "/menu/":
+			if fail {
+				http.Error(w, "unavailable", 503)
+				return
+			}
+			_, _ = w.Write([]byte(`<div class="dish"><h3>Truffle Ramen</h3></div><a rel="next" href="/menu/2">Next</a>`))
+		case "/menu/2":
+			_, _ = w.Write([]byte(`<div class="dish"><h3>Chicken Gyoza</h3></div>`))
+		case "/private/":
+			t.Error("disallowed menu fetched")
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	root := t.TempDir()
+	sources := []MenuSource{{ID: "test", Names: []string{"Test Ramen"}, URL: srv.URL + "/menu/", ItemSelector: ".dish", NameSelector: "h3", NextSelector: "a[rel=next]", MaxPages: 3}}
+	b, _ := json.Marshal(sources)
+	_ = os.WriteFile(filepath.Join(root, "menu-sources.json"), b, 0600)
+	if e := refreshMenus(ctx, m, root, 24); e != nil {
+		t.Fatal(e)
+	}
+	saved, e := m.Get(ctx, "menus", "test")
+	if e != nil || len(asRows(saved["items"])) != 2 {
+		t.Fatal(saved, e)
+	}
+	before := requests["/menu/"]
+	if e = refreshMenus(ctx, m, root, 24); e != nil {
+		t.Fatal(e)
+	}
+	if requests["/menu/"] != before {
+		t.Fatal("fresh menu fetched again")
+	}
+	fail = true
+	if e = refreshMenus(ctx, m, root, 0); e != nil {
+		t.Fatal(e)
+	}
+	saved, _ = m.Get(ctx, "menus", "test")
+	h, _ := m.Get(ctx, "health", "Menu · Test Ramen")
+	if len(asRows(saved["items"])) != 2 || h["status"] != "ERROR" {
+		t.Fatal("previous successful menu not retained", saved, h)
+	}
+	f := newFetcher(m, 24)
+	if e = menuRobots(ctx, f, srv.URL+"/private/"); e == nil {
+		t.Fatal("robots prohibition ignored")
+	}
+}
+func TestMenuPaginationIsBounded(t *testing.T) {
+	source := MenuSource{ID: "test", Names: []string{"Test"}, URL: "https://example.com/menu/", ItemSelector: ".dish", NameSelector: "h3", NextSelector: "a[rel=next]", MaxPages: 1}
+	m := newMemory()
+	ctx := context.Background()
+	stamp := now()
+	if e := saveCache(ctx, m, "https://example.com/robots.txt", []byte("User-agent: *\nAllow: /"), "", "", stamp); e != nil {
+		t.Fatal(e)
+	}
+	if e := saveCache(ctx, m, source.URL, []byte(`<div class="dish"><h3>First dish</h3></div><a rel="next" href="/menu/2">Next</a>`), "", "", stamp); e != nil {
+		t.Fatal(e)
+	}
+	result, e := collectMenu(ctx, newFetcher(m, 24), source)
+	if e != nil || result["partial"] != true || len(result["items"].([]Row)) != 1 {
+		t.Fatal(result, e)
+	}
+}
+func TestConfiguredMenusAgainstFetchedPages(t *testing.T) {
+	root := os.Getenv("MENU_FIXTURE_DIR")
+	if root == "" {
+		t.Skip("set MENU_FIXTURE_DIR for downloaded official-page smoke tests")
+	}
+	sources, e := readMenuSources(".")
+	if e != nil {
+		t.Fatal(e)
+	}
+	files := map[string]string{"woke-ramen": "woke-menu.html", "the-ramen-stall": "ramen.html", "phat-bee": "phat.html"}
+	for _, source := range sources {
+		b, e := os.ReadFile(filepath.Join(root, files[source.ID]))
+		if e != nil {
+			t.Fatal(e)
+		}
+		rows, next, e := parseMenuPage(b, source, source.URL)
+		if e != nil || len(rows) < 10 {
+			t.Fatal(source.ID, len(rows), e)
+		}
+		t.Logf("%s: %d dishes; pagination=%t", source.ID, len(rows), next != "")
+		if source.ID == "woke-ramen" {
+			found := false
+			for _, r := range rows {
+				if strings.Contains(str(r, "name"), "Chicken Katsu Collagen") {
+					found = true
+					if r["price"] != "$14.90" {
+						t.Fatal(r)
+					}
+				}
+			}
+			if !found {
+				t.Fatal("missing known WOKE dish")
+			}
+		}
+	}
+}
+
+func TestOpeningDateIsOutletSpecific(t *testing.T) {
+	rs := []Row{{"name": "WOKE RAMEN", "city": "Singapore", "address": "1 SENGKANG SQUARE #03-13 COMPASS ONE 545078"}, {"name": "WOKE RAMEN", "city": "Singapore", "address": "80 AIRPORT BOULEVARD #03-19 CHANGI AIRPORT TERMINAL 1, RIGHT PART OF 819642"}}
+	if e := attachOpenings(rs, "."); e != nil {
+		t.Fatal(e)
+	}
+	if rs[0]["opening_date"] != "2024-04-01" || str(rs[1], "opening_date") != "" {
+		t.Fatal("opening date leaked across chain branches", rs)
+	}
+}
+
+func TestMapLinksUseOutletAddressAndEncodeParameters(t *testing.T) {
+	rows := []Row{{"name": "A&B Ramen", "city": "Singapore", "address": "1 Sengkang Square #03-13"}, {"name": "DIN", "city": "Kuala Lumpur", "address": "Brand variant only; confirm the specific outlet"}}
+	attachMapLinks(rows)
+	u, e := url.Parse(str(rows[0], "maps_url"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if u.Host != "www.google.com" || u.Query().Get("api") != "1" || u.Query().Get("query") != "A&B Ramen, 1 Sengkang Square #03-13, Singapore" {
+		t.Fatal(u)
+	}
+	u, _ = url.Parse(str(rows[1], "maps_url"))
+	if u.Query().Get("query") != "DIN, Kuala Lumpur" || rows[1]["address_known"] != false {
+		t.Fatal(rows[1])
+	}
+}

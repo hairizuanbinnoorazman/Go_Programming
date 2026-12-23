@@ -1,0 +1,30 @@
+{
+  "feeds": [
+    {
+      "name": "Eatbook",
+      "city": "Singapore",
+      "url": "https://eatbook.sg/feed/"
+    },
+    {
+      "name": "KL Foodie",
+      "city": "Kuala Lumpur",
+      "url": "https://klfoodie.com/feed/"
+    },
+    {
+      "name": "Penang Foodie",
+      "city": "Penang",
+      "url": "https://penangfoodie.com/feed/"
+    },
+    {
+      "name": "Lyana Ishak \u00b7 Penang food leads",
+      "city": "Penang",
+      "url": "https://www.lyanaishak.my/feeds/posts/default?alt=rss"
+    }
+  ],
+  "muis_queries": [
+    "ramen",
+    "buffet",
+    "chicken"
+  ],
+  "cache_hours": 24
+}

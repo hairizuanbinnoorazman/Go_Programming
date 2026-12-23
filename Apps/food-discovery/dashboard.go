@@ -1,0 +1,233 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+)
+
+var fastFood = regexp.MustCompile(`(?i)\b(?:KFC|Kentucky Fried Chicken|McDonald'?s?|Burger King|4Fingers|Jinjja|Chic[- ]?A[- ]?Boo|Popeyes|Texas Chicken|Subway|MOS Burger|Long John Silver|A&W|Wendy'?s?|Marrybrown|Domino'?s?|Pizza Hut|Jollibee|Five Guys|Shake Shack|Wingstop|Fried Chicken Master)\b`)
+var kinds = map[string]bool{"official_directory": true, "operator_statement": true, "muslim_owned_claim": true, "publisher_recommendation": true, "personal_acceptance": true}
+
+func readRows(path string) ([]Row, error) {
+	b, e := os.ReadFile(path)
+	if e != nil {
+		return nil, e
+	}
+	var rows []Row
+	e = json.Unmarshal(b, &rows)
+	return rows, e
+}
+func validateEvidence(r Row) error {
+	for _, k := range []string{"name", "branch", "city", "kind", "claim", "url", "checked"} {
+		if strings.TrimSpace(str(r, k)) == "" {
+			return fmt.Errorf("evidence missing %s", k)
+		}
+	}
+	if !kinds[str(r, "kind")] {
+		return errors.New("unknown evidence kind")
+	}
+	switch str(r, "city") {
+	case "Singapore", "Kuala Lumpur", "Penang":
+	default:
+		return errors.New("unknown city")
+	}
+	if _, e := safeURL(str(r, "url")); e != nil {
+		return e
+	}
+	_, e := parseTime(str(r, "checked"))
+	return e
+}
+func importEvidence(ctx context.Context, s Store, path string) error {
+	rows, e := readRows(path)
+	if e != nil {
+		return e
+	}
+	for _, r := range rows {
+		if e = validateEvidence(r); e != nil {
+			return e
+		}
+	}
+	old, e := s.List(ctx, "evidence")
+	if e != nil {
+		return e
+	}
+	seen := map[string]bool{}
+	signature := func(r Row) string { c := clone(r); delete(c, "id"); b, _ := json.Marshal(c); return id(string(b)) }
+	for _, r := range old {
+		seen[signature(r)] = true
+	}
+	for _, r := range rows {
+		k := signature(r)
+		if seen[k] {
+			continue
+		}
+		r["id"] = k
+		if e = s.Put(ctx, "evidence", k, r, true); e != nil {
+			return e
+		}
+		seen[k] = true
+	}
+	return nil
+}
+func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
+	today := at.In(time.FixedZone("SGT", 8*3600)).Format("2006-01-02")
+	output := []Row{}
+	for _, r := range rows {
+		for _, k := range []string{"chain", "item", "city", "market", "reason", "url", "checked", "evidence"} {
+			if str(r, k) == "" {
+				return nil, fmt.Errorf("seasonal record missing %s", k)
+			}
+		}
+		if str(r, "evidence") != "operator_announcement" && str(r, "evidence") != "publisher_report" {
+			return nil, errors.New("expected explicit seasonal product evidence")
+		}
+		if _, e := safeURL(str(r, "url")); e != nil {
+			return nil, e
+		}
+		if _, e := parseTime(str(r, "checked")); e != nil {
+			return nil, e
+		}
+		start, end := str(r, "start"), str(r, "end")
+		for _, date := range []string{start, end} {
+			if date != "" {
+				if _, e := time.Parse("2006-01-02", date); e != nil {
+					return nil, e
+				}
+			}
+		}
+		if start != "" && end != "" && end < start {
+			return nil, errors.New("seasonal end precedes start")
+		}
+		if end != "" && end < today {
+			continue
+		}
+		r = clone(r)
+		availability := "Availability needs checking"
+		if start > today {
+			availability = "Upcoming"
+		} else if start != "" && end != "" {
+			availability = "Within announced dates"
+		}
+		r["availability"] = availability
+		output = append(output, r)
+	}
+	return output, nil
+}
+func collect(ctx context.Context, s Store, root string) (Row, error) {
+	data := Row{}
+	for _, table := range []string{"leads", "outlets", "evidence", "health", "menus"} {
+		rows, e := s.List(ctx, table)
+		if e != nil {
+			return nil, e
+		}
+		data[table] = rows
+	}
+	restaurants, e := readRows(filepath.Join(root, "restaurants.json"))
+	if e != nil {
+		return nil, e
+	}
+	for _, r := range data["evidence"].([]Row) {
+		exists := false
+		for _, c := range restaurants {
+			if str(c, "name") == str(r, "name") && str(c, "city") == str(r, "city") {
+				exists = true
+				break
+			}
+		}
+		if exists {
+			continue
+		}
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["branch"], "reason": "Saved operator or personal evidence", "category": "Saved place", "status": strings.ReplaceAll(str(r, "kind"), "_", " "), "claim": r["claim"], "checked": r["checked"], "references": []Row{{"url": r["url"], "label": "Saved evidence", "date": r["checked"]}}})
+	}
+	for _, r := range data["outlets"].([]Row) {
+		if fastFood.MatchString(str(r, "name")) {
+			continue
+		}
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "reason": "Observed in a MUIS keyword search. This is a directory find, with no opening date established.", "category": "Directory find", "status": "MUIS directory observation", "claim": "Directory reference " + str(r, "number"), "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": "MUIS directory", "date": r["last_seen"]}}})
+	}
+	filtered := []Row{}
+	for _, r := range restaurants {
+		exclude, ok := r["fast_food"].(bool)
+		if !ok {
+			exclude = fastFood.MatchString(str(r, "name"))
+		}
+		if exclude {
+			continue
+		}
+		if _, ok := r["references"]; !ok {
+			return nil, errors.New("restaurant missing references")
+		}
+		refs, _ := json.Marshal(r["references"])
+		var references []Row
+		if e = json.Unmarshal(refs, &references); e != nil {
+			return nil, e
+		}
+		for _, ref := range references {
+			if _, e := safeURL(str(ref, "url")); e != nil {
+				return nil, e
+			}
+		}
+		if e = validateOpening(r); e != nil {
+			return nil, e
+		}
+		filtered = append(filtered, r)
+	}
+	rows, e := readRows(filepath.Join(root, "seasonal.json"))
+	if e != nil {
+		return nil, e
+	}
+	seasonal, e := seasonalRecords(rows, time.Now())
+	if e != nil {
+		return nil, e
+	}
+	if e = attachOpenings(filtered, root); e != nil {
+		return nil, e
+	}
+	attachMenus(filtered, data["menus"].([]Row))
+	attachMapLinks(filtered)
+	sortRestaurants(filtered, "opening")
+	data["restaurants"] = filtered
+	data["seasonal"] = seasonal
+	data["pending_articles"] = len(data["leads"].([]Row))
+	data["generated"] = now()
+	return data, nil
+}
+func dashboard(data Row, root string) ([]byte, error) {
+	template, e := os.ReadFile(filepath.Join(root, "template.html"))
+	if e != nil {
+		return nil, e
+	}
+	b, e := json.Marshal(data)
+	if e != nil {
+		return nil, e
+	}
+	return []byte(strings.Replace(string(template), "__DATA__", string(b), 1)), nil
+}
+func render(ctx context.Context, s Store, root, out string) error {
+	data, e := collect(ctx, s, root)
+	if e != nil {
+		return e
+	}
+	b, e := dashboard(data, root)
+	if e != nil {
+		return e
+	}
+	if e = os.MkdirAll(out, 0755); e != nil {
+		return e
+	}
+	if e = os.WriteFile(filepath.Join(out, "index.html"), b, 0644); e != nil {
+		return e
+	}
+	b, e = json.MarshalIndent(data, "", "  ")
+	if e != nil {
+		return e
+	}
+	return os.WriteFile(filepath.Join(out, "digest.json"), b, 0644)
+}

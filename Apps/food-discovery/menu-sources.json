@@ -1,0 +1,32 @@
+[
+  {
+    "id": "woke-ramen",
+    "names": ["WOKE RAMEN"],
+    "url": "https://wokeramen.com.sg/woke-menu/",
+    "currency": "SGD",
+    "item_selector": ".elementor-column.elementor-col-33",
+    "name_selector": ".elementor-heading-title",
+    "price_selector": ".elementor-heading-title",
+    "require_price": true
+  },
+  {
+    "id": "the-ramen-stall",
+    "names": ["THE RAMEN STALL"],
+    "url": "https://www.theramenstall.sg/our-menu/",
+    "currency": "SGD",
+    "item_selector": "[class*='border-black'][class*='rounded-']",
+    "name_selector": "[class*='text-[18px]']",
+    "price_selector": ".text-site-red",
+    "require_price": true
+  },
+  {
+    "id": "phat-bee",
+    "names": ["Phat Bee"],
+    "url": "https://www.phatbeecafe-bakery.com/ourproducts/",
+    "currency": "MYR",
+    "item_selector": ".product_box",
+    "name_selector": ".product_des .title a",
+    "next_selector": "a[aria-label='Next']",
+    "max_pages": 5
+  }
+]

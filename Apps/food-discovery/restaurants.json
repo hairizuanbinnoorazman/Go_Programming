@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Phat Bee",
+    "city": "Penang",
+    "address": "41A, Jalan Cassia Selatan 3/3, Taman Perindustrian, Lebuhraya Bandar Cassia, Batu Kawan, 14110 Simpang Ampat, Penang, Malaysia",
+    "reason": "A food publisher covered its Western dishes, pasta and desserts. Saved as a discovery lead.",
+    "category": "To check",
+    "status": "Suitability unverified",
+    "claim": "No halal or ownership assertion has been extracted for this outlet yet.",
+    "checked": "2026-12-23T06:00:00+00:00",
+    "references": [
+      {
+        "url": "https://www.lyanaishak.my/2026/08/phat-bee-batu-kawan-cafe-dengan-western.html",
+        "label": "Publisher coverage",
+        "date": "2026-08-09"
+      },
+      {
+        "url": "https://www.phatbeecafe-bakery.com/",
+        "label": "Official location and menu website",
+        "date": "2026-12-23"
+      }
+    ],
+    "address_confirmed": true
+  },
+  {
+    "name": "Nasi Dalca Tok Chacha",
+    "city": "Penang",
+    "address": "Bayan Lepas · exact address to confirm",
+    "reason": "A publisher recommends this place in a Penang halal-food post.",
+    "category": "To check",
+    "status": "Publisher halal claim",
+    "claim": "The source title describes the food as halal. Official certification and current outlet practices have not been checked.",
+    "checked": "2026-12-23T06:00:00+00:00",
+    "references": [
+      {
+        "url": "https://www.lyanaishak.my/2026/06/makanan-halal-penang-nasi-dalca-tok.html",
+        "label": "Publisher's halal-food coverage",
+        "date": "2026-06-25"
+      }
+    ]
+  },
+  {
+    "name": "Irama Dining",
+    "city": "Penang",
+    "address": "Penang · exact outlet to confirm",
+    "reason": "A publisher lists it for Malay cuisine in Penang.",
+    "category": "To check",
+    "status": "Publisher halal claim",
+    "claim": "The source title describes it as halal. This older reference needs a current outlet check.",
+    "checked": "2026-12-23T06:00:00+00:00",
+    "references": [
+      {
+        "url": "https://www.lyanaishak.my/2025/01/irama-dining-restoran-masakan-melayu.html",
+        "label": "Publisher's restaurant coverage",
+        "date": "2025-01-09"
+      }
+    ]
+  }
+]

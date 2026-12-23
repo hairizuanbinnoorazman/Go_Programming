@@ -1,0 +1,7 @@
+.env
+.git
+food-discovery
+index.html
+digest.json
+output
+*_test.go
