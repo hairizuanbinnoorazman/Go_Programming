@@ -116,6 +116,8 @@ func selectText(n *html.Node, selector string) string {
 	return ""
 }
 
+var bareSGDPrice = regexp.MustCompile(`(?i)^(?:from\s+)?\d{1,4}\.\d{2}(?:\s*[–-]\s*\d{1,4}\.\d{2})?$`)
+
 var menuPrice = regexp.MustCompile(`(?i)(?:S\$|SGD|RM|MYR|\$)\s*\d[\d,.]*(?:\s*\+\+)?`)
 
 func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, string, error) {
@@ -158,6 +160,22 @@ func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, strin
 				for _, v := range menuPrice.FindAllString(nodeText(p), -1) {
 					if len(prices) < 8 {
 						prices = append(prices, v)
+					}
+				}
+			}
+			// A few publisher tables put SGD in the column heading, with
+			// bare decimal prices in the cells. Accept only that explicit case.
+			if len(prices) == 0 && source.SourceKind == "Third-party menu guide" && source.Currency == "SGD" {
+				table := n.Parent
+				for table != nil && table.Data != "table" {
+					table = table.Parent
+				}
+				if table != nil && strings.Contains(strings.ToUpper(selectText(table, "thead th:last-child")), "SGD") {
+					for _, p := range cascadia.QueryAll(n, sel) {
+						value := nodeText(p)
+						if bareSGDPrice.MatchString(value) {
+							prices = append(prices, value)
+						}
 					}
 				}
 			}
@@ -307,7 +325,7 @@ func refreshMenus(ctx context.Context, s Store, root string, hours float64) erro
 		if r["partial"] == true {
 			status = "PARTIAL"
 		}
-		if e = health(ctx, s, "Menu · "+source.Names[0], status, fmt.Sprintf("%d dishes from %d official menu pages", len(r["items"].([]Row)), len(r["pages"].([]string))), str(r, "fetched")); e != nil {
+		if e = health(ctx, s, "Menu · "+source.Names[0], status, fmt.Sprintf("%d dishes from %d pages (%s)", len(r["items"].([]Row)), len(r["pages"].([]string)), menuSourceKind(source)), str(r, "fetched")); e != nil {
 			return e
 		}
 	}

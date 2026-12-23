@@ -212,3 +212,16 @@ func TestMoreBatterDoesNotInheritHostMenu(t *testing.T) {
 		t.Fatal(items)
 	}
 }
+
+func TestGuideCurrencyMustBeExplicitForBarePrices(t *testing.T) {
+	source := MenuSource{Currency: "SGD", SourceKind: "Third-party menu guide", ItemSelector: "table tbody tr", NameSelector: "td:first-child", PriceSelector: "td:last-child", RequirePrice: true}
+	body := `<table><thead><tr><th>Menu Item</th><th>Price (SGD)</th></tr></thead><tbody><tr><td>Beef Pepper Rice</td><td>from 17.50</td></tr><tr><td>Miso Soup</td><td>2.70</td></tr><tr><td>Not a price</td><td>2026</td></tr></tbody></table>`
+	items, _, e := parseMenuPage([]byte(body), source, "https://example.com/menu")
+	if e != nil || len(items) != 2 || str(items[0], "price") != "from 17.50" {
+		t.Fatal(items, e)
+	}
+	items, _, _ = parseMenuPage([]byte(strings.ReplaceAll(body, "(SGD)", "")), source, "https://example.com/menu")
+	if len(items) != 0 {
+		t.Fatal("currency guessed", items)
+	}
+}
