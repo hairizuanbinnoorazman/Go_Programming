@@ -80,6 +80,14 @@ func publicMenuRows(places []Row, outlets []Row, stamp string) (map[string]Row, 
 	menus := map[string]Row{}
 	for _, p := range places {
 		matched := byCert[str(p, "halalCert")]
+		matchedBrand := []Row{}
+		for _, outlet := range matched {
+			if strings.ReplaceAll(chainName(str(outlet, "name")), " ", "") == "morebatter" && !strings.Contains(strings.ReplaceAll(chainName(str(p, "name")), " ", ""), "morebatter") {
+				continue
+			}
+			matchedBrand = append(matchedBrand, outlet)
+		}
+		matched = matchedBrand
 		if len(matched) == 0 {
 			continue
 		}

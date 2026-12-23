@@ -1,7 +1,9 @@
 [
   {
     "id": "woke-ramen",
-    "names": ["WOKE RAMEN"],
+    "names": [
+      "WOKE RAMEN"
+    ],
     "url": "https://wokeramen.com.sg/woke-menu/",
     "currency": "SGD",
     "item_selector": ".elementor-column.elementor-col-33",
@@ -11,7 +13,9 @@
   },
   {
     "id": "the-ramen-stall",
-    "names": ["THE RAMEN STALL"],
+    "names": [
+      "THE RAMEN STALL"
+    ],
     "url": "https://www.theramenstall.sg/our-menu/",
     "currency": "SGD",
     "item_selector": "[class*='border-black'][class*='rounded-']",
@@ -21,12 +25,295 @@
   },
   {
     "id": "phat-bee",
-    "names": ["Phat Bee"],
+    "names": [
+      "Phat Bee"
+    ],
     "url": "https://www.phatbeecafe-bakery.com/ourproducts/",
     "currency": "MYR",
     "item_selector": ".product_box",
     "name_selector": ".product_des .title a",
     "next_selector": "a[aria-label='Next']",
     "max_pages": 5
+  },
+  {
+    "id": "more-batter",
+    "names": [
+      "MORE BATTER"
+    ],
+    "url": "https://morebatter.com.sg/menu",
+    "currency": "SGD",
+    "item_selector": ".seo-product-grid > a",
+    "name_selector": "h3",
+    "price_selector": "strong",
+    "require_price": true,
+    "price_note": "Some prices are starting prices or ranges. Check the selected pickup kitchen and product options; unavailable online items are not collected."
+  },
+  {
+    "id": "guide-paris-baguette-singapore",
+    "names": [
+      "Paris Baguette Singapore"
+    ],
+    "url": "https://menuzsg.com/paris-baguette-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-mr-bean",
+    "names": [
+      "MR BEAN"
+    ],
+    "url": "https://menuzsg.com/mr-bean-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-old-chang-kee",
+    "names": [
+      "OLD CHANG KEE"
+    ],
+    "url": "https://menuzsg.com/old-chang-kee-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-sanook-kitchen",
+    "names": [
+      "Sanook Kitchen"
+    ],
+    "url": "https://menuzsg.com/sanook-kitchen-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-pepper-lunch",
+    "names": [
+      "Pepper Lunch"
+    ],
+    "url": "https://menuzsg.com/pepper-lunch-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-encik-tan",
+    "names": [
+      "Encik Tan"
+    ],
+    "url": "https://menuzsg.com/encik-tan-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-tenderbest",
+    "names": [
+      "Tenderbest"
+    ],
+    "url": "https://menuzsg.com/tenderbest-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-bored-tacos",
+    "names": [
+      "Bored Tacos"
+    ],
+    "url": "https://menuzsg.com/bored-tacos-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-crave",
+    "names": [
+      "CRAVE"
+    ],
+    "url": "https://menuzsg.com/crave-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-citrus-by-the-pool",
+    "names": [
+      "CITRUS BY THE POOL",
+      "Citrus By The Pool"
+    ],
+    "url": "https://menuzsg.com/citrus-by-the-pool-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-all-things-delicious",
+    "names": [
+      "All Things Delicious"
+    ],
+    "url": "https://menuzsg.com/all-things-delicious-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-heavenly-wang",
+    "names": [
+      "Heavenly Wang"
+    ],
+    "url": "https://menuzsg.com/heavenly-wang-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-steak-99",
+    "names": [
+      "Steak 99"
+    ],
+    "url": "https://menuzsg.com/steak-99-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-poke-theory",
+    "names": [
+      "Poke Theory"
+    ],
+    "url": "https://menuzsg.com/poke-theory-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-j65",
+    "names": [
+      "J65"
+    ],
+    "url": "https://menuzsg.com/j65-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-saap-saap-thai",
+    "names": [
+      "SAAP SAAP THAI"
+    ],
+    "url": "https://menuzsg.com/saap-saap-thai-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-xw-western-grill",
+    "names": [
+      "XW Western Grill"
+    ],
+    "url": "https://menuzsg.com/xw-western-grill-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-maki-san",
+    "names": [
+      "Maki-San"
+    ],
+    "url": "https://menuzsg.com/maki-san-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "guide-fish-co",
+    "names": [
+      "FISH & CO.",
+      "Fish & Co."
+    ],
+    "url": "https://menuzsg.com/fish-co-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
   }
 ]

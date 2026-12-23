@@ -21,11 +21,16 @@ vm.runInContext('DATA.seasonal='+JSON.stringify([{chain_id:'mcdonalds',chain:"Mc
 nodes.view.value='seasonal';nodes.city.value='Singapore';vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Maple BBQ Burger/);assert.match(nodes.cards.innerHTML,/example.com\/one/);assert.match(nodes.cards.innerHTML,/example.com\/two/);
 nodes.city.value='Johor Bahru';vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Choco McGriddles/);assert.doesNotMatch(nodes.cards.innerHTML,/Maple BBQ Burger/);
 const profile={chain_id:'mcdonalds',name:"McDonald's",market:'Singapore',cities:['Singapore'],url:'https://example.com',status:'MUIS outlet observations',references:[],outlets:[],announcements:[],collection_status:'ERROR',collection_detail:'Manual check needed'};
-vm.runInContext('DATA.fast_food='+JSON.stringify([profile,{...profile,market:'Malaysia',cities:['Johor Bahru','Penang']}])+';',context);
-nodes.view.value='fastfood';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Malaysia/);assert.match(nodes.cards.innerHTML,/Manual check needed/);
+vm.runInContext('DATA.fast_food='+JSON.stringify([profile,{...profile,market:'Malaysia',cities:['Johor Bahru','Penang'],menu_items:[{name:'Mushroom Burger',price_options:[{currency:'MYR',price:'RM12',url:'https://example.com/menu'}]}],menu_outlet_count:1}])+';',context);
+nodes.view.value='fastfood';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Malaysia/);assert.match(nodes.cards.innerHTML,/Manual check needed/);assert.match(nodes.cards.innerHTML,/Mushroom Burger/);assert.match(nodes.cards.innerHTML,/Regular menu/);
+nodes.search.value='mushroom';vm.runInContext('render()',context);assert.equal(order().length,1);nodes.search.value='';
+nodes.city.value='Singapore';vm.runInContext('render()',context);assert.equal(order().length,0);nodes.city.value='Johor Bahru';
 assert.match(html,/<option>Johor Bahru<\/option>/);
 vm.runInContext('DATA.restaurants='+JSON.stringify(Array.from({length:65},(_,i)=>row('Place '+String(i).padStart(2,'0'),'','')))+';',context);
 nodes.view.value='discover';nodes.city.value='All cities';nodes.menuOnly.checked=false;vm.runInContext('render()',context);assert.equal(order().length,60);
 vm.runInContext('resultPage=1;render(true)',context);assert.equal(order().length,5);
 nodes.search.value='Place 00';vm.runInContext('render()',context);assert.deepEqual(order(),['Place 00']);
 console.log('Dashboard search, menus, sorting, city filters, chain grouping and pagination passed.');
+vm.runInContext('DATA.events='+JSON.stringify([{name:'Salam Fest',city:'Singapore',venue:'EXPO Hall 5B',start:'2026-12-25',end:'2026-12-27',references:[{url:'https://example.com/event',label:'Venue calendar'}]}])+';',context);
+nodes.view.value='events';nodes.search.value='expo';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.deepEqual(order(),['Salam Fest']);assert.match(nodes.cards.innerHTML,/halal status for every vendor/i);assert.match(html,/href="\/events.ics"/);
+nodes.city.value='Johor Bahru';vm.runInContext('render()',context);assert.equal(order().length,0);

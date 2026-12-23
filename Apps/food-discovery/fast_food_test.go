@@ -33,6 +33,19 @@ func TestFastFoodMarketAndSourceConsolidation(t *testing.T) {
 	}
 }
 
+func TestChainMenusPreserveBranchPricesWithoutDuplicateCards(t *testing.T) {
+	chains := []Row{{"name": "Pizza Hut", "outlets": []Row{{"name": "Pizza Hut", "outlet_key": "one"}, {"name": "Pizza Hut", "outlet_key": "two"}}}, {"name": "Malaysia chain", "outlets": []Row{}}}
+	menus := []Row{{"outlet_keys": []string{"one"}, "items": []Row{{"name": "Mushroom Pizza", "price": "$15", "currency": "SGD", "url": "https://example.com/one"}}}, {"outlet_keys": []string{"two"}, "items": []Row{{"name": "Mushroom Pizza", "price": "$17", "currency": "SGD", "url": "https://example.com/two"}}}}
+	attachChainMenus(chains, menus)
+	items := asRows(chains[0]["menu_items"])
+	if len(items) != 1 || len(asRows(items[0]["price_options"])) != 2 || chains[0]["menu_outlet_count"] != 2 {
+		t.Fatal(chains)
+	}
+	if chains[1]["menu_outlet_count"] != 0 {
+		t.Fatal("cross-market menu leakage")
+	}
+}
+
 func TestFastFoodAnnouncementReviewLeads(t *testing.T) {
 	body := `<a href="/maple?utm_source=mail"><img alt="New Maple BBQ Burger"></a><a href="/maple">New Maple BBQ Burger</a><a href="https://other.example/new">New festive chicken</a><a href="javascript:alert(1)">New Chicken</a><a href="/jobs">New careers</a><a href="/regular">Chicken Burger</a>`
 	rows, e := fastFoodAnnouncements([]byte(body), "https://example.com/")

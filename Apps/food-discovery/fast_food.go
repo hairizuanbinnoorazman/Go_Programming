@@ -88,7 +88,7 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 				continue
 			}
 			seen[key] = true
-			matches = append(matches, Row{"name": outlet["name"], "address": outlet["address"], "checked": outlet["last_seen"], "url": outlet["source"]})
+			matches = append(matches, Row{"name": outlet["name"], "address": outlet["address"], "outlet_key": outlet["key"], "checked": outlet["last_seen"], "url": outlet["source"]})
 		}
 		sort.Slice(matches, func(i, j int) bool { return str(matches[i], "address") < str(matches[j], "address") })
 		row["outlets"] = matches
@@ -134,6 +134,47 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 		rows = append(rows, row)
 	}
 	return rows
+}
+
+// Keep one chain card while preserving the menu sources for each outlet. Price
+// options are explicit; a price observed at one branch is not asserted for all.
+func attachChainMenus(chains, menus []Row) {
+	for _, chain := range chains {
+		outlets := asRows(chain["outlets"])
+		items := []Row{}
+		byName := map[string]Row{}
+		seenPrice := map[string]bool{}
+		covered := 0
+		if len(outlets) > 0 {
+			attachMenus(outlets, menus)
+		}
+		for _, outlet := range outlets {
+			dishes := asRows(outlet["menu_items"])
+			outlet["menu_item_count"] = len(dishes)
+			if len(dishes) > 0 {
+				covered++
+			}
+			for _, dish := range dishes {
+				key := restaurantName(str(dish, "name"))
+				item := byName[key]
+				if item == nil {
+					item = Row{"name": dish["name"], "price_options": []Row{}}
+					byName[key] = item
+					items = append(items, item)
+				}
+				priceKey := key + "|" + str(dish, "currency") + "|" + str(dish, "price")
+				if !seenPrice[priceKey] && str(dish, "price") != "" {
+					seenPrice[priceKey] = true
+					item["price_options"] = append(item["price_options"].([]Row), Row{"price": dish["price"], "currency": dish["currency"], "url": dish["url"]})
+				}
+			}
+			delete(outlet, "menu_items")
+		}
+		sort.Slice(items, func(i, j int) bool { return str(items[i], "name") < str(items[j], "name") })
+		chain["outlets"] = outlets
+		chain["menu_items"] = items
+		chain["menu_outlet_count"] = covered
+	}
 }
 
 var announcementWords = regexp.MustCompile(`(?i)\b(?:limited|seasonal|festive|new|returns?|christmas|prosperity|ramadan|raya|maple)\b`)

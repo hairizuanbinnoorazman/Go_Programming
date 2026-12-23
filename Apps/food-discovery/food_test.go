@@ -228,7 +228,7 @@ func TestSeedDashboardAndImports(t *testing.T) {
 		t.Fatal(e)
 	}
 	h := handler(m, ".")
-	for _, path := range []string{"/", "/digest.json", "/health"} {
+	for _, path := range []string{"/", "/digest.json", "/health", "/events.ics"} {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 200 {

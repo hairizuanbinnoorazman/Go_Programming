@@ -144,5 +144,44 @@
     "start": "2026-11-25",
     "end": "2027-01-12",
     "evidence": "publisher_report"
+  },
+  {
+    "chain": "Burger King",
+    "chain_id": "burger-king",
+    "item": "Cheesy Gouda Beef Burger",
+    "city": "Singapore",
+    "market": "Singapore",
+    "reason": "Reported festive limited-time menu from 11 November 2026. End date not confirmed; check selected outlet and stock.",
+    "url": "https://www.greatdeals.com.sg/2026/11/10/burger-king-new-cheesy-gouda-burgers-mint-treats-nov-dec-2026",
+    "checked": "2026-12-23T15:00:00Z",
+    "start": "2026-11-11",
+    "announced": "2026-11-10",
+    "evidence": "publisher_report"
+  },
+  {
+    "chain": "Burger King",
+    "chain_id": "burger-king",
+    "item": "Cheesy Gouda Chicken Burger",
+    "city": "Singapore",
+    "market": "Singapore",
+    "reason": "Reported festive limited-time menu from 11 November 2026. End date not confirmed; check selected outlet and stock.",
+    "url": "https://www.greatdeals.com.sg/2026/11/10/burger-king-new-cheesy-gouda-burgers-mint-treats-nov-dec-2026",
+    "checked": "2026-12-23T15:00:00Z",
+    "start": "2026-11-11",
+    "announced": "2026-11-10",
+    "evidence": "publisher_report"
+  },
+  {
+    "chain": "Burger King",
+    "chain_id": "burger-king",
+    "item": "Mint Treats",
+    "city": "Singapore",
+    "market": "Singapore",
+    "reason": "Reported festive limited-time menu from 11 November 2026. End date not confirmed; check selected outlet and stock.",
+    "url": "https://www.greatdeals.com.sg/2026/11/10/burger-king-new-cheesy-gouda-burgers-mint-treats-nov-dec-2026",
+    "checked": "2026-12-23T15:00:00Z",
+    "start": "2026-11-11",
+    "announced": "2026-11-10",
+    "evidence": "publisher_report"
   }
 ]

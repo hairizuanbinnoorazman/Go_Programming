@@ -105,6 +105,16 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 		if start != "" && end != "" && end < start {
 			return nil, errors.New("seasonal end precedes start")
 		}
+		anchor := str(r, "announced")
+		if anchor == "" {
+			anchor = start
+		}
+		if anchor == "" {
+			anchor = str(r, "checked")
+		}
+		if date, err := parseTime(anchor); end == "" && err == nil && at.After(date.AddDate(0, 0, 60)) {
+			continue
+		}
 		if end != "" && end < today {
 			continue
 		}
@@ -122,7 +132,7 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 }
 func collect(ctx context.Context, s Store, root string) (Row, error) {
 	data := Row{}
-	for _, table := range []string{"leads", "outlets", "evidence", "health", "menus"} {
+	for _, table := range []string{"leads", "outlets", "evidence", "health", "menus", "events", "seasonal"} {
 		rows, e := s.List(ctx, table)
 		if e != nil {
 			return nil, e
@@ -187,6 +197,7 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	if e != nil {
 		return nil, e
 	}
+	rows = mergeSeasonal(rows, data["seasonal"].([]Row))
 	seasonal, e := seasonalRecords(rows, time.Now())
 	if e != nil {
 		return nil, e
@@ -194,7 +205,8 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	if e = attachOpenings(filtered, root); e != nil {
 		return nil, e
 	}
-	attachMenus(filtered, data["menus"].([]Row))
+	storedMenus := data["menus"].([]Row)
+	attachMenus(filtered, storedMenus)
 	menuSummaries := []Row{}
 	dishCount := 0
 	for _, m := range data["menus"].([]Row) {
@@ -213,6 +225,7 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		return nil, e
 	}
 	chains := fastFoodRecords(sources, data["outlets"].([]Row), data["health"].([]Row), data["leads"].([]Row))
+	attachChainMenus(chains, storedMenus)
 	for _, chain := range chains {
 		chain["seasonal_items"] = []Row{}
 		for _, group := range data["seasonal"].([]Row) {
@@ -224,6 +237,23 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	data["fast_food"] = chains
 	data["pending_articles"] = len(data["leads"].([]Row))
 	data["generated"] = now()
+	eventRows, e := optionalRows(filepath.Join(root, "events.json"))
+	if e != nil {
+		return nil, e
+	}
+	byEventURL := map[string]Row{}
+	for _, r := range append(eventRows, data["events"].([]Row)...) {
+		if old := byEventURL[str(r, "url")]; old != nil {
+			r = clone(r)
+			r["references"] = append(asRows(old["references"]), asRows(r["references"])...)
+		}
+		byEventURL[str(r, "url")] = r
+	}
+	eventRows = []Row{}
+	for _, r := range byEventURL {
+		eventRows = append(eventRows, r)
+	}
+	data["events"] = upcomingEvents(eventRows, time.Now())
 	return data, nil
 }
 func dashboard(data Row, root string) ([]byte, error) {

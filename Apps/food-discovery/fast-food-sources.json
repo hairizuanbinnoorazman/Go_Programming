@@ -701,5 +701,62 @@
         "date": "2026-12-23T12:26:32+00:00"
       }
     ]
+  },
+  {
+    "id": "aw",
+    "name": "A&W",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://www.vivocity.com.sg/stores/aw/",
+    "checked": "2026-12-23T14:30:20+00:00",
+    "halal_status": "Attributed evidence; verify the chosen outlet",
+    "references": [
+      {
+        "url": "https://www.vivocity.com.sg/stores/aw/",
+        "label": "Mall operator marks its A&W outlet halal-certified; check each branch",
+        "date": "2026-12-23T14:30:20+00:00"
+      }
+    ]
+  },
+  {
+    "id": "swensens",
+    "name": "Swensen's",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://swensens.com.sg/",
+    "checked": "2026-12-23T14:30:20+00:00",
+    "halal_status": "Attributed evidence; verify the chosen outlet",
+    "references": [
+      {
+        "url": "https://swensens.com.sg/",
+        "label": "Operator site displays MUIS halal logo; check outlet certification",
+        "date": "2026-12-23T14:30:20+00:00"
+      }
+    ]
+  },
+  {
+    "id": "more-batter",
+    "name": "More Batter",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [],
+    "url": "https://morebatter.com.sg/menu",
+    "checked": "2026-12-23T14:30:20+00:00",
+    "halal_status": "Attributed evidence; verify the chosen outlet",
+    "references": [
+      {
+        "url": "https://morebatter.com.sg/guides/pickup-and-halal",
+        "label": "Operator directs customers to verify the host outlet and its certificate",
+        "date": "2026-12-23T14:30:20+00:00"
+      }
+    ]
   }
 ]

@@ -26,7 +26,7 @@ func handler(s Store, root string) http.Handler {
 		fmt.Fprintln(w, "ok")
 	})
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" && r.URL.Path != "/index.html" && r.URL.Path != "/digest.json" {
+		if r.URL.Path != "/" && r.URL.Path != "/index.html" && r.URL.Path != "/digest.json" && r.URL.Path != "/events.ics" {
 			http.NotFound(w, r)
 			return
 		}
@@ -47,6 +47,11 @@ func handler(s Store, root string) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("Cache-Control", "private, max-age=60")
+		if r.URL.Path == "/events.ics" {
+			w.Header().Set("Content-Type", "text/calendar; charset=utf-8")
+			fmt.Fprint(w, eventCalendar(asRows(cached["events"])))
+			return
+		}
 		if r.URL.Path == "/digest.json" {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(cached)
@@ -102,7 +107,7 @@ func run() error {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "probe":
+	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "refresh-discovery", "probe":
 	default:
 		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, import-menus, refresh-menus, refresh-fast-food, refresh-catalogue or probe", command)
 	}
@@ -120,7 +125,7 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
+	if command == "refresh-discovery" || command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
 		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
 		defer stop()
 		ctx = bounded
@@ -135,6 +140,11 @@ func run() error {
 		return serve(ctx, s, *root)
 	case "import-menus":
 		if e = importMenus(ctx, s, *file); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
+	case "refresh-discovery":
+		if e = refreshDiscovery(ctx, s, *root); e != nil {
 			return e
 		}
 		return render(ctx, s, *root, *out)
@@ -195,6 +205,12 @@ func run() error {
 			return e
 		}
 		if e = refreshFastFood(ctx, s, *root, c.Hours); e != nil {
+			return e
+		}
+		if e = refreshSeasonal(ctx, s, *root, c.Hours); e != nil {
+			return e
+		}
+		if e = refreshEvents(ctx, s, *root, c.Hours); e != nil {
 			return e
 		}
 		return render(ctx, s, *root, *out)

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "salam-fest-2026",
+    "name": "Salam Fest",
+    "city": "Singapore",
+    "start": "2026-12-25T10:00:00+08:00",
+    "end": "2026-12-27T22:00:00+08:00",
+    "venue": "Singapore EXPO, Hall 5B",
+    "address": "1 Expo Drive, Singapore 486150",
+    "admission": "Free entry (published listing)",
+    "organizer": "Deen Dunya",
+    "url": "https://onz.sg/events/salam-fest-singapore-expo-2026",
+    "checked": "2026-12-23T14:37:20+00:00",
+    "references": [
+      {
+        "url": "https://www.singaporeexpo.com.sg/events-at-expo/",
+        "label": "Official venue calendar",
+        "date": "2026-12-23T14:37:20+00:00"
+      },
+      {
+        "url": "https://onz.sg/events/salam-fest-singapore-expo-2026",
+        "label": "Event dates and programme",
+        "date": "2026-12-23T14:37:20+00:00"
+      }
+    ]
+  }
+]

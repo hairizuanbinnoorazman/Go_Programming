@@ -138,8 +138,11 @@ func TestConfiguredMenusAgainstFetchedPages(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	files := map[string]string{"woke-ramen": "woke-menu.html", "the-ramen-stall": "ramen.html", "phat-bee": "phat.html"}
+	files := map[string]string{"woke-ramen": "woke-menu.html", "the-ramen-stall": "ramen.html", "phat-bee": "phat.html", "more-batter": "food-discovery-more-batter-menu.html", "guide-mr-bean": "food-menu-guide-sample.html"}
 	for _, source := range sources {
+		if files[source.ID] == "" {
+			continue
+		}
 		b, e := os.ReadFile(filepath.Join(root, files[source.ID]))
 		if e != nil {
 			t.Fatal(e)
@@ -189,5 +192,23 @@ func TestMapLinksUseOutletAddressAndEncodeParameters(t *testing.T) {
 	u, _ = url.Parse(str(rows[1], "maps_url"))
 	if u.Query().Get("query") != "DIN, Kuala Lumpur" || rows[1]["address_known"] != false {
 		t.Fatal(rows[1])
+	}
+}
+
+func TestThirdPartyGuideExcludesCategoryRanges(t *testing.T) {
+	source := MenuSource{Names: []string{"MR BEAN"}, Currency: "SGD", SourceKind: "Third-party menu guide", ItemSelector: "table tbody tr", NameSelector: "td:first-child", PriceSelector: "td:last-child", RequirePrice: true}
+	body := []byte(`<table><thead><tr><th>Category</th><th>Price Range (SGD)</th></tr></thead><tbody><tr><td>Pancakes</td><td>SGD 2.20 – SGD 2.90</td></tr></tbody></table><table><thead><tr><th>Menu Item</th><th>Price</th></tr></thead><tbody><tr><td>Cheese Pancake</td><td>SGD 2.70</td></tr></tbody></table>`)
+	items, _, e := parseMenuPage(body, source, "https://example.com/menu")
+	if e != nil || len(items) != 1 || str(items[0], "name") != "Cheese Pancake" {
+		t.Fatal(items, e)
+	}
+}
+
+func TestMoreBatterDoesNotInheritHostMenu(t *testing.T) {
+	rows := []Row{{"name": "MORE BATTER", "outlet_key": "shared-host"}}
+	attachMenus(rows, []Row{{"names": []string{"Swensen's"}, "outlet_keys": []string{"shared-host"}, "url": "https://example.com/swensens", "source_kind": "Third-party menu listing", "items": []Row{{"name": "Host Ice Cream"}}}, {"names": []string{"MORE BATTER"}, "url": "https://morebatter.com.sg/menu", "items": []Row{{"name": "K-Wings", "price": "$10.90"}}}})
+	items := asRows(rows[0]["menu_items"])
+	if len(items) != 1 || str(items[0], "name") != "K-Wings" {
+		t.Fatal(items)
 	}
 }

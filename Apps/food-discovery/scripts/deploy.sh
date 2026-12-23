@@ -24,7 +24,7 @@ if ! gcloud firestore databases describe --database="$FIRESTORE_DATABASE" >/dev/
 fi
 MODE=$(gcloud firestore databases describe --database="$FIRESTORE_DATABASE" --format='value(type)')
 [[ "$MODE" == FIRESTORE_NATIVE ]] || { echo 'The selected database must be Firestore Native.' >&2; exit 1; }
-for collection in leads outlets evidence health cache cache_chunks menus; do
+for collection in leads outlets evidence health cache cache_chunks menus events seasonal; do
  gcloud firestore indexes fields update json --collection-group="food_${collection}" --database="$FIRESTORE_DATABASE" --disable-indexes --async --quiet
  done
 if ! gcloud artifacts repositories describe "$ARTIFACT_REPOSITORY" --location="$GOOGLE_CLOUD_REGION" >/dev/null 2>&1; then
@@ -49,8 +49,9 @@ fi
 # Uses the project's configured Cloud Build identity; it needs Artifact Registry Writer.
 gcloud builds submit --config=cloudbuild.yaml --substitutions="_IMAGE=${IMAGE}" .
 ENV_VARS="GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},FIRESTORE_DATABASE=${FIRESTORE_DATABASE},OCR_IMAGE_LIMIT=${OCR_IMAGE_LIMIT}"
-for task in seed refresh; do
+for task in seed refresh discovery; do
  command=refresh; [[ "$task" == seed ]] && command=import-seed
+ [[ "$task" == discovery ]] && command=refresh-discovery
  gcloud run jobs deploy "${SERVICE_NAME}-${task}" --image="$IMAGE" --region="$GOOGLE_CLOUD_REGION" \
   --service-account="$WRITER" --set-env-vars="$ENV_VARS" --args="$command,--out=/tmp/output" \
   --tasks=1 --parallelism=1 --max-retries=0 --task-timeout=600s --memory=512Mi --cpu=1

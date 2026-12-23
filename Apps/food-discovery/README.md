@@ -1,6 +1,6 @@
 # Food discovery in Go
 
-A Go food discovery tool covering Singapore, Kuala Lumpur, Penang and Johor Bahru. It preserves RSS/Atom ingestion, conditional caching, MUIS watchlist searches, evidence imports, restaurant curation, chain exclusions, seasonal products, source health, offline HTML, and JSON exports. Menu dish search, sourced opening-date sorting and Google Maps links are included. No AI calls or food API keys are used.
+A Go food discovery tool covering Singapore, Kuala Lumpur, Penang and Johor Bahru. It preserves RSS/Atom ingestion, conditional caching, MUIS watchlist searches, evidence imports, restaurant curation, chain exclusions, seasonal products, source health, offline HTML, and JSON exports. Menu dish search, sourced opening-date sorting and Google Maps links are included. No food API keys are required. Paid image OCR is optional and disabled by default.
 
 The database is **Firestore Native**, accessed by the Go server using Application Default Credentials. Cloud Run has zero minimum instances. There is no provisioned SQL server. Cloud Scheduler triggers the refresh job every Sunday at 08:00 Asia/Singapore; no container runs continuously for scheduling. Firestore storage, reads and writes, container image storage, and builds can incur charges. Opening the dashboard can start a cold instance.
 
@@ -65,13 +65,13 @@ The deployment script enables required APIs, creates a separate named Firestore 
 
 The web identity has `roles/datastore.viewer`; jobs have `roles/datastore.user`. Both role bindings are conditional on this app's named database. The deployer needs permissions to enable APIs, manage Firestore databases and index exemptions, manage Artifact Registry and service identities/IAM bindings, build images, and deploy/invoke Cloud Run resources. The project's Cloud Build identity needs permission to push images to the repository and write build logs. No service-account keys are embedded.
 
-The service has minimum instances 0, maximum 10, request-based CPU, and concurrency 40. Jobs run manually or through the weekly scheduler, with one task, no retries and a 10-minute timeout. A Firestore lease prevents overlapping ingestion jobs. Dashboard requests never trigger feed refreshes.
+The service has minimum instances 0, maximum 10, request-based CPU, and concurrency 40. Jobs run manually, through the weekly full refresh, or through daily discovery at 07:00 Asia/Singapore, with one task, no retries and a 10-minute timeout. A Firestore lease prevents overlapping ingestion jobs. Dashboard requests never trigger feed refreshes.
 
 ```sh
 ./scripts/refresh.sh
 ```
 
-This runs collection on demand. Changes become visible within one minute. To update curated restaurants or seasonal products, edit their JSON files and redeploy. Repeated seed jobs never replace newer observations. The weekly scheduler is installed. No notifications or automatic AI digest is installed.
+This runs collection on demand. Changes become visible within one minute. To update curated restaurants or manually sourced seasonal seeds, edit their JSON files and redeploy. Dated limited-time food announcements and public event listings also have automatic discovery. Repeated seed jobs never replace newer observations. The weekly full refresh and daily discovery schedulers are installed by the deployment scripts. Calendar subscriptions are available at `/events.ics`; personal notification delivery is not configured.
 
 ## Weekly refresh
 
@@ -149,7 +149,7 @@ The Singapore MUIS watchlist now searches the tracked chain names as well as the
 
 `refresh` checks each chain website, respecting robots.txt, using the existing cache and an eight-second budget per source. It collects text/image-alt announcement links as review leads and combines them with matching publisher feed articles. Failures retain prior links and appear in source health. Access challenges, JavaScript-only pages, image-only advertising, apps and social posts may require manual review. A successful page check does not mean its full menu or all offers were collected. The isolated command is `go run . refresh-fast-food`.
 
-**Seasonal fast food** groups products by chain and market, merging duplicate item reports into multiple references on one product. Different products remain listed inside that single chain card, and the city filter respects each product's scope. `seasonal.json` now includes Singapore's Maple BBQ burgers, KFC's dated Doom menu, and Malaysia's limited-run Choco McGriddles. Unpublished closing dates remain unknown. Generic discounts, merchandise and new permanent menu items do not qualify by themselves. Announcement leads require review before being added to this file.
+**Seasonal fast food** groups products by chain and market, merging duplicate item reports into multiple references on one product. Different products remain listed inside that single chain card, and the city filter respects each product's scope. `seasonal.json` now includes Singapore's Maple BBQ burgers, KFC's dated Doom menu, and Malaysia's limited-run Choco McGriddles. Unpublished closing dates remain unknown. Generic discounts, merchandise and new permanent menu items do not qualify by themselves. Dated article announcements with explicit limited-time food evidence are collected from feed and chain leads. Ambiguous, app-only and image-only announcements still need review.
 
 Optional read-only live website verification, without Firestore writes:
 
@@ -169,7 +169,7 @@ These source and template changes take effect in the deployed service after a ne
 - `template.html`: the original responsive dashboard, with city/search/view filters and attributed references.
 - Firestore collections: `food_leads`, `food_outlets`, `food_evidence`, `food_health`, `food_cache`, `food_cache_chunks`, `food_menus`, `food_locks`. Deterministic hashed document IDs deduplicate records and avoid URL/path issues. Row data is stored as unindexed JSON. Cache bodies are content-addressed chunks well below the document size limit. Unreferenced old cache chunks are retained; periodic garbage collection is not implemented.
 
-All original coverage limitations remain: MUIS keyword observations are not a complete directory, truncated results are PARTIAL, missing outlets do not imply revocation, and article titles do not establish suitability or opening dates. Failed sources are shown as ERROR without discarding saved discoveries or last successful checks. Website schema changes may require maintenance. There is no automatic JAKIM integration, article-to-outlet inference, seasonal collector or opening-date extraction. Chain detection and keyword filtering are heuristic. Source labels can include articles outside the configured region. Publisher and operator statements remain distinct from certification.
+All original coverage limitations remain: MUIS keyword observations are not a complete directory, truncated results are PARTIAL, missing outlets do not imply revocation, and article titles do not establish suitability or opening dates. Failed sources are shown as ERROR without discarding saved discoveries or last successful checks. Website schema changes may require maintenance. There is no automatic JAKIM integration, article-to-outlet inference or opening-date extraction. Chain detection and keyword filtering are heuristic. Source labels can include articles outside the configured region. Publisher and operator statements remain distinct from certification.
 
 The dashboard preserves the original full-list filtering behavior. It loads the saved restaurant/outlet dataset rather than paginating it; a much larger catalog would need paginated search. Firestore and Cloud Run can scale independently, while the low-frequency ingestion job remains serialized.
 
@@ -195,3 +195,14 @@ Retrieve your deployment URL with `gcloud run services describe "$SERVICE_NAME" 
 Cloud platform references: [Cloud Run container contract](https://cloud.google.com/run/docs/container-contract), [reserved URL paths](https://cloud.google.com/run/docs/known-issues#reserved-url-paths), [Firestore Native overview](https://cloud.google.com/firestore/native/docs/overview), [local emulator](https://cloud.google.com/firestore/native/docs/emulator).
 
 The updated production refresh was invoked through Cloud Scheduler successfully. It collected 183 menu entries: 18 for WOKE Ramen, 92 for The Ramen Stall and 73 from Phat Bee's four menu pages. Shared-name matching covers four restaurant cards. The deployed JSON and rendered dashboard were checked for menu-only search matches, outlet Maps links, sourced opening order and zero minimum instances. Opening-date coverage remains limited to the explicitly sourced outlet record.
+
+
+### Chain menus, seasonal renewal and occasional events
+
+The **Chains & menus** view merges sources and branches into one chain/market card, with regular dishes, observed price alternatives, source links and branch coverage. A&W Singapore, Swensen’s and More Batter are included. More Batter’s virtual-brand menu is kept separate from its host restaurant’s menu. Attributed third-party menu guides are labelled; only item/price tables qualify, never category price ranges. Public collection does not guarantee 80% coverage.
+
+`refresh-discovery` checks public food feeds, seasonal announcements and `event-sources.json` every day at 07:00 Singapore time. It excludes bulk menu/directory imports and paid OCR. The weekly full refresh still checks chain websites and menus. `seasonal.json` and stored seasonal observations are merged by chain, market, city, item and source. Confirmed end dates expire automatically. Offers with unknown ends disappear 60 days after their original announcement/start (or original checked date when neither exists); checking the source again never extends availability. New articles must have a publication date, a matching chain lead, explicit market evidence and explicit limited-time food evidence. Publication dates are never asserted as product launch dates. Source failures retain saved observations with health status; source availability cannot establish current outlet stock.
+
+**Bazaars & fairs** lists dated food events from public structured listings, initially Onz’s Singapore night-market and weekend pages, plus reviewed seeds in `events.json`. Pages are bounded and checked against robots policies. Duplicate event names/dates collapse, ended and cancelled listings disappear, and the display covers the next three months. Salam Fest 25–27 December 2026 has an official EXPO calendar reference. Individual vendor halal status is not inferred from an event listing. Missing social-only events and schedule changes remain possible.
+
+Subscribe to `/events.ics` using a calendar app’s **Subscribe from URL** function; importing a downloaded file once will not receive future listings. Calendar refresh intervals and reminders are controlled by that app. No personal ChatGPT/email/push notifications are created by deployment. `event-sources.json`, `events.json`, and `seasonal.json` contain only public event/product references, without private account or project configuration.

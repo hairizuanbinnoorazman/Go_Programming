@@ -34,6 +34,8 @@ type MenuSource struct {
 	NextSelector  string   `json:"next_selector,omitempty"`
 	RequirePrice  bool     `json:"require_price,omitempty"`
 	MaxPages      int      `json:"max_pages,omitempty"`
+	PriceNote     string   `json:"price_note,omitempty"`
+	SourceKind    string   `json:"source_kind,omitempty"`
 }
 
 func readMenuSources(root string) ([]MenuSource, error) {
@@ -128,6 +130,22 @@ func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, strin
 	items := []Row{}
 	seen := map[string]bool{}
 	for _, n := range cascadia.QueryAll(doc, selector) {
+		if source.SourceKind == "Third-party menu guide" {
+			table := n.Parent
+			for table != nil && table.Data != "table" {
+				table = table.Parent
+			}
+			if table == nil {
+				continue
+			}
+			header := strings.ToLower(selectText(table, "thead th:first-child"))
+			if header == "" {
+				header = strings.ToLower(selectText(table, "tr:first-child th:first-child"))
+			}
+			if header != "menu item" && header != "menu items" && header != "item" && header != "items" && header != "menu" {
+				continue
+			}
+		}
 		name := selectText(n, source.NameSelector)
 		if len([]rune(name)) < 2 || len([]rune(name)) > 200 || menuPrice.MatchString(name) {
 			continue
@@ -266,7 +284,7 @@ func collectMenu(ctx context.Context, f *Fetcher, source MenuSource) (Row, error
 	if len(items) == 0 {
 		return nil, errors.New("no menu items collected")
 	}
-	return Row{"id": source.ID, "names": source.Names, "branch": source.Branch, "url": source.URL, "currency": source.Currency, "items": items, "pages": pages, "fetched": fetched, "checked": now(), "partial": partial, "source_kind": "Official menu"}, nil
+	return Row{"id": source.ID, "names": source.Names, "branch": source.Branch, "url": source.URL, "currency": source.Currency, "items": items, "pages": pages, "fetched": fetched, "checked": now(), "partial": partial, "source_kind": menuSourceKind(source), "price_note": source.PriceNote}, nil
 }
 func refreshMenus(ctx context.Context, s Store, root string, hours float64) error {
 	sources, e := readMenuSources(root)
@@ -338,6 +356,17 @@ func attachMenus(restaurants []Row, menus []Row) {
 			} else if restaurantName(str(m, "branch")) == restaurantName(str(r, "address")) {
 				branch = append(branch, m)
 			}
+		}
+		// A virtual brand can share a host's certificate/address. A host's menu
+		// is not evidence of that virtual brand's dishes.
+		if strings.ReplaceAll(chainName(str(r, "name")), " ", "") == "morebatter" {
+			valid := []Row{}
+			for _, m := range branch {
+				if str(m, "source_kind") != "Third-party menu listing" || strings.Contains(str(m, "url"), "more-batter") {
+					valid = append(valid, m)
+				}
+			}
+			branch = valid
 		}
 		selected := chain
 		scope := "Shared chain menu"
@@ -435,4 +464,11 @@ func attachOpenings(restaurants []Row, root string) error {
 		}
 	}
 	return nil
+}
+
+func menuSourceKind(source MenuSource) string {
+	if source.SourceKind != "" {
+		return source.SourceKind
+	}
+	return "Official menu"
 }
