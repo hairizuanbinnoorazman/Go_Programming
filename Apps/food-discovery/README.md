@@ -135,6 +135,10 @@ Optional photo OCR uses Cloud Vision with the runtime identity, without embedded
 
 Vision usage can incur charges. The deployment helper enables Vision and permits the job identity to use APIs when OCR is enabled. Credentials and local account/project configuration remain excluded from Git and build uploads. The public catalogue and OCR cannot guarantee 80% coverage: unavailable menus remain an explicit backlog.
 
+For a one-off paid run, `scripts/collect-menu-photos.py` stages inputs, OCR results, immutable spending checkpoints and review snapshots in a supplied private bucket. It uses the active `gcloud` identity, reserves US$1 for storage/operations, assumes the paid OCR tier without free credits, and limits a run to 1,000 OCR images and a budget of at most US$10. Request reservations are checkpointed before each billable call; resuming the same work directory skips reserved/completed images. Storage retries do not retry OCR calls. Configure the bucket with uniform access, public-access prevention, a seven-day delete lifecycle and soft delete disabled. Bucket names and project settings stay outside Git.
+
+`scripts/discover-menu-documents.py` checks directory-linked operator websites with robots policies and page-size limits. `scripts/prepare-menu-evidence.py` stages PDFs, extracts available text without paid OCR and rasterizes at most two image-only pages per PDF. Raw OCR is a review queue: column collisions, superscript prices and promotional text can be wrong. Publish only a checked snapshot through `go run . import-menus --file=...` (application-default credentials) or `scripts/publish-reviewed-menus.py` (active `gcloud` identity). Both paths verify existing outlet identities and use the ingestion lease. This workflow does not enable recurring paid collection or collect Google Places content.
+
 ### Fast-food coverage and source merging
 
 Eatbook's main feed remains configured. Its verified Johor Bahru category feed adds city-specific leads at `https://eatbook.sg/category/johor-bahru/feed/`. Feeds supply research leads; they do not automatically create restaurant cards or establish halal suitability.

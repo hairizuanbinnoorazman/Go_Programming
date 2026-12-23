@@ -102,14 +102,14 @@ func run() error {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "probe":
+	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "probe":
 	default:
-		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, refresh-menus, refresh-fast-food or probe", command)
+		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, import-menus, refresh-menus, refresh-fast-food, refresh-catalogue or probe", command)
 	}
 	if flags.NArg() > 0 {
 		return errors.New("unexpected positional arguments")
 	}
-	if command == "import-evidence" && *file == "" {
+	if (command == "import-evidence" || command == "import-menus") && *file == "" {
 		return errors.New("--file is required")
 	}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -120,7 +120,7 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
+	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
 		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
 		defer stop()
 		ctx = bounded
@@ -133,6 +133,11 @@ func run() error {
 	switch command {
 	case "serve":
 		return serve(ctx, s, *root)
+	case "import-menus":
+		if e = importMenus(ctx, s, *file); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
 	case "refresh-catalogue":
 		c, e := readConfig(filepath.Join(*root, "sources.json"))
 		if e != nil {
