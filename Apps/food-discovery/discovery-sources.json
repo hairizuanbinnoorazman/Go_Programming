@@ -1,0 +1,5 @@
+[
+ {"city":"Johor Bahru","url":"https://carimakanhalal.com/kawasan/johor","target":300,"scope":"Johor Bahru district / metropolitan area; other Johor districts excluded"},
+ {"city":"Kuala Lumpur","url":"https://carimakanhalal.com/kawasan/kuala-lumpur","target":300,"scope":"Kuala Lumpur city; Selangor and Putrajaya excluded"},
+ {"city":"Penang","url":"https://carimakanhalal.com/kawasan/pulau-pinang","target":300,"scope":"Penang state, including island and mainland"}
+]

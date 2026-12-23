@@ -51,7 +51,8 @@
   {
     "id": "guide-paris-baguette-singapore",
     "names": [
-      "Paris Baguette Singapore"
+      "Paris Baguette Singapore",
+      "PARIS BAGUETTE"
     ],
     "url": "https://menuzsg.com/paris-baguette-menu-singapore/",
     "currency": "SGD",
@@ -60,7 +61,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-mr-bean",
@@ -88,7 +91,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-sanook-kitchen",
@@ -102,7 +107,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-pepper-lunch",
@@ -116,7 +123,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-encik-tan",
@@ -130,7 +139,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-tenderbest",
@@ -158,7 +169,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-crave",
@@ -172,12 +185,13 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-citrus-by-the-pool",
     "names": [
-      "CITRUS BY THE POOL",
       "Citrus By The Pool"
     ],
     "url": "https://menuzsg.com/citrus-by-the-pool-menu-singapore/",
@@ -187,7 +201,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-all-things-delicious",
@@ -201,7 +217,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-heavenly-wang",
@@ -215,7 +233,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-steak-99",
@@ -243,7 +263,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-j65",
@@ -271,7 +293,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-xw-western-grill",
@@ -285,7 +309,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-maki-san",
@@ -299,12 +325,13 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "guide-fish-co",
     "names": [
-      "FISH & CO.",
       "Fish & Co."
     ],
     "url": "https://menuzsg.com/fish-co-menu-singapore/",
@@ -314,7 +341,9 @@
     "price_selector": "td:last-child",
     "require_price": true,
     "source_kind": "Third-party menu guide",
-    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+    "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering.",
+    "brands": [],
+    "partial": true
   },
   {
     "id": "arnolds-singapore-guide",
@@ -336,13 +365,1694 @@
       "DOMINO'S PIZZA SINGAPORE PTE LTD",
       "DOMINO'S PIZZA SINGAPORE PTE. LTD",
       "DOMINO'S PIZZA SINGAPORE PTE. LTD.",
-      "DOMINO\u2019S PIZZA SINGAPORE PTE LTD"
+      "DOMINO’S PIZZA SINGAPORE PTE LTD"
     ],
     "url": "https://www.dominos.com.sg/menu-pizza",
     "currency": "SGD",
     "item_selector": "a.product-page-link[href^=\"/menu-pizza/\"]",
     "name_selector": ".menu-entry",
     "require_price": false,
-    "price_note": "Official pizza names only. Domino\u2019s requires a selected store for local prices; prices are not inferred from promotional bundles."
+    "price_note": "Official pizza names only. Domino’s requires a selected store for local prices; prices are not inferred from promotional bundles."
+  },
+  {
+    "id": "bakeinc-official",
+    "names": [
+      "BAKE INC",
+      "BAKEINC"
+    ],
+    "url": "https://www.bakeinc.sg/products",
+    "currency": "SGD",
+    "item_selector": ".product-block",
+    "name_selector": "h3",
+    "price_selector": ".price",
+    "require_price": true,
+    "partial": true,
+    "price_note": "Official online cake catalogue. Starting prices and sizes/options apply; this is a partial bakery menu and may differ from walk-in bakery stock."
+  },
+  {
+    "id": "munchi-official-beverages",
+    "names": [
+      "MUNCHI PANCAKES"
+    ],
+    "url": "https://www.munchipancakes.com/menu",
+    "currency": "SGD",
+    "item_selector": "ul.wixui-rich-text__text > li",
+    "name_selector": "h2",
+    "require_price": false,
+    "partial": true,
+    "price_note": "Beverages listed on the official menu. This partial text collection does not include pancake flavour images or prices; cold drinks are listed for bulk orders."
+  },
+  {
+    "id": "kopi-tarts-official",
+    "names": [
+      "KOPI & TARTS"
+    ],
+    "url": "https://www.kopiandtarts.com.sg/products/singapore-best-egg-tarts",
+    "currency": "SGD",
+    "item_selector": ".product-block",
+    "name_selector": ".product-name",
+    "price_selector": ".price span",
+    "require_price": true,
+    "partial": true,
+    "price_note": "Official egg-tart and online box-order catalogue. Box sizes, advance-order requirements, delivery and pickup participation apply; this is a partial menu."
+  },
+  {
+    "id": "dough-culture-official",
+    "names": [
+      "DOUGH CULTURE PTE. LTD."
+    ],
+    "url": "https://www.doughculture.com/product",
+    "currency": "SGD",
+    "item_selector": ".product-thumb",
+    "name_selector": "h3.bold:not(.price)",
+    "price_selector": "",
+    "require_price": false,
+    "partial": true,
+    "price_note": "Official product names only. Prices are not published. Check the chosen outlet for prices and selection."
+  },
+  {
+    "id": "guide-discovered-f8fb22f98c844d9f",
+    "names": [
+      "McDonald's"
+    ],
+    "url": "https://menuzsg.com/mcdonalds-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-48796286c9d95111",
+    "names": [
+      "ZUS COFFEE 68 DEGREE AVENUE, GELANG PATAH",
+      "ZUS COFFEE AEON MALL BUKIT MERTAJAM",
+      "ZUS COFFEE ANGSANA JOHOR BAHRU",
+      "ZUS COFFEE AUSTIN CREST, JOHOR BAHRU",
+      "ZUS COFFEE BANDAR BARU UDA, JOHOR BAHRU",
+      "ZUS COFFEE BANDAR DATO ONN, JOHOR BAHRU",
+      "ZUS COFFEE BANDAR MENJALARA",
+      "ZUS COFFEE BEACON EXECUTIVE SUITES, PENANG",
+      "ZUS COFFEE BINJAI 8 PREMIUM SOHO",
+      "ZUS COFFEE BOTANICA BALIK PULAU",
+      "ZUS COFFEE BUKIT DAHLIA, PASIR GUDANG",
+      "ZUS COFFEE C-MART NIBONG TEBAL",
+      "ZUS COFFEE CHAI LENG PARK, PERAI",
+      "ZUS COFFEE DESA PETALING",
+      "ZUS COFFEE DESA SETAPAK",
+      "ZUS COFFEE DESA TASIK, SUNGAI BESI",
+      "ZUS COFFEE DESIGN VILLAGE OUTLET MALL",
+      "ZUS COFFEE ECO BOREALIS, BATU KAWAN",
+      "ZUS COFFEE ECO PALLADIUM, JOHOR BAHRU",
+      "ZUS COFFEE ECO SKY",
+      "ZUS COFFEE EKOCHERAS MALL",
+      "ZUS COFFEE ETIQA TWINS",
+      "ZUS COFFEE FARLIM SQUARE, AYER ITAM",
+      "ZUS COFFEE FERRINGHI WALK",
+      "ZUS COFFEE FORTUNE CENTRA, KEPONG",
+      "ZUS COFFEE GRAVITAS BUSINESS PARK, SEBERANG PERAI, PENANG",
+      "ZUS COFFEE GURNEY PLAZA",
+      "ZUS COFFEE HOLIDAY INN EXPRESS HOTEL KL",
+      "ZUS COFFEE ICONIC POINT, SIMPANG AMPAT",
+      "ZUS COFFEE JALAN AUSTIN HEIGHTS 3, JOHOR BAHRU",
+      "ZUS COFFEE JALAN KAMPUNG BUKIT, TELUK KUMBAR, PENANG",
+      "ZUS COFFEE JALAN RAJA UDA, BUTTERWORTH",
+      "ZUS COFFEE JALAN TAMPOI SUSUR, JOHOR BAHRU",
+      "ZUS COFFEE JOHOR JAYA, JOHOR BAHRU",
+      "ZUS COFFEE KARPAL SINGH DRIVE, PENANG",
+      "ZUS COFFEE KASTURI WALK, PETALING STREET",
+      "ZUS COFFEE KENARI AVENUE @ DESA RIA, SUNGAI ARA",
+      "ZUS COFFEE KL GATEWAY MALL",
+      "ZUS COFFEE KUCHAI ENTREPRENEURS PARK",
+      "ZUS COFFEE LARKIN JAYA, JOHOR BAHRU",
+      "ZUS COFFEE LARKIN JUNCTION, JOHOR BAHRU",
+      "ZUS COFFEE MAJU UTAMA, BUKIT MERTAJAM",
+      "ZUS COFFEE MENARA IQ, TRX (GROUND FLOOR)",
+      "ZUS COFFEE MENARA WORLDWIDE",
+      "ZUS COFFEE MID VALLEY MEGAMALL",
+      "ZUS COFFEE NCER TECHNOLOGY INNOVATION CENTER, BAYAN LEPAS",
+      "ZUS COFFEE NEW WORLD PARK, GEORGETOWN",
+      "ZUS COFFEE NU SENTRAL MALL",
+      "ZUS COFFEE PANDAN JAYA, AMPANG",
+      "ZUS COFFEE PARADIGM MALL JOHOR BAHRU",
+      "ZUS COFFEE PERMAS JAYA, JOHOR BAHRU",
+      "ZUS COFFEE PERSIARAN POKOK SENA, KEPALA BATAS",
+      "ZUS COFFEE PKT LOGISTIC BATU KAWAN",
+      "ZUS COFFEE PLAZA CONLAY",
+      "ZUS COFFEE QUEENSBAY MALL",
+      "ZUS COFFEE SENTUL RAYA BOULEVARD, KUALA LUMPUR",
+      "ZUS COFFEE SETIA TRI-ANGLE, BAYAN LEPAS",
+      "ZUS COFFEE SETIA TROPIKA, JOHOR BAHRU",
+      "ZUS COFFEE SETIAWANGSA",
+      "ZUS COFFEE SOLARIS MONT KIARA",
+      "ZUS COFFEE STRAITS CITY, PENANG",
+      "ZUS COFFEE SUMMERSKYE, BAYAN LEPAS",
+      "ZUS COFFEE SUNGAI BAKAP, SEBERANG PERAI SELATAN",
+      "ZUS COFFEE SUNSHINE MALL",
+      "ZUS COFFEE SUNWAY CARNIVAL MALL",
+      "ZUS COFFEE SUNWAY VELOCITY MALL",
+      "ZUS COFFEE SURIA KLCC",
+      "ZUS COFFEE TAMAN ARA JAYA, PULAU PINANG",
+      "ZUS COFFEE TAMAN BUKIT TIRAM, ULU TIRAM, JOHOR",
+      "ZUS COFFEE TAMAN CAHAYA KOTA PUTERI, MASAI",
+      "ZUS COFFEE TAMAN CONNAUGHT, CHERAS",
+      "ZUS COFFEE TAMAN IMPIAN EMAS, SKUDAI",
+      "ZUS COFFEE TAMAN KOTA MASAI, PASIR GUDANG",
+      "ZUS COFFEE TAMAN MIDAH, CHERAS",
+      "ZUS COFFEE TAMAN PELANGI, JOHOR BAHRU",
+      "ZUS COFFEE TAMAN PERLING, JOHOR BHARU",
+      "ZUS COFFEE TAMAN SETIA INDAH, JOHOR BAHRU",
+      "ZUS COFFEE TAMAN UNGKU TUN AMINAH, SKUDAI",
+      "ZUS COFFEE TAMAN UNIVERSITI SKUDAI JOHOR",
+      "ZUS COFFEE TASEK GELUGOR, SEBERANG PERAI UTARA",
+      "ZUS COFFEE TREE SQUARE, TANJUNG BUNGAH",
+      "ZUS COFFEE VANTAGE, TANJUNG TOKONG",
+      "ZUS COFFEE WATERFRONT LIFESTYLES CENTRE, SETIA FONTAINES",
+      "ZUS COFFEE WISMA GOLDEN EAGLE REALTY"
+    ],
+    "brands": [
+      "ZUS COFFEE"
+    ],
+    "url": "https://makanmenus.my/coffee-bakeries/zus-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": ".menu-item",
+    "name_selector": "h3",
+    "price_selector": ".text-amber-400",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-11d802a71500f16a",
+    "names": [
+      "SUBWAY"
+    ],
+    "url": "https://menuzsg.com/subway-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f710155207eb7e6d",
+    "names": [
+      "THE COFFEE BEAN & TEA LEAF",
+      "THE COFFEE BEAN & TEA LEAF BEANSTRO"
+    ],
+    "url": "https://menuzsg.com/coffee-bean-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-8e35575e0c3f9a4f",
+    "names": [
+      "BURGER KING"
+    ],
+    "url": "https://menuzsg.com/burger-king-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-525c3d78b83cf190",
+    "names": [
+      "PIZZA HUT",
+      "PIZZA HUT SINGAPORE PTE LTD"
+    ],
+    "url": "https://menuprices.sg/pizza-hut-singapore-menu/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td.p",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-1107e47bf8f52023",
+    "names": [
+      "TEALIVE AEON ALMA BUKIT MERTAJAM 3",
+      "TEALIVE AUTOCITY JURU PENANG",
+      "TEALIVE BERJAYA TIMES SQUARE",
+      "TEALIVE BOTANICA, BALIK PULAU, PENANG",
+      "TEALIVE DESIGN VILLAGE OUTLET, PENANG 2",
+      "TEALIVE DT SETIA SENTRAL",
+      "TEALIVE GIANT PLENTONG, JOHOR",
+      "TEALIVE KIP MART MASAI",
+      "TEALIVE KOMPLEKS BUKIT JAMBUL, PENANG",
+      "TEALIVE LEISURE MALL 2",
+      "TEALIVE LOTUSS CHERAS 2, KUALA LUMPUR",
+      "TEALIVE LOTUSS EXTRA AMPANG",
+      "TEALIVE LOTUSS PENANG EGATE",
+      "TEALIVE MYDIN BERTAM PERDANA",
+      "TEALIVE NU SENTRAL 3",
+      "TEALIVE PEARL POINT SHOPPING MALL",
+      "TEALIVE PENAGA, PENANG",
+      "TEALIVE PENANG AIRPORT",
+      "TEALIVE PETRON SRI RAMPAI",
+      "TEALIVE PETRONAS AU 5, LEMAH KERAMAT, SELANGOR",
+      "TEALIVE PETRONAS BANDAR BARU PERDA",
+      "TEALIVE PETRONAS BAYAN BARU, PULAU PINANG",
+      "TEALIVE PETRONAS BERTAM PERDANA",
+      "TEALIVE PETRONAS CAHAYA MASAI, PASIR GUDANG",
+      "TEALIVE PETRONAS JALAN BANDAR, PASIR GUDANG, JOHOR",
+      "TEALIVE PETRONAS JALAN DATO ISMAIL HASHIM, PULAU PINANG",
+      "TEALIVE PETRONAS JALAN KEBUDAYAAN SKUDAI",
+      "TEALIVE PETRONAS JALAN YAHYA AWAL",
+      "TEALIVE PETRONAS KM11 SKUDAI",
+      "TEALIVE PETRONAS NUSA PERINTIS GELANG PATAH",
+      "TEALIVE PETRONAS PASIR PUTIH, PASIR GUDANG, JOHOR",
+      "TEALIVE PETRONAS TAMAN CEMPAKA",
+      "TEALIVE PETRONAS TAMAN MELATI",
+      "TEALIVE PETRONAS TTDI",
+      "TEALIVE PLUS QUEENSBAY MALL 2",
+      "TEALIVE PLUS SURIA KLCC",
+      "TEALIVE PRANGIN MALL",
+      "TEALIVE PUSAT PERNIAGAAN OREN",
+      "TEALIVE PV 128 2",
+      "TEALIVE SHELL JELUTONG EXPRESSWAY",
+      "TEALIVE SUNSHINE CENTRAL, PENANG",
+      "TEALIVE SUNTECH, PENANG 2",
+      "TEALIVE SUNWAY BIG BOX VILLAGE",
+      "TEALIVE SUNWAY CARNIVAL, PENANG",
+      "TEALIVE TAMAN BUKIT TIRAM, ULU TIRAM",
+      "TEALIVE TAMAN KOTA MASAI",
+      "TEALIVE TASEK GELUGOR"
+    ],
+    "brands": [
+      "TEALIVE"
+    ],
+    "url": "https://makanmenus.my/teas-desserts/tealive-menu/",
+    "currency": "MYR",
+    "item_selector": ".menu-item",
+    "name_selector": "h3",
+    "price_selector": ".text-amber-400",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-30d1af56fba0524d",
+    "names": [
+      "STARBUCKS 1ST AVENUE 134",
+      "STARBUCKS AEON BUKIT MERTAJAM 196",
+      "STARBUCKS AEON KEPONG 044",
+      "STARBUCKS ALL SEASON 307",
+      "STARBUCKS BAGAN AJAM DT 350",
+      "STARBUCKS BAYAN BARU 344",
+      "STARBUCKS CALTEX MELAWATI 336",
+      "STARBUCKS CLUB NEXUS 183",
+      "STARBUCKS DANAU KOTA DT 402",
+      "STARBUCKS DANGA BAY 209",
+      "STARBUCKS GREAT EASTERN MALL 027 (55100)",
+      "STARBUCKS GURNEY PARAGON 168",
+      "STARBUCKS HILLSIDE DT 383",
+      "STARBUCKS HYATT PLACE BUKIT JALIL 426",
+      "STARBUCKS JOHOR BAHRU CITY SQUARE 004",
+      "STARBUCKS JURU R&R DT 281",
+      "STARBUCKS NIBONG TEBAL 421",
+      "STARBUCKS NU SENTRAL 190",
+      "STARBUCKS NU TOWER 138",
+      "STARBUCKS NUSA BESTARI 395",
+      "STARBUCKS PENANG AIRPORT MAIN TERMINAL 371",
+      "STARBUCKS PENANG INTERNATIONAL AIRPORT (INTERNATIONAL) 339",
+      "STARBUCKS PETRONAS BAYU SENIBONG DT 185",
+      "STARBUCKS PETRONAS SKUDAI R&R DT (NB) 348",
+      "STARBUCKS QUEENSBAY MALL 076",
+      "STARBUCKS QUILL CITY MALL 202",
+      "STARBUCKS RESERVE ISLAND GLADES DT 445",
+      "STARBUCKS RHB CENTRE 264",
+      "STARBUCKS SOLARIA SQUARE DT 289",
+      "STARBUCKS SUNWAY ISKANDAR DT 388",
+      "STARBUCKS TANJONG TOKONG DT 162",
+      "STARBUCKS TASEK CENTRAL 358"
+    ],
+    "brands": [
+      "STARBUCKS COFFEE"
+    ],
+    "url": "https://semakmenu.my/starbucks-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f7cf18ae01cce3b2",
+    "names": [
+      "COOLBLOG AEON TAMAN UNIVERSITI",
+      "COOLBLOG ECO-SHOP ULU TIRAM",
+      "COOLBLOG GALLERIA@KOTARAYA",
+      "COOLBLOG GIANT PLENTONG",
+      "COOLBLOG GIANT TAMPOI",
+      "COOLBLOG KELAPA SAWIT",
+      "COOLBLOG KL GATEWAY MALL",
+      "COOLBLOG KLIPPA MALL",
+      "COOLBLOG LOTUS'S SEBERANG JAYA",
+      "COOLBLOG LOTUS'S TANJUNG PINANG",
+      "COOLBLOG LOTUS`S MUTIARA RINI",
+      "COOLBLOG LOTUS`S PLENTONG",
+      "COOLBLOG MASLEE CAHAYA MASAI",
+      "COOLBLOG MASLEE KOTA MASAI",
+      "COOLBLOG MASLEE LARKIN IDAMAN",
+      "COOLBLOG MASLEE PULAI PERDANA",
+      "COOLBLOG MASLEE PULAI UTAMA",
+      "COOLBLOG MASLEE TAMAN DAHLIA",
+      "COOLBLOG MASLEE TAMAN TERATAI",
+      "COOLBLOG MYDIN BERTAM",
+      "COOLBLOG MYDIN BUKIT MERTAJAM",
+      "COOLBLOG MYDIN TAMAN RINTING",
+      "COOLBLOG NSK PANDAN",
+      "COOLBLOG NSK ULU TIRAM",
+      "COOLBLOG PARADIGM MALL",
+      "COOLBLOG PAVILLION",
+      "COOLBLOG PLAZA ANGSANA",
+      "COOLBLOG POS GELANG PATAH",
+      "COOLBLOG PRANGIN MALL",
+      "COOLBLOG TAMAN AIR BIRU"
+    ],
+    "brands": [
+      "COOLBLOG"
+    ],
+    "url": "https://malaymenu.my/coolblog-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-d651d01e42dcd3ae",
+    "names": [
+      "WINGSTOP"
+    ],
+    "url": "https://menuprices.sg/wingstop-singapore-menu/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td.p",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-65287b6d6f9e857b",
+    "names": [
+      "FAMICAFE (FAMILY MART PLAZA SENTRAL)",
+      "FAMICAFE (FAMILYMART ALMA)",
+      "FAMICAFE (FAMILYMART ANGSANA JB MALL)",
+      "FAMICAFE (FAMILYMART AUTO CITY)",
+      "FAMICAFE (FAMILYMART BANGSAR SOUTH)",
+      "FAMICAFE (FAMILYMART CALTEX EGATE)",
+      "FAMICAFE (FAMILYMART CALTEX MAYANG PERMAI)",
+      "FAMICAFE (FAMILYMART DANAU NIAGA)",
+      "FAMICAFE (FAMILYMART DESA PETALING)",
+      "FAMICAFE (FAMILYMART FERRINGHI WALK)",
+      "FAMICAFE (FAMILYMART GLENEAGLES KL)",
+      "FAMICAFE (FAMILYMART GOLDEN TRIANGLE 2)",
+      "FAMICAFE (FAMILYMART ICON CITY)",
+      "FAMICAFE (FAMILYMART KEPONG)",
+      "FAMICAFE (FAMILYMART KL TRADER SQUARE)",
+      "FAMICAFE (FAMILYMART KOTA MASAI)",
+      "FAMICAFE (FAMILYMART MACHANG BUBOK)",
+      "FAMICAFE (FAMILYMART MAJU UTAMA)",
+      "FAMICAFE (FAMILYMART PETRON KOTA MASAI)",
+      "FAMICAFE (FAMILYMART PETRON TAMAN CAHAYA MASAI)",
+      "FAMICAFE (FAMILYMART PUSAT PERNIAGAAN OREN, BAGAN AJAM)",
+      "FAMICAFE (FAMILYMART SETIA TROPIKA)",
+      "FAMICAFE (FAMILYMART SOLARIA SQUARE)",
+      "FAMICAFE (FAMILYMART SRI PERMAISURI)",
+      "FAMICAFE (FAMILYMART TAMAN ADDA)",
+      "FAMICAFE (FAMILYMART TAMAN GAYA)",
+      "FAMICAFE (FAMILYMART THE BAYANA FOOD COURT)",
+      "FAMICAFE (TAMAN DANAU DESA)"
+    ],
+    "brands": [
+      "FAMICAFE"
+    ],
+    "url": "https://semakmenu.my/familymart-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-2a36642710e66b68",
+    "names": [
+      "1 MIXUE PARADIGM MALL JB",
+      "113 MIXUE JALAN BURMA",
+      "17 MIXUE GURNEY PLAZA MALL",
+      "184 MIXUE ALMA BUKIT MERTAJAM",
+      "187 MIXUE GRAVITAS",
+      "204 MIXUE RAJA UDA",
+      "224 MIXUE LOTUS'S SEBERANG JAYA",
+      "239 MIXUE MACHANG BUBOK",
+      "29 MIXUE CHERAS LEISURE MALL",
+      "365 MIXUE JALAN IPOH",
+      "368 MIXUE SEBERANG JAYA",
+      "393 MIXUE UOA BANGSAR",
+      "406 MIXUE GURNEY MALL UTM KL",
+      "42 MIXUE SUNWAY VELOCITY",
+      "468 MIXUE LOTUS'S BAGAN AJAM",
+      "495 MIXUE BERTAM INDAH",
+      "528 MIXUE ADDA HEIGHTS",
+      "542 MIXUE ECO TROPIC",
+      "574 MIXUE TAMAN PEKAKA",
+      "60 MIXUE SUNGEI WANG PLAZA",
+      "61 MIXUE ANGSANA MALL",
+      "65 MIXUE MAJU UTAMA",
+      "808 MIXUE NONG CHIK",
+      "95 MIXUE AUTO CITY",
+      "MIXUE LOTUS AMPANG"
+    ],
+    "brands": [
+      "MIXUE"
+    ],
+    "url": "https://semakmenu.my/mixue-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-4a03d9e4f26f5a01",
+    "names": [
+      "STUFF'D"
+    ],
+    "url": "https://menuzsg.com/stuffd-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-a0fc16c74f7a8ff8",
+    "names": [
+      "WOK HEY"
+    ],
+    "url": "https://menuzsg.com/wok-hey-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-8e305b29e7adc483",
+    "names": [
+      "CATALYST VENTURE SDN BHD - SR @ KEPALA BATAS",
+      "SECRET RECIPE @ RAJA UDA",
+      "SECRET RECIPE @ SUNGAI BESI",
+      "SECRET RECIPE @ SUNGAI DUA, PULAU PINANG",
+      "SECRET RECIPE @ TESCO TANJUNG PINANG",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ BATU KAWAN",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ BAYAN BARU",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ E-GATE",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ JURU, BUTTERWORTH",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ KL FESTIVAL CITY",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ MENARA UOA,BANGSAR",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ QUEENSBAY MALL",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ SRI PETALING",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ SUNGAI BESI",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ SUNGAI WANG PLAZA",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ TAMAN MELATI",
+      "SECRET RECIPE CAKES & CAFE SDN BHD - SR @ TAMAN TUN DR ISMAIL",
+      "SECRET RECIPE CAKES & CAFE SDN. BHD. - SR @ SUNWAY WELLESLEY, BUKIT MERTAJAM",
+      "SECRET RECIPE RESTAURANT SB - SR@AEON DATO ONN",
+      "SECRET RECIPE RESTAURANT SB - SR@PLAZA ANGSANA",
+      "SECRET RECIPE RESTAURANT SB - SR@TAMAN KOTA MASAI"
+    ],
+    "brands": [
+      "SECRET RECIPE"
+    ],
+    "url": "https://makanmenus.my/local-asian/secret-recipe-menu/",
+    "currency": "MYR",
+    "item_selector": ".menu-item",
+    "name_selector": "h3",
+    "price_selector": ".text-amber-400",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-fa0df7704a47a13f",
+    "names": [
+      "Jollibee"
+    ],
+    "url": "https://menuzsg.com/jollibee-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-214efd3abfb1c14a",
+    "names": [
+      "EMPIRE SUSHI AEON MALL METRO PRIMA",
+      "EMPIRE SUSHI AEON TAMAN MALURI",
+      "EMPIRE SUSHI ANGSANA MALL",
+      "EMPIRE SUSHI BERJAYA TIMES SQUARE",
+      "EMPIRE SUSHI CITY SQUARE",
+      "EMPIRE SUSHI GURNEY PLAZA",
+      "EMPIRE SUSHI LOTUS'S PENANG SG DUA",
+      "EMPIRE SUSHI LOTUS'S SERI ALAM MASAI",
+      "EMPIRE SUSHI LOTUS'S TANJUNG PINANG",
+      "EMPIRE SUSHI PARADIGM MALL JOHOR BAHRU",
+      "EMPIRE SUSHI PARADIGM MALL JOHOR BAHRU 2",
+      "EMPIRE SUSHI PAVILION BUKIT JALIL",
+      "EMPIRE SUSHI SUNWAY CARNIVAL MALL",
+      "EMPIRE SUSHI SURIA KLCC"
+    ],
+    "brands": [
+      "EMPIRE SUSHI"
+    ],
+    "url": "https://semakmenu.my/empire-sushi-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-6448dbab6c56396a",
+    "names": [
+      "KENANGAN COFFEE - NUSENTRAL",
+      "KENANGAN COFFEE - PAVILION",
+      "KENANGAN COFFEE AEON BUKIT MERTAJAM",
+      "KENANGAN COFFEE GENERAL POST OFFICE JOHOR BAHRU",
+      "KENANGAN COFFEE HEXA WALK",
+      "KENANGAN COFFEE JALAN TUN PERAK",
+      "KENANGAN COFFEE LARKIN JUNCTION",
+      "KENANGAN COFFEE PARADIGM MALL JOHOR BAHRU",
+      "KENANGAN COFFEE PLAZA MONT KIARA",
+      "KENANGAN COFFEE PUSAT PERNIAGAAN OREN BAGAN AJAM",
+      "KENANGAN COFFEE QUEENSBAY MALL",
+      "KENANGAN COFFEE SUNWAY PUTRA MALL"
+    ],
+    "brands": [
+      "KENANGAN COFFEE"
+    ],
+    "url": "https://semakmenu.my/kenangan-coffee-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-513d9f10de3ccb60",
+    "names": [
+      "CHAGEE 1ST AVENUE",
+      "CHAGEE ALL SEASONS PLACE",
+      "CHAGEE DA SQUARE",
+      "CHAGEE G VILLAGE",
+      "CHAGEE GURNEY PLAZA FLAGSHIP",
+      "CHAGEE KARPAL SINGH DRIVE",
+      "CHAGEE LOTUS KEPONG",
+      "CHAGEE QUEENSBAY",
+      "CHAGEE SUNWAY CARNIVAL",
+      "CHAGEE SUNWAY VELOCITY",
+      "CHAGEE TAMAN MOLEK",
+      "CHAGEE THE GARDENS MALL"
+    ],
+    "brands": [
+      "CHAGEE"
+    ],
+    "url": "https://semakmenu.my/chagee-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f7fc522ac4e5533f",
+    "names": [
+      "THE CHICKEN RICE SHOP 1ST AVENUE MALL",
+      "THE CHICKEN RICE SHOP AEON TAMAN MALURI",
+      "THE CHICKEN RICE SHOP BERJAYA TIMES SQUARE",
+      "THE CHICKEN RICE SHOP KIPMALL MASAI",
+      "THE CHICKEN RICE SHOP KL EAST MALL",
+      "THE CHICKEN RICE SHOP MEDINI LIFESTYLE MALL",
+      "THE CHICKEN RICE SHOP MYDIN BUKIT MERTAJAM",
+      "THE CHICKEN RICE SHOP MYTOWN SHOPPING CENTRE",
+      "THE CHICKEN RICE SHOP PARADIGM MALL JB",
+      "THE CHICKEN RICE SHOP PAVILION BUKIT JALIL",
+      "THE CHICKEN RICE SHOP SUNWAY BIG BOX",
+      "THE CHICKEN RICE SHOP SUNWAY CARNIVAL MALL"
+    ],
+    "brands": [
+      "THE CHICKEN RICE SHOP"
+    ],
+    "url": "https://malaymenu.my/the-chicken-rice-shop-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-df558cdaa2c45b69",
+    "names": [
+      "RICHEESE FACTORY GIANT PLENTONG",
+      "RICHEESE FACTORY KARPAL SINGH DRIVE",
+      "RICHEESE FACTORY KOMTAR JBCC",
+      "RICHEESE FACTORY LARKIN JUNCTION",
+      "RICHEESE FACTORY MELAWATI MALL",
+      "RICHEESE FACTORY MYTOWN",
+      "RICHEESE FACTORY PARADIGM MALL JB",
+      "RICHEESE FACTORY PASIR GUDANG",
+      "RICHEESE FACTORY PLAZA ANGSANA",
+      "RICHEESE FACTORY TOPPEN SHOPPING CENTRE",
+      "RICHEESE FACTORY VERSIS MEDINI"
+    ],
+    "brands": [
+      "RICHEESE FACTORY"
+    ],
+    "url": "https://malaymenu.my/richeese-factory-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-256d0fedd6c7dcde",
+    "names": [
+      "YOSHINOYA"
+    ],
+    "url": "https://menuzsg.com/yoshinoya-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-e0cddd125561c30d",
+    "names": [
+      "NIKU IKU"
+    ],
+    "url": "https://menuzsg.com/niku-iku-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-1a7faf3fb6cec6ce",
+    "names": [
+      "DUNKIN DONUTS - AEON ALPHA ANGLE",
+      "DUNKIN DONUTS - PAVILION DAMANSARA HEIGHT",
+      "DUNKIN DONUTS - TRX",
+      "DUNKIN' - LRT ABDULLAH HUKUM",
+      "DUNKIN' - LRT MASJID JAMEK",
+      "DUNKIN' - SHELL SKUDAI SOUTHBOUND",
+      "DUNKIN' DONUTS - PAVILLION BUKIT JALIL",
+      "DUNKIN' DONUTS - PENANG INTERNATIONAL AIRPORT (DEPARTURE)",
+      "DUNKIN' DONUTS - SHELL AMPANG",
+      "DUNKIN` DONUTS - PETRONAS TAMAN U"
+    ],
+    "brands": [
+      "DUNKIN` DONUTS"
+    ],
+    "url": "https://malaymenu.my/dunkin-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-286ac0435842e392",
+    "names": [
+      "NANDO'S AEON BUKIT INDAH",
+      "NANDO'S ALPHA ANGLE",
+      "NANDO'S BANGSAR VILLAGE",
+      "NANDO'S JURU AUTOCITY",
+      "NANDO'S MY TOWN",
+      "NANDO'S NU SENTRAL",
+      "NANDO'S QUEENSBAY MALL",
+      "NANDO'S SUNWAY CARNIVAL",
+      "NANDO`S KOMPLEKS PERNAS SOGO"
+    ],
+    "brands": [
+      "NANDO'S"
+    ],
+    "url": "https://malaymenu.my/nandos-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-8a4121111ecb492e",
+    "names": [
+      "BAKER'S COTTAGE BAKER'S COTTAGE KOTA MASAI",
+      "BAKER'S COTTAGE BAKER'S COTTAGE TAMAN BUKIT DAHLIA",
+      "BAKER'S COTTAGE BAKER'S COTTAGE TAMAN UNIVERSITI",
+      "BAKER'S COTTAGE BAYAN BARU",
+      "BAKER'S COTTAGE JALAN PAHANG",
+      "BAKER'S COTTAGE SEBERANG JAYA",
+      "BAKER'S COTTAGE SUNGAI BAKAP",
+      "BAKER'S COTTAGE TASEK GELUGOR"
+    ],
+    "brands": [
+      "BAKER'S COTTAGE"
+    ],
+    "url": "https://semakmenu.my/bakers-cottage-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-6702ea912663140f",
+    "names": [
+      "Long John Silver's"
+    ],
+    "url": "https://menuzsg.com/long-john-silvers-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-96b1f460c1afa0ca",
+    "names": [
+      "LUCKIN COFFEE - KUCHAI ENTREPRENEURS PARK (MY0022)",
+      "LUCKIN COFFEE AVENUE 7, BANGSAR SOUTH (MY0056)",
+      "LUCKIN COFFEE BUKIT DAMANSARA (MY0066)",
+      "LUCKIN COFFEE MENARA MBF (MY0051)",
+      "LUCKIN COFFEE PAVILION DAMANSARA HEIGHTS (MY0004)",
+      "LUCKIN COFFEE SUNWAY VELOCITY 2 (MY0015)",
+      "LUCKIN COFFEE TAMAN DESA SETAPAK (MY0039)",
+      "LUCKIN COFFEE THE GARDENS, SOUTH TOWER (MY0064)"
+    ],
+    "brands": [
+      "LUCKIN COFFEE"
+    ],
+    "url": "https://malaymenu.my/luckin-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-897a109c7d0349ab",
+    "names": [
+      "TEXAS CHICKEN"
+    ],
+    "url": "https://menuzsg.com/texas-chicken-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-2fbd914420243ed0",
+    "names": [
+      "US PIZZA (KOTA MASAI)",
+      "US PIZZA (MOUNT AUSTIN)",
+      "US PIZZA (NUSA BESTARI,SKUDAI)",
+      "US PIZZA (TAMAN U)",
+      "US PIZZA BUKIT MERTAJAM",
+      "US PIZZA SIMPANG AMPAT",
+      "US PIZZA SUMMERTON"
+    ],
+    "brands": [
+      "US PIZZA"
+    ],
+    "url": "https://malaymenu.my/us-pizza-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-7a2178c18a5292f2",
+    "names": [
+      "INSIDE SCOOP KIARA BAY",
+      "INSIDE SCOOP KL EAST MALL",
+      "INSIDE SCOOP NOORDIN ONE",
+      "INSIDE SCOOP QUEENSBAY MALL, PENANG",
+      "INSIDE SCOOP SAMA SQUARE",
+      "INSIDE SCOOP SUNWAY CARNIVAL"
+    ],
+    "brands": [
+      "INSIDE SCOOP"
+    ],
+    "url": "https://semakmenu.my/inside-scoop-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f712db713d1f65b6",
+    "names": [
+      "JINJJA CHICKEN"
+    ],
+    "url": "https://menuzsg.com/jinjja-chicken-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-9db84ebdc3e76ba4",
+    "names": [
+      "Pastamania"
+    ],
+    "url": "https://menuzsg.com/pastamania-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-5f156804ad6f7796",
+    "names": [
+      "GIGI COFFEE - NU SENTRAL",
+      "GIGI COFFEE - PARADIGM MALL",
+      "GIGI COFFEE 1ST AVENUE MALL",
+      "GIGI COFFEE GURNEY PLAZA",
+      "GIGI COFFEE LOTUS'S SEBERANG JAYA",
+      "GIGI COFFEE QUEENSBAY MALL"
+    ],
+    "brands": [
+      "GIGI COFFEE"
+    ],
+    "url": "https://malaymenu.my/gigi-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-260cb88c9e592cfe",
+    "names": [
+      "BUNGKUS KAW KAW AVENUE K SHOPPING MALL",
+      "BUNGKUS KAW KAW MENARA AMBANK",
+      "BUNGKUS KAW KAW PEARL POINT SHOPPING MALL",
+      "BUNGKUS KAW KAW PLAZA LOW YAT",
+      "BUNGKUS KAW KAW SUNWAY WANGSA MALL"
+    ],
+    "brands": [
+      "BUNGKUS KAW KAW"
+    ],
+    "url": "https://semakmenu.my/bungkus-kaw-kaw-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-7ea2ea85da2bb183",
+    "names": [
+      "KEDAI KOPITIAM ORIENTAL KOPI (GURNEY PLAZA)",
+      "KEDAI KOPITIAM ORIENTAL KOPI (PAVILION KUALA LUMPUR)",
+      "KEDAI KOPITIAM ORIENTAL KOPI (QUEENSBAY MALL)",
+      "KEDAI KOPITIAM ORIENTAL KOPI (SUNWAY PUTRA MALL)",
+      "KEDAI KOPITIAM ORIENTAL KOPI (SURIA KLCC)"
+    ],
+    "brands": [
+      "ORIENTAL KOPI"
+    ],
+    "url": "https://makanmenus.my/coffee-bakeries/oriental-kopi-menu/",
+    "currency": "MYR",
+    "item_selector": ".menu-item",
+    "name_selector": "h3",
+    "price_selector": ".text-amber-400",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-ccca5cee99905a9b",
+    "names": [
+      "Nando's"
+    ],
+    "url": "https://menuzsg.com/nandos-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-d302dd231c6a64f7",
+    "names": [
+      "OLDTOWN WHITE COFFEE - PEARL POINT",
+      "OLDTOWN WHITE COFFEE - PENANG INTERNATIONAL AIRPORT (DOM)",
+      "OLDTOWN WHITE COFFEE - PENANG INTERNATIONAL AIRPORT (INT)",
+      "OLDTOWN WHITE COFFEE - SRI RAMPAI",
+      "OLDTOWN WHITE COFFEE - SUNWAY PERDANA"
+    ],
+    "brands": [
+      "OLDTOWN WHITE COFFEE"
+    ],
+    "url": "https://malaymenu.my/oldtown-white-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-b4fac20c89144ea6",
+    "names": [
+      "DELICIOUS BARBEQUE SDN BHD - SEOUL GARDEN LALAPORT",
+      "OCTO JET SDN. BHD - SEOUL GARDEN ANGSANA MALL",
+      "OCTO JET SDN. BHD - SEOUL GARDEN PARADIGM MALL JB",
+      "OCTO JET SDN. BHD. - SEOUL GARDEN HOTPOT PARADIGM MALL JB",
+      "SEOUL GARDEN RESTAURANT SDN BHD - SEOUL GARDEN KORBI GRILL SUNSHINE CENTRAL MALL"
+    ],
+    "brands": [
+      "SEOUL GARDEN"
+    ],
+    "url": "https://malaymenu.my/seoul-garden-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f0cf21efba25a5d5",
+    "names": [
+      "SUKIYA MIDVALLEY MEGAMALL",
+      "SUKIYA PARADIGM MALL JOHOR BAHRU",
+      "SUKIYA SETAPAK CENTRAL",
+      "SUKIYA SUNWAY CARNIVAL",
+      "SUKIYA TOPPEN"
+    ],
+    "brands": [
+      "SUKIYA"
+    ],
+    "url": "https://malaymenu.my/sukiya-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-0ee13996ad69c3bc",
+    "names": [
+      "Poulet"
+    ],
+    "url": "https://menuzsg.com/poulet-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-e4fc857324c583f3",
+    "names": [
+      "SAN FRANCISCO COFFEE MENARA PNB",
+      "SAN FRANCISCO COFFEE PAVILLION BUKIT JALIL",
+      "SAN FRANCISCO COFFEE SOGO, KL",
+      "SAN FRANCISCO COFFEE THE HORIZON, BANGSAR"
+    ],
+    "brands": [
+      "SAN FRANCISCO COFFEE"
+    ],
+    "url": "https://malaymenu.my/san-francisco-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-14a60cb25a40afc4",
+    "names": [
+      "DUBUYO MINI QUEENSBAY MALL",
+      "DUBUYO MINI SETAPAK CENTRAL",
+      "DUBUYO PARADIGM MALL JOHOR BHARU",
+      "DUBUYO TOPPEN JOHOR BHARU"
+    ],
+    "brands": [
+      "DUBUYO"
+    ],
+    "url": "https://malaymenu.my/dubuyo-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-8dc19ed2c5c64e1b",
+    "names": [
+      "BINGXUE BANDAR BARU UDA",
+      "BINGXUE KOTA MASAI",
+      "BINGXUE SKS MART SKUDAI"
+    ],
+    "brands": [
+      "BINGXUE"
+    ],
+    "url": "https://malaymenu.my/bingxue-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-81f8916945c43e35",
+    "names": [
+      "MADAM KWAN'S PLAZA THE EXCHANGE TRX",
+      "MADAM KWAN'S QUEENSBAY MALL",
+      "MADAM KWAN'S SURIA KLCC"
+    ],
+    "brands": [
+      "MADAM KWAN'S"
+    ],
+    "url": "https://malaymenu.my/madam-kwans-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-0863617a9e374cb2",
+    "names": [
+      "HEYTEA GURNEY PLAZA",
+      "HEYTEA SUNWAY CARNIVAL MALL",
+      "HEYTEA THE MALL MID VALLEY SOUTHKEY"
+    ],
+    "brands": [
+      "HEYTEA"
+    ],
+    "url": "https://malaymenu.my/heytea-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-5fc04e3171b5c03c",
+    "names": [
+      "DOLLY DIM SUM KL EAST",
+      "DOLLY DIM SUM NU SENTRAL"
+    ],
+    "brands": [
+      "DOLLY DIM SUM"
+    ],
+    "url": "https://semakmenu.my/dolly-dim-sum-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-beb3eb077a3c7d46",
+    "names": [
+      "SWENSENS"
+    ],
+    "url": "https://menuzsg.com/swensens-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-458c454109cf97be",
+    "names": [
+      "GONG CHA (KLIPPA SHOPPING CENTRE)",
+      "GONG CHA SUNWAY VELOCITY MALL"
+    ],
+    "brands": [
+      "GONG CHA"
+    ],
+    "url": "https://malaymenu.my/gong-cha-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-e0b32a0802ef94b4",
+    "names": [
+      "MR DAKGALBI (PV128, SETAPAK)",
+      "MR DAKGALBI (THE MALL MID VALLEY SOUTHKEY, JOHOR BAHRU)"
+    ],
+    "brands": [
+      "MR. DAKGALBI"
+    ],
+    "url": "https://malaymenu.my/mr-dakgalbi-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-582ea4ad86c08bb5",
+    "names": [
+      "BOAT NOODLE - BANDAR SRI PERMAISURI",
+      "BOAT NOODLE MELAWATI MALL"
+    ],
+    "brands": [
+      "BOAT NOODLE"
+    ],
+    "url": "https://malaymenu.my/boat-noodle-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-9b9c0fa7df068ced",
+    "names": [
+      "ICHIBAN RAMEN PARADIGM JB"
+    ],
+    "brands": [
+      "ICHIBAN RAMEN"
+    ],
+    "url": "https://semakmenu.my/ichiban-ramen-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-464275440b6b8029",
+    "names": [
+      "SHABUYAKI BY NIPPON SUSHI TOPPEN SHOPPING CENTRE"
+    ],
+    "brands": [
+      "SHABUYAKI BY NIPPON SUSHI"
+    ],
+    "url": "https://makanmenus.my/japanese-korean/shabuyaki-by-nippon-sushi-menu/",
+    "currency": "MYR",
+    "item_selector": ".menu-item",
+    "name_selector": "h3",
+    "price_selector": ".text-amber-400",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu listing",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-f2d4f2e74b4e6a89",
+    "names": [
+      "FUEL SHACK KLCC"
+    ],
+    "brands": [
+      "FUEL SHACK"
+    ],
+    "url": "https://malaymenu.my/fuel-shack-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-97070795d028f40d",
+    "names": [
+      "SOPOONG KL EAST MALL"
+    ],
+    "brands": [
+      "SOPOONG"
+    ],
+    "url": "https://malaymenu.my/sopoong-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "official-ah-cheng-laksa",
+    "names": [
+      "AH CHENG LAKSA LOTUS'S KEPONG",
+      "AH CHENG LAKSA MID VALLEY MEGAMALL",
+      "AH CHENG LAKSA SOGO KL",
+      "AH CHENG LAKSA SUNWAY PUTRA MALL"
+    ],
+    "brands": [
+      "AH CHENG LAKSA"
+    ],
+    "url": "https://ahchenglaksa.com.my/ah-cheng-laksa-menu/",
+    "currency": "MYR",
+    "item_selector": ".menutext",
+    "name_selector": "strong",
+    "require_price": false,
+    "partial": true,
+    "source_kind": "Official menu",
+    "price_note": "Official dish catalogue; prices are not published in the readable catalogue. Branch availability needs checking."
+  },
+  {
+    "id": "official-tea-garden-signatures",
+    "names": [
+      "KUU BY TEA GARDEN PARADIGM MALL (MJPM)",
+      "TEA GARDEN RESTAURANT AEON KULAI (MJAK)",
+      "TEA GARDEN RESTAURANT BUKIT INDAH - ROUNDABOUT (MJBR)",
+      "TEA GARDEN RESTAURANT GELANG PATAH (MJGP)",
+      "TEA GARDEN RESTAURANT KOMTAR JBCC (MJCC)",
+      "TEA GARDEN RESTAURANT KOTA MASAI (MJKM)",
+      "TEA GARDEN RESTAURANT SERI ALAM (MJSA)",
+      "TEA GARDEN RESTAURANT SUNGAI BESI (MWSB)",
+      "TEA GARDEN RESTAURANT SUTERA UTAMA (MJSU)",
+      "TEA GARDEN RESTAURANT TAMAN GAYA (MJGY)",
+      "TEA GARDEN RESTAURANT TROPIKA WELCOME CENTRE (MJST)"
+    ],
+    "brands": [
+      "TEA GARDEN"
+    ],
+    "url": "https://www.teagarden.com.my/tea-garden-signature-menu-guide",
+    "currency": "MYR",
+    "item_selector": "h2",
+    "name_selector": "span[style*=\"color: rgb(179, 102, 18)\"]",
+    "require_price": false,
+    "partial": true,
+    "source_kind": "Official menu",
+    "price_note": "Three signature dishes described by the Malaysian operator; partial menu without published prices. Check branch availability."
+  },
+  {
+    "id": "guide-discovered-a206574d803c391a",
+    "names": [
+      "THE COFFEE BEAN & TEA LEAF AEON MALL TEBRAU CITY",
+      "THE COFFEE BEAN & TEA LEAF BANDAR SRI PERMAISURI",
+      "THE COFFEE BEAN & TEA LEAF BANGSAR VILLAGE II",
+      "THE COFFEE BEAN & TEA LEAF BORA BORA BATU FERRINGHI",
+      "THE COFFEE BEAN & TEA LEAF BOTANICA BALIK PULAU",
+      "THE COFFEE BEAN & TEA LEAF CALTEX TUN RAZAK",
+      "THE COFFEE BEAN & TEA LEAF CHERAS LEISURE MALL",
+      "THE COFFEE BEAN & TEA LEAF E-GATE COMMERCIAL CENTRE",
+      "THE COFFEE BEAN & TEA LEAF G HOTEL GURNEY",
+      "THE COFFEE BEAN & TEA LEAF GRAVITY GREEN",
+      "THE COFFEE BEAN & TEA LEAF GURNEY WALK",
+      "THE COFFEE BEAN & TEA LEAF HIGHWAY AUTOCITY",
+      "THE COFFEE BEAN & TEA LEAF ICON CITY",
+      "THE COFFEE BEAN & TEA LEAF IKANO BATU KAWAN",
+      "THE COFFEE BEAN & TEA LEAF JOHOR BAHRU CITY SQUARE",
+      "THE COFFEE BEAN & TEA LEAF MID VALLEY MEGAMALL",
+      "THE COFFEE BEAN & TEA LEAF MOULMEIN RISE",
+      "THE COFFEE BEAN & TEA LEAF NOVO AMPANG",
+      "THE COFFEE BEAN & TEA LEAF ONE SHAMELIN MALL",
+      "THE COFFEE BEAN & TEA LEAF PARADIGM MALL JOHOR BAHRU (KIOSK)",
+      "THE COFFEE BEAN & TEA LEAF PARADIGM MALL JOHOR BAHRU 2",
+      "THE COFFEE BEAN & TEA LEAF PAVILION KUALA LUMPUR",
+      "THE COFFEE BEAN & TEA LEAF PEARL POINT SHOPPING MALL",
+      "THE COFFEE BEAN & TEA LEAF PLAZA PELANGI",
+      "THE COFFEE BEAN & TEA LEAF QUEENSBAY MALL",
+      "THE COFFEE BEAN & TEA LEAF STRAITS QUAY",
+      "THE COFFEE BEAN & TEA LEAF SUMMERTON",
+      "THE COFFEE BEAN & TEA LEAF THE PROMENADE"
+    ],
+    "brands": [
+      "THE COFFEE BEAN & TEA LEAF"
+    ],
+    "url": "https://malaymenu.my/coffee-bean-tea-leaf-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-e01c9a3c906d41d8",
+    "names": [
+      "THE SOUP SPOON",
+      "The Soup Spoon +"
+    ],
+    "url": "https://menuzsg.com/the-soup-spoon-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-e10440e4580bed13",
+    "names": [
+      "DELIFRANCE"
+    ],
+    "url": "https://menuzsg.com/delifrance-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Singapore menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-5d9bebe59a7aac1e",
+    "names": [
+      "LLAOLLAO AEON BANDAR DATO' ONN",
+      "LLAOLLAO AEON MALL METRO PRIMA",
+      "LLAOLLAO BERJAYA TIMES SQUARE",
+      "LLAOLLAO DESIGN VILLAGE OUTLET MALL",
+      "LLAOLLAO GURNEY PLAZA",
+      "LLAOLLAO MYTOWN SHOPPING CENTRE",
+      "LLAOLLAO PARADIGM MALL JOHOR",
+      "LLAOLLAO PAVILION DAMANSARA HEIGHTS"
+    ],
+    "brands": [
+      "LLAOLLAO MALAYSIA"
+    ],
+    "url": "https://malaymenu.my/llaollao-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-02f97804da00ab3b",
+    "names": [
+      "CHATRAMUE AEON ALPHA ANGLE",
+      "CHATRAMUE MELAWATI MALL",
+      "CHATRAMUE PARADIGM MALL JB",
+      "CHATRAMUE PAVILION BUKIT JALIL",
+      "CHATRAMUE PAVILION DAMANSARA HEIGHTS",
+      "CHATRAMUE SUNSHINE CENTRAL MALL"
+    ],
+    "brands": [
+      "CHATRAMUE MALAYSIA"
+    ],
+    "url": "https://malaymenu.my/chatramue-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-608efb22d81b3aa4",
+    "names": [
+      "TACO BELL 1ST AVENUE MALL",
+      "TACO BELL BANDAR SRI PERMAISURI",
+      "TACO BELL BATU KAWAN",
+      "TACO BELL CITY JUNCTION"
+    ],
+    "brands": [
+      "TACO BELL MALAYSIA"
+    ],
+    "url": "https://malaymenu.my/taco-bell-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-0a2674575215fa77",
+    "names": [
+      "RESTORAN SUSHI YA JELUTONG",
+      "RESTORAN SUSHI YA SUNGAI NIBONG",
+      "RESTORAN SUSHI YA SUNSHINE CENTRAL MALL FARLIM"
+    ],
+    "brands": [
+      "RESTORAN SUSHI YA"
+    ],
+    "url": "https://malaymenu.my/sushi-ya-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-5bc481d315278ce0",
+    "names": [
+      "BIG APPLE DONUTS & COFFEE, AEON ALPHA ANGLE"
+    ],
+    "brands": [
+      "BIG APPLE DONUTS & COFFEE"
+    ],
+    "url": "https://malaymenu.my/big-apple-donuts-coffee-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices, sizes, order channels and outlet participation may differ; check the source and selected outlet before ordering.",
+    "source_kind": "Third-party menu guide",
+    "partial": true
+  },
+  {
+    "id": "guide-discovered-9c2d1a59f119696a",
+    "names": [
+      "A107 - MIDVALLEY LG",
+      "A110 - PLAZA GURNEY",
+      "A123 - AUNTIE ANNE'S KOMPLEKS PERNAS SOGO",
+      "A123 - KOMPLEKS PERNAS SOGO",
+      "A127 - SUNGEI WANG",
+      "A132 - AUNTIE ANNE'S PENANG SENTRAL",
+      "A135 - CITY SQUARE",
+      "A144 - GURNEY PARAGON MALL",
+      "A148 - KOMTAR JBCC",
+      "A151 - QUILL CITY MALL",
+      "A154 - MIDVALLEY L3",
+      "A163 - MYTOWN",
+      "A169 - MIDVALLEY SOUTHKEY",
+      "A175- AEON TEBRAU",
+      "A187 - AUNTIE ANNE'S ANGSANA JOHOR BAHRU MALL"
+    ],
+    "brands": [
+      "AUNTIE ANNE'S"
+    ],
+    "url": "https://menuharga.my/auntie-annes-menu/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "partial": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices and outlet participation may differ; confirm with the selected outlet before ordering."
+  },
+  {
+    "id": "guide-discovered-46488ab1a1e8cf3c",
+    "names": [
+      "BASK BEAR COFFEE AEON TAMAN MALURI",
+      "BASK BEAR COFFEE ANGSANA MALL, JOHOR BAHRU",
+      "BASK BEAR COFFEE GRAVITAS, PERMATANG PAUH",
+      "BASK BEAR COFFEE KOTA MASAI, PASIR GUDANG",
+      "BASK BEAR COFFEE MAJU UTAMA, BUKIT MERTAJAM",
+      "BASK BEAR COFFEE SHELL MOUNT AUSTIN, JOHOR BAHRU",
+      "BASK BEAR COFFEE TAMAN DAYA DT, JOHOR",
+      "BASK BEAR COFFEE VANDA BUSINESS PARK",
+      "BASK BEAR COFFEE WANGSA WALK MALL, KUALA LUMPUR"
+    ],
+    "brands": [
+      "BASK BEAR COFFEE"
+    ],
+    "url": "https://semakmenu.my/bask-bear-menu-malaysia/",
+    "currency": "MYR",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td:last-child",
+    "require_price": true,
+    "source_kind": "Third-party menu guide",
+    "partial": true,
+    "price_note": "Publisher-reported shared Malaysia menu reference. Prices and outlet participation may differ; confirm with the selected outlet before ordering."
   }
 ]

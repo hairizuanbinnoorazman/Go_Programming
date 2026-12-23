@@ -54,7 +54,9 @@ func handler(s Store, root string) http.Handler {
 		}
 		if r.URL.Path == "/digest.json" {
 			w.Header().Set("Content-Type", "application/json")
-			_ = json.NewEncoder(w).Encode(cached)
+			body, finish := publicBody(w, r)
+			defer finish()
+			_ = json.NewEncoder(body).Encode(cached)
 			return
 		}
 		b, e := dashboard(cached, root)
@@ -63,7 +65,9 @@ func handler(s Store, root string) http.Handler {
 			return
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		_, _ = w.Write(b)
+		body, finish := publicBody(w, r)
+		defer finish()
+		_, _ = body.Write(b)
 	})
 	return mux
 }
@@ -107,14 +111,14 @@ func run() error {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "refresh-discovery", "probe":
+	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "refresh-discovery", "import-catalogue", "refresh-regional", "refresh-ratings", "probe":
 	default:
 		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, import-menus, refresh-menus, refresh-fast-food, refresh-catalogue or probe", command)
 	}
 	if flags.NArg() > 0 {
 		return errors.New("unexpected positional arguments")
 	}
-	if (command == "import-evidence" || command == "import-menus") && *file == "" {
+	if (command == "import-evidence" || command == "import-menus" || command == "import-catalogue") && *file == "" {
 		return errors.New("--file is required")
 	}
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -125,7 +129,7 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh-discovery" || command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
+	if command == "refresh-ratings" || command == "import-catalogue" || command == "refresh-regional" || command == "refresh-discovery" || command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
 		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
 		defer stop()
 		ctx = bounded
@@ -138,6 +142,21 @@ func run() error {
 	switch command {
 	case "serve":
 		return serve(ctx, s, *root)
+	case "import-catalogue":
+		if e = importCatalogue(ctx, s, *file); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
+	case "refresh-ratings":
+		if e = refreshRatings(ctx, s, *root); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
+	case "refresh-regional":
+		if e = refreshRegional(ctx, s, *root); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
 	case "import-menus":
 		if e = importMenus(ctx, s, *file); e != nil {
 			return e

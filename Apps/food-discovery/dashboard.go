@@ -132,7 +132,7 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 }
 func collect(ctx context.Context, s Store, root string) (Row, error) {
 	data := Row{}
-	for _, table := range []string{"leads", "outlets", "evidence", "health", "menus", "events", "seasonal"} {
+	for _, table := range []string{"leads", "outlets", "evidence", "health", "menus", "events", "seasonal", "ratings"} {
 		rows, e := s.List(ctx, table)
 		if e != nil {
 			return nil, e
@@ -157,6 +157,11 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["branch"], "reason": "Saved operator or personal evidence", "category": "Saved place", "status": strings.ReplaceAll(str(r, "kind"), "_", " "), "claim": r["claim"], "checked": r["checked"], "references": []Row{{"url": r["url"], "label": "Saved evidence", "date": r["checked"]}}})
 	}
 	for _, r := range data["outlets"].([]Row) {
+		if str(r, "city") != "Singapore" {
+			if expiry := str(r, "certificate_expires"); expiry != "" && expiry < regionalDay(time.Now()) {
+				continue
+			}
+		}
 		if fastFood.MatchString(str(r, "name")) {
 			continue
 		}
@@ -164,7 +169,13 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		if str(r, "source_kind") != "" {
 			label = str(r, "source_kind")
 		}
-		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "outlet_key": r["key"], "establishment_type": r["establishment_type"], "reason": "Saved directory observation. Check the current outlet certificate; no opening date is established.", "category": "Directory find", "status": "Directory observation", "claim": "Directory reference " + str(r, "number"), "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": label, "date": r["last_seen"]}}})
+		reason := "Saved directory observation. Check the current outlet certificate; no opening date is established."
+		claim := "Directory reference " + str(r, "number")
+		if str(r, "city") != "Singapore" {
+			reason = "Public directory observation with checked location. " + str(r, "geographic_scope") + ". No opening date is established."
+			claim = str(r, "claim")
+		}
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "outlet_key": r["key"], "brand": r["brand"], "establishment_type": r["establishment_type"], "reason": reason, "category": "Directory find", "status": "Directory observation", "claim": claim, "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": label, "date": r["last_seen"]}}})
 	}
 	filtered := []Row{}
 	for _, r := range restaurants {
@@ -207,6 +218,7 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	}
 	storedMenus := data["menus"].([]Row)
 	attachMenus(filtered, storedMenus)
+	attachRatings(filtered, data["ratings"].([]Row))
 	menuSummaries := []Row{}
 	dishCount := 0
 	for _, m := range data["menus"].([]Row) {
@@ -219,6 +231,7 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	sortRestaurants(filtered, "opening")
 	data["restaurants"] = filtered
 	data["coverage"] = coverageReport(filtered)
+	data["all_location_coverage"] = allLocationCoverage(data["outlets"].([]Row), filtered, storedMenus, data["ratings"].([]Row))
 	data["seasonal"] = groupSeasonal(seasonal)
 	sources, e := readFastFoodSources(root)
 	if e != nil {
@@ -226,6 +239,11 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	}
 	chains := fastFoodRecords(sources, data["outlets"].([]Row), data["health"].([]Row), data["leads"].([]Row))
 	attachChainMenus(chains, storedMenus)
+	for _, chain := range chains {
+		outlets := asRows(chain["outlets"])
+		attachRatings(outlets, data["ratings"].([]Row))
+		chain["outlets"] = outlets
+	}
 	for _, chain := range chains {
 		chain["seasonal_items"] = []Row{}
 		for _, group := range data["seasonal"].([]Row) {

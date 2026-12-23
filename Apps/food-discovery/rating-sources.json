@@ -1,0 +1,4 @@
+[
+ {"name":"Go Makan","url":"https://go-makan.com/restaurants","parser":"go-makan"},
+ {"name":"MoreBetter halal restaurants","url":"https://morebetter.sg/blog/best-halal-restaurants-singapore","parser":"morebetter"}
+]

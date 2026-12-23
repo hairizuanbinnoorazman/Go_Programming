@@ -25,6 +25,7 @@ func restaurantName(s string) string { return strings.ToLower(strings.Join(strin
 type MenuSource struct {
 	ID            string   `json:"id"`
 	Names         []string `json:"names"`
+	Brands        []string `json:"brands,omitempty"`
 	URL           string   `json:"url"`
 	Currency      string   `json:"currency"`
 	Branch        string   `json:"branch,omitempty"`
@@ -36,6 +37,7 @@ type MenuSource struct {
 	MaxPages      int      `json:"max_pages,omitempty"`
 	PriceNote     string   `json:"price_note,omitempty"`
 	SourceKind    string   `json:"source_kind,omitempty"`
+	Partial       bool     `json:"partial,omitempty"`
 }
 
 func readMenuSources(root string) ([]MenuSource, error) {
@@ -118,6 +120,8 @@ func selectText(n *html.Node, selector string) string {
 
 var bareSGDPrice = regexp.MustCompile(`(?i)^(?:from\s+)?\d{1,4}\.\d{2}(?:\s*[–-]\s*\d{1,4}\.\d{2})?$`)
 
+var menuNameHeaders = map[string]bool{"menu item": true, "menu items": true, "item": true, "items": true, "menu": true, "drink": true, "drinks": true, "beverage": true, "beverages": true, "food": true, "foods": true, "product": true, "products": true, "pizza": true, "pizzas": true, "makanan": true, "minuman": true, "hidangan": true, "nama menu": true, "nama item": true}
+
 var menuPrice = regexp.MustCompile(`(?i)(?:S\$|SGD|RM|MYR|\$)\s*\d[\d,.]*(?:\s*\+\+)?`)
 
 func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, string, error) {
@@ -144,7 +148,7 @@ func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, strin
 			if header == "" {
 				header = strings.ToLower(selectText(table, "tr:first-child th:first-child"))
 			}
-			if header != "menu item" && header != "menu items" && header != "item" && header != "items" && header != "menu" {
+			if !menuNameHeaders[header] {
 				continue
 			}
 		}
@@ -158,19 +162,31 @@ func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, strin
 			prices := []string{}
 			for _, p := range cascadia.QueryAll(n, sel) {
 				for _, v := range menuPrice.FindAllString(nodeText(p), -1) {
+					upper := strings.ToUpper(v)
+					if source.Currency == "MYR" && (strings.HasPrefix(upper, "S$") || strings.HasPrefix(upper, "SGD")) {
+						continue
+					}
+					if source.Currency == "SGD" && (strings.HasPrefix(upper, "RM") || strings.HasPrefix(upper, "MYR")) {
+						continue
+					}
 					if len(prices) < 8 {
 						prices = append(prices, v)
 					}
 				}
 			}
 			// A few publisher tables put SGD in the column heading, with
-			// bare decimal prices in the cells. Accept only that explicit case.
-			if len(prices) == 0 && source.SourceKind == "Third-party menu guide" && source.Currency == "SGD" {
+			// bare decimal prices in the cells. Accept only an explicit matching currency.
+			if len(prices) == 0 && source.SourceKind == "Third-party menu guide" {
 				table := n.Parent
 				for table != nil && table.Data != "table" {
 					table = table.Parent
 				}
-				if table != nil && strings.Contains(strings.ToUpper(selectText(table, "thead th:last-child")), "SGD") {
+				header := ""
+				if table != nil {
+					header = strings.ToUpper(selectText(table, "thead th:last-child"))
+				}
+				explicit := source.Currency == "SGD" && (strings.Contains(header, "SGD") || strings.Contains(header, "S$")) || source.Currency == "MYR" && regexp.MustCompile(`\b(?:MYR|RM)\b`).MatchString(header)
+				if explicit {
 					for _, p := range cascadia.QueryAll(n, sel) {
 						value := nodeText(p)
 						if bareSGDPrice.MatchString(value) {
@@ -248,7 +264,7 @@ func collectMenu(ctx context.Context, f *Fetcher, source MenuSource) (Row, error
 	items := []Row{}
 	pages := []string{}
 	fetched := ""
-	partial := false
+	partial := source.Partial
 	for page != "" {
 		if seenPages[page] {
 			return nil, errors.New("menu pagination loop")
@@ -302,16 +318,37 @@ func collectMenu(ctx context.Context, f *Fetcher, source MenuSource) (Row, error
 	if len(items) == 0 {
 		return nil, errors.New("no menu items collected")
 	}
-	return Row{"id": source.ID, "names": source.Names, "branch": source.Branch, "url": source.URL, "currency": source.Currency, "items": items, "pages": pages, "fetched": fetched, "checked": now(), "partial": partial, "source_kind": menuSourceKind(source), "price_note": source.PriceNote}, nil
+	return Row{"id": source.ID, "names": source.Names, "brands": source.Brands, "branch": source.Branch, "url": source.URL, "currency": source.Currency, "items": items, "pages": pages, "fetched": fetched, "checked": now(), "partial": partial, "source_kind": menuSourceKind(source), "price_note": source.PriceNote}, nil
 }
 func refreshMenus(ctx context.Context, s Store, root string, hours float64) error {
 	sources, e := readMenuSources(root)
 	if e != nil {
 		return e
 	}
+	healthRows, e := s.List(ctx, "health")
+	if e != nil {
+		return e
+	}
+	attempted := map[string]string{}
+	for _, h := range healthRows {
+		attempted[str(h, "source")] = str(h, "checked")
+	}
+	sort.SliceStable(sources, func(i, j int) bool {
+		return attempted["Menu · "+sources[i].Names[0]] < attempted["Menu · "+sources[j].Names[0]]
+	})
+	budget, stop := context.WithTimeout(ctx, 3*time.Minute)
+	defer stop()
 	f := newFetcher(s, hours)
-	for _, source := range sources {
-		r, e := collectMenu(ctx, f, source)
+	for index, source := range sources {
+		if e = ctx.Err(); e != nil {
+			return e
+		}
+		if budget.Err() != nil {
+			return health(ctx, s, "Menu refresh backlog", "PARTIAL", fmt.Sprintf("%d of %d sources attempted within the run budget; older attempts are prioritised next run. Saved menus retained.", index, len(sources)), now())
+		}
+		bounded, cancel := context.WithTimeout(budget, 8*time.Second)
+		r, e := collectMenu(bounded, f, source)
+		cancel()
 		if e != nil {
 			if e = health(ctx, s, "Menu · "+source.Names[0], "ERROR", e.Error()+". Previous menu retained if available.", ""); e != nil {
 				return e
@@ -329,7 +366,7 @@ func refreshMenus(ctx context.Context, s Store, root string, hours float64) erro
 			return e
 		}
 	}
-	return nil
+	return health(ctx, s, "Menu refresh backlog", "OK", fmt.Sprintf("All %d configured sources attempted within the run budget. Failed sources retain their saved menus.", len(sources)), now())
 }
 func asRows(v any) []Row {
 	b, _ := json.Marshal(v)
@@ -352,13 +389,19 @@ func menuSummary(m Row) Row {
 func attachMenus(restaurants []Row, menus []Row) {
 	byName := map[string][]Row{}
 	byOutlet := map[string][]Row{}
+	byBrand := map[string][]Row{}
 	for _, m := range menus {
+		for _, b := range asStrings(m["brands"]) {
+			byBrand[chainName(b)] = append(byBrand[chainName(b)], m)
+		}
 		keys := asStrings(m["outlet_keys"])
 		if len(keys) > 0 {
 			for _, key := range keys {
 				byOutlet[key] = append(byOutlet[key], m)
 			}
-			continue
+			if str(m, "scope") != "shared" {
+				continue
+			}
 		}
 		for _, name := range asStrings(m["names"]) {
 			key := restaurantName(name)
@@ -367,8 +410,24 @@ func attachMenus(restaurants []Row, menus []Row) {
 	}
 	for _, r := range restaurants {
 		chain := []Row{}
-		branch := append([]Row{}, byOutlet[str(r, "outlet_key")]...)
-		for _, m := range byName[restaurantName(str(r, "name"))] {
+		branch := []Row{}
+		for _, m := range byOutlet[str(r, "outlet_key")] {
+			if menuInCity(m, str(r, "city")) {
+				if str(m, "scope") == "shared" {
+					chain = append(chain, m)
+				} else {
+					branch = append(branch, m)
+				}
+			}
+		}
+		candidates := append([]Row{}, byName[restaurantName(str(r, "name"))]...)
+		if b := str(r, "brand"); b != "" {
+			candidates = append(candidates, byBrand[chainName(b)]...)
+		}
+		for _, m := range candidates {
+			if !menuInCity(m, str(r, "city")) {
+				continue
+			}
 			if str(m, "branch") == "" {
 				chain = append(chain, m)
 			} else if restaurantName(str(m, "branch")) == restaurantName(str(r, "address")) {
@@ -395,7 +454,16 @@ func attachMenus(restaurants []Row, menus []Row) {
 		summaries := []Row{}
 		items := []Row{}
 		seen := map[string]bool{}
+		seenSources := map[string]bool{}
 		for _, m := range selected {
+			sourceKey := str(m, "id")
+			if sourceKey == "" {
+				sourceKey = str(m, "url") + "|" + str(m, "branch")
+			}
+			if sourceKey != "|" && seenSources[sourceKey] {
+				continue
+			}
+			seenSources[sourceKey] = true
 			summaries = append(summaries, menuSummary(m))
 			for _, v := range asRows(m["items"]) {
 				key := restaurantName(str(v, "name"))

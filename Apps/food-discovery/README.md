@@ -42,6 +42,9 @@ The emulator is for testing; its records are not durable. Unset `FIRESTORE_EMULA
 go run . refresh
 go run . refresh-menus
 go run . refresh-fast-food
+go run . refresh-regional
+go run . refresh-ratings
+go run . import-catalogue --file=snapshot.json
 go run . render --out=output
 go run . import-evidence --file=evidence.json
 go run . import-seed --file=seed.json
@@ -65,7 +68,7 @@ The deployment script enables required APIs, creates a separate named Firestore 
 
 The web identity has `roles/datastore.viewer`; jobs have `roles/datastore.user`. Both role bindings are conditional on this app's named database. The deployer needs permissions to enable APIs, manage Firestore databases and index exemptions, manage Artifact Registry and service identities/IAM bindings, build images, and deploy/invoke Cloud Run resources. The project's Cloud Build identity needs permission to push images to the repository and write build logs. No service-account keys are embedded.
 
-The service has minimum instances 0, maximum 10, request-based CPU, and concurrency 40. Jobs run manually, through the weekly full refresh, or through daily discovery at 07:00 Asia/Singapore, with one task, no retries and a 10-minute timeout. A Firestore lease prevents overlapping ingestion jobs. Dashboard requests never trigger feed refreshes.
+The service has minimum instances 0, maximum 10, request-based CPU, concurrency 40 and 512 MiB memory. Jobs run manually, through the weekly full refresh, through regional discovery at 06:00, or through event/seasonal discovery at 07:00 Asia/Singapore, with one task, no retries and a 10-minute timeout. A Firestore lease prevents overlapping ingestion jobs. Dashboard requests never trigger feed refreshes.
 
 ```sh
 ./scripts/refresh.sh
@@ -85,11 +88,11 @@ The schedule and timezone come from `REFRESH_SCHEDULE` and `REFRESH_TIMEZONE` in
 
 ## Menu collection and dish search
 
-`menu-sources.json` maps restaurant names to public official menu URLs and CSS extraction rules. Initial sources are WOKE Ramen, The Ramen Stall and Phat Bee. The collector fetches their HTML, extracts dish names and published prices, follows bounded same-origin pagination where configured, and stores the result in Firestore. This is website collection, with no common menu API, AI model, browser session or paid API involved.
+`menu-sources.json` maps restaurant names to public operator and attributed publisher menu URLs and CSS extraction rules. The collector fetches their HTML, extracts actual dish names and any published prices, follows bounded same-origin pagination where configured, and stores the result in Firestore. Daily collection has a three-minute budget and rotates least-recently-attempted sources so unavailable pages do not block the remaining sources. This HTML collection uses no paid API.
 
 The collector honors robots.txt, uses the existing 24-hour conditional HTTP cache, pauses between fresh pagination requests and limits each source to five pages and 500 unique dishes. Menu records retain source URLs, currency, retrieval/check dates, completeness and restaurant-name scope. An unavailable site, robots prohibition or parsing failure appears in source health and retains the previous successful menu. A pagination limit marks the result PARTIAL. Old cache chunks are retained as described below.
 
-Menus are shared across records with the same name, ignoring only case and extra whitespace. A source can list explicit aliases in `names`; it can set `branch` to an exact outlet address to override a shared menu for that branch. Menu records do not change halal suitability claims or opening dates. Prices are source observations; options, taxes and service charges must be checked at the official menu.
+Menus are shared across records with the same name, ignoring only case and extra whitespace. A source can list explicit aliases in `names` and independently established chain identities in `brands`; it can set `branch` to an exact outlet address to override a shared menu for that branch. Shared snapshots stay shared even when their current outlet keys are saved. Country and currency guards prevent sharing Singapore menus with Malaysian outlets. Menu records do not change halal suitability claims or opening dates. Prices are source observations; options, taxes, service charges and branch availability must be checked at the official menu.
 
 Dish search includes collected menu item names. Cards show searchable dishes, published prices, source links and retrieval dates. “With menus” filters the list to covered restaurants. Coverage is incomplete; most stalls do not yet have a configured official menu source. Image-only menus, PDFs, JavaScript-only menus and private ordering APIs are not extracted by this version. Site markup changes may require updating the configured selectors.
 
@@ -169,7 +172,7 @@ These source and template changes take effect in the deployed service after a ne
 - `template.html`: the original responsive dashboard, with city/search/view filters and attributed references.
 - Firestore collections: `food_leads`, `food_outlets`, `food_evidence`, `food_health`, `food_cache`, `food_cache_chunks`, `food_menus`, `food_locks`. Deterministic hashed document IDs deduplicate records and avoid URL/path issues. Row data is stored as unindexed JSON. Cache bodies are content-addressed chunks well below the document size limit. Unreferenced old cache chunks are retained; periodic garbage collection is not implemented.
 
-All original coverage limitations remain: MUIS keyword observations are not a complete directory, truncated results are PARTIAL, missing outlets do not imply revocation, and article titles do not establish suitability or opening dates. Failed sources are shown as ERROR without discarding saved discoveries or last successful checks. Website schema changes may require maintenance. There is no automatic JAKIM integration, article-to-outlet inference or opening-date extraction. Chain detection and keyword filtering are heuristic. Source labels can include articles outside the configured region. Publisher and operator statements remain distinct from certification.
+All original coverage limitations remain: MUIS keyword observations are not a complete directory, truncated results are PARTIAL, missing outlets do not imply revocation, and article titles do not establish suitability or opening dates. Failed sources are shown as ERROR without discarding saved discoveries or last successful checks. Website schema changes may require maintenance. Malaysian discovery uses an independent certificate mirror, rather than a direct JAKIM API. There is no automatic article-to-outlet inference or opening-date extraction. Chain detection and keyword filtering are heuristic. Source labels can include articles outside the configured region. Publisher and operator statements remain distinct from certification.
 
 The dashboard preserves the original full-list filtering behavior. It loads the saved restaurant/outlet dataset rather than paginating it; a much larger catalog would need paginated search. Firestore and Cloud Run can scale independently, while the low-frequency ingestion job remains serialized.
 
@@ -206,3 +209,23 @@ The **Chains & menus** view merges sources and branches into one chain/market ca
 **Bazaars & fairs** lists dated food events from public structured listings, initially Onz’s Singapore night-market and weekend pages, plus reviewed seeds in `events.json`. Pages are bounded and checked against robots policies. Duplicate event names/dates collapse, ended and cancelled listings disappear, and the display covers the next three months. Salam Fest 25–27 December 2026 has an official EXPO calendar reference. Individual vendor halal status is not inferred from an event listing. Missing social-only events and schedule changes remain possible.
 
 Subscribe to `/events.ics` using a calendar app’s **Subscribe from URL** function; importing a downloaded file once will not receive future listings. Calendar refresh intervals and reminders are controlled by that app. No personal ChatGPT/email/push notifications are created by deployment. `event-sources.json`, `events.json`, and `seasonal.json` contain only public event/product references, without private account or project configuration.
+
+### Malaysian discovery, ratings and all-location coverage
+
+`discovery-sources.json` configures CariMakanHalal's public Johor, Kuala Lumpur and Penang indexes. This is an independent mirror of certificate information, not the official JAKIM service. `refresh-regional` checks certificate dates, geographic boundaries, addresses and distinct certificate/address identities. It excludes internal hotel production kitchens and unrelated districts. Johor Bahru includes its surrounding urban district; Penang includes both the island and mainland. Initial collection published 300 distinct outlets in each region. The daily regional job maintains a minimum target of 300, checks saved outlets in rotation, then refreshes ratings and configured menus. Source failures preserve saved observations and remain visible in source health. Inferred cuisine tags and generated food photographs are never treated as menus.
+
+`rating-sources.json` configures publisher-quoted ratings from GoMakan and MoreBetter. `scripts/collect-public-ratings.py` additionally supports cached public Top-Rated.online listings with its ten-second crawl delay. Ratings require an existing outlet matched by name and address; ambiguous branches are skipped. Each observation preserves platform, publisher, source URL and check date. Abbreviated review counts remain labelled as rounded or lower bounds instead of becoming invented exact counts. Review text and reviewer profiles are not published. Different publisher observations are retained separately rather than averaged.
+
+`/digest.json` exposes `all_location_coverage`: distinct stored outlets, including fast food, plus unmatched curated restaurants, with total, menu, rating and target counts by location. Chain profiles and additional sources do not increase this denominator. The menu target is 80% in every location as well as overall; a partial menu counts as menu data and is visibly labelled. Meeting the restaurant-count target does not establish menu completion. Menus from public guides are attributed, retain currency and scope, and do not establish current branch availability or prices.
+
+`import-catalogue` validates an entire snapshot's outlet identities, country/currency scopes and ratings before writing. Imports hold the normal ingestion lease and are resumable rather than transactional across documents. `scripts/admin-import.py --file=/path/to/snapshot.json --binary=/path/to/food-discovery` obtains the active gcloud token in memory without writing credentials; deployed jobs continue using their runtime identities.
+
+### Private S3 OCR run
+
+For the separately authorized US$20 OCR run, `scripts/collect-s3-menu-ocr.py` stores original images, normalized inputs, OCR results and durable spending checkpoints in a private S3 bucket. Bucket/configuration identifiers remain outside Git. The bucket requires blocked public access, enforced bucket ownership, AES256 encryption and a seven-day expiration lifecycle. The run supports Textract or Cloud Vision; Vision sends image bytes directly to the API while image storage remains in S3. The run configuration records the selected regional paid-tier price and verification date. Verify current pricing before a new run.
+
+The optional collection helpers require Python and the packages in `scripts/requirements-collection.txt`; install these in a separate virtual environment. They are not needed by the deployed Go service. Keep downloaded source pages, images, run configuration and snapshots in a temporary directory outside the repository.
+
+The budget subtracts prior OCR spending and a US$2 reserve before calculating new request capacity. Each request is reserved locally and in S3 before billing; uncertain requests are not retried. Existing images and input hashes are deduplicated. A missing remote checkpoint is restored from the local checkpoint; an expired run without either checkpoint stops instead of resetting its allowance. This is a conservative cost estimate rather than a billing statement. Recurring deployment jobs keep `OCR_IMAGE_LIMIT=0`.
+
+Only confidently extracted dish/price pairs become proposed menus. Multi-column or uncertain transcriptions require visual review, and historical menu photos retain that limitation. Access challenges are recorded rather than bypassed. OCR spending alone cannot supply menus for restaurants without accessible menu images; the 80% target remains an explicit backlog when sources are unavailable.

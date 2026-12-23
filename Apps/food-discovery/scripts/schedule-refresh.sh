@@ -43,3 +43,18 @@ gcloud scheduler jobs "$operation" http "${SERVICE_NAME}-daily-discovery" \
  --oauth-service-account-email="$SCHEDULER_ACCOUNT" --oauth-token-scope=https://www.googleapis.com/auth/cloud-platform \
  --attempt-deadline=60s --max-retry-attempts=0 "${common[@]}" \
  --format='json(schedule,timeZone,state)'
+
+# Regional discovery has its own time budget and cannot overlap the 07:00 digest.
+gcloud run jobs add-iam-policy-binding "${SERVICE_NAME}-regional" --region="$GOOGLE_CLOUD_REGION" \
+ --member="serviceAccount:${SCHEDULER_ACCOUNT}" --role=roles/run.invoker "${common[@]}" >/dev/null
+REGIONAL_URI="https://run.googleapis.com/v2/projects/${GOOGLE_CLOUD_PROJECT}/locations/${GOOGLE_CLOUD_REGION}/jobs/${SERVICE_NAME}-regional:run"
+operation=create
+if gcloud scheduler jobs describe "${SERVICE_NAME}-daily-regional" --location="$GOOGLE_CLOUD_REGION" "${common[@]}" >/dev/null 2>&1; then operation=update; fi
+headers=(--headers='Content-Type=application/json')
+if [[ "$operation" == update ]]; then headers=(--update-headers='Content-Type=application/json'); fi
+gcloud scheduler jobs "$operation" http "${SERVICE_NAME}-daily-regional" \
+ --location="$GOOGLE_CLOUD_REGION" --schedule='0 6 * * *' --time-zone="$REFRESH_TIMEZONE" \
+ --uri="$REGIONAL_URI" --http-method=POST "${headers[@]}" --message-body='{}' \
+ --oauth-service-account-email="$SCHEDULER_ACCOUNT" --oauth-token-scope=https://www.googleapis.com/auth/cloud-platform \
+ --attempt-deadline=60s --max-retry-attempts=0 "${common[@]}" \
+ --format='json(schedule,timeZone,state)'

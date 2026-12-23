@@ -14,7 +14,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/firestore"
+	"golang.org/x/oauth2"
 	"google.golang.org/api/iterator"
+	"google.golang.org/api/option"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -55,7 +57,13 @@ func newStore(ctx context.Context) (*FireStore, error) {
 	if database == "" {
 		database = "(default)"
 	}
-	c, e := firestore.NewClientWithDatabase(ctx, project, database)
+	options := []option.ClientOption{}
+	// Optional short-lived administrator token for local imports. Production uses
+	// its existing workload identity; no refresh token or key file is required.
+	if token := os.Getenv("FOOD_ADMIN_ACCESS_TOKEN"); token != "" {
+		options = append(options, option.WithTokenSource(oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})))
+	}
+	c, e := firestore.NewClientWithDatabase(ctx, project, database, options...)
 	if e != nil {
 		return nil, e
 	}

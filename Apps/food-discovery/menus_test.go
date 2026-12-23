@@ -235,7 +235,7 @@ func TestDownloadedAdditionalChainMenus(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	files := map[string]string{"arnolds-singapore-guide": "food-new-menu-.html", "dominos-singapore-official": "food-new-menu-menu-pizza.html", "more-batter": "food-discovery-more-batter-menu.html", "guide-mr-bean": "food-menu-guide-sample.html", "guide-pepper-lunch": "food-guide-pepper-lunch-menu-singapore.html", "guide-sanook-kitchen": "food-guide-sanook-kitchen-menu-singapore.html"}
+	files := map[string]string{"arnolds-singapore-guide": "food-new-menu-.html", "dominos-singapore-official": "food-new-menu-menu-pizza.html", "more-batter": "food-discovery-more-batter-menu.html", "guide-mr-bean": "food-menu-guide-sample.html", "guide-pepper-lunch": "food-guide-pepper-lunch-menu-singapore.html", "guide-sanook-kitchen": "food-guide-sanook-kitchen-menu-singapore.html", "bakeinc-official": "food-bakeinc-products.html", "munchi-official-beverages": "food-munchi-menu.html", "kopi-tarts-official": "food-kopi-tarts.html", "dough-culture-official": "food-dough-culture.html"}
 	for _, source := range sources {
 		if files[source.ID] == "" {
 			continue
@@ -245,9 +245,134 @@ func TestDownloadedAdditionalChainMenus(t *testing.T) {
 			t.Fatal(e)
 		}
 		items, _, e := parseMenuPage(body, source, source.URL)
-		if e != nil || len(items) < 10 {
+		minimum := 10
+		if source.ID == "munchi-official-beverages" || source.ID == "kopi-tarts-official" {
+			minimum = 6
+		}
+		if e != nil || len(items) < minimum {
 			t.Fatal(source.ID, len(items), e)
 		}
 		t.Log(source.ID, len(items))
 	}
+}
+
+func TestDownloadedMenuGuideProposals(t *testing.T) {
+	path := os.Getenv("MENU_GUIDE_PROPOSALS")
+	cache := os.Getenv("MENU_GUIDE_CACHE")
+	if path == "" || cache == "" {
+		t.Skip("optional downloaded menu guide fixtures")
+	}
+	b, e := os.ReadFile(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var sources []MenuSource
+	if e = json.Unmarshal(b, &sources); e != nil {
+		t.Fatal(e)
+	}
+	approved := []MenuSource{}
+	report := []Row{}
+	for _, source := range sources {
+		body, e := os.ReadFile(filepath.Join(cache, id(source.URL)+".html"))
+		if e != nil {
+			t.Fatal(e)
+		}
+		items, _, e := parseMenuPage(body, source, source.URL)
+		if e != nil {
+			t.Fatal(source.ID, e)
+		}
+		if len(items) >= 2 {
+			approved = append(approved, source)
+		}
+		examples := []string{}
+		for _, item := range items[:min(3, len(items))] {
+			examples = append(examples, str(item, "name"))
+		}
+		report = append(report, Row{"url": source.URL, "currency": source.Currency, "names": source.Names, "items": len(items), "examples": examples})
+	}
+	if len(approved) < 30 {
+		t.Fatal("Too few valid source templates", len(approved))
+	}
+	if out := os.Getenv("MENU_GUIDE_APPROVED_OUT"); out != "" {
+		data, _ := json.MarshalIndent(approved, "", "  ")
+		if e = os.WriteFile(out, data, 0600); e != nil {
+			t.Fatal(e)
+		}
+		data, _ = json.MarshalIndent(report, "", "  ")
+		os.WriteFile(out+".report.json", data, 0600)
+	}
+	t.Logf("%d of %d sources contain at least two explicit menu rows", len(approved), len(sources))
+}
+
+func TestPrepareDownloadedMenuSnapshot(t *testing.T) {
+	out := os.Getenv("MENU_PREPARE_SNAPSHOT")
+	if out == "" {
+		t.Skip("optional downloaded-source snapshot preparation")
+	}
+	livePath := os.Getenv("MENU_LIVE_FIXTURE")
+	cache := os.Getenv("MENU_GUIDE_CACHE")
+	operatorCache := os.Getenv("MENU_OPERATOR_CACHE")
+	if livePath == "" || cache == "" {
+		t.Fatal("missing source fixtures")
+	}
+	b, e := os.ReadFile(livePath)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var live struct {
+		Outlets []Row `json:"outlets"`
+	}
+	if e = json.Unmarshal(b, &live); e != nil {
+		t.Fatal(e)
+	}
+	sources, e := readMenuSources(".")
+	if e != nil {
+		t.Fatal(e)
+	}
+	snapshot := CatalogueSnapshot{}
+	sourcesUsed := 0
+	for _, source := range sources {
+		body, e := os.ReadFile(filepath.Join(cache, id(source.URL)+".html"))
+		if e != nil && operatorCache != "" {
+			body, e = os.ReadFile(filepath.Join(operatorCache, id(source.URL)+".html"))
+		}
+		if e != nil {
+			continue
+		}
+		items, _, e := parseMenuPage(body, source, source.URL)
+		if e != nil || len(items) < 2 {
+			continue
+		}
+		keys := []string{}
+		for _, r := range live.Outlets {
+			if !menuInCity(Row{"currency": source.Currency}, str(r, "city")) {
+				continue
+			}
+			found := false
+			for _, name := range source.Names {
+				if restaurantName(name) == restaurantName(str(r, "name")) {
+					found = true
+				}
+			}
+			if found {
+				keys = append(keys, str(r, "key"))
+			}
+		}
+		if len(keys) == 0 {
+			continue
+		}
+		sourcesUsed++
+		snapshot.Menus = append(snapshot.Menus, Row{"id": source.ID, "names": source.Names, "brands": source.Brands, "outlet_keys": keys, "scope": "shared", "url": source.URL, "currency": source.Currency, "items": items, "fetched": now(), "checked": now(), "partial": true, "source_kind": menuSourceKind(source), "price_note": source.PriceNote})
+	}
+	if sourcesUsed < 30 {
+		t.Fatal("too few valid source menus", sourcesUsed)
+	}
+	data, e := json.MarshalIndent(snapshot, "", "  ")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = os.WriteFile(out, data, 0600); e != nil {
+		t.Fatal(e)
+	}
+	t.Logf("Prepared %d sourced menu records", sourcesUsed)
 }

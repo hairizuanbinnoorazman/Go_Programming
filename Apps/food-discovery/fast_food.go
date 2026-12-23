@@ -80,7 +80,13 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 		matches := []Row{}
 		seen := map[string]bool{}
 		for _, outlet := range outlets {
-			if s.Market != "Singapore" || str(outlet, "city") != "Singapore" || !matchesChain(str(outlet, "name"), s) {
+			inCity := false
+			for _, city := range s.Cities {
+				if city == str(outlet, "city") {
+					inCity = true
+				}
+			}
+			if !inCity || !matchesChain(str(outlet, "name"), s) {
 				continue
 			}
 			key := strings.ToLower(strings.TrimSpace(str(outlet, "address")))
@@ -88,12 +94,15 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 				continue
 			}
 			seen[key] = true
-			matches = append(matches, Row{"name": outlet["name"], "address": outlet["address"], "outlet_key": outlet["key"], "checked": outlet["last_seen"], "url": outlet["source"]})
+			matches = append(matches, Row{"name": outlet["name"], "address": outlet["address"], "outlet_key": outlet["key"], "city": outlet["city"], "checked": outlet["last_seen"], "url": outlet["source"]})
 		}
 		sort.Slice(matches, func(i, j int) bool { return str(matches[i], "address") < str(matches[j], "address") })
 		row["outlets"] = matches
 		if len(matches) > 0 {
 			row["status"] = "MUIS outlet observations; check current certificate"
+			if s.Market != "Singapore" {
+				row["status"] = "Independent JAKIM mirror observations; check current certificate"
+			}
 		}
 		for _, h := range healthRows {
 			if str(h, "source") == "Fast food · "+s.ID+" · "+s.Market {
