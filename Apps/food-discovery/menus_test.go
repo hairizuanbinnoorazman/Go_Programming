@@ -225,3 +225,29 @@ func TestGuideCurrencyMustBeExplicitForBarePrices(t *testing.T) {
 		t.Fatal("currency guessed", items)
 	}
 }
+
+func TestDownloadedAdditionalChainMenus(t *testing.T) {
+	root := os.Getenv("MENU_ADDITIONAL_FIXTURES")
+	if root == "" {
+		t.Skip("set MENU_ADDITIONAL_FIXTURES for downloaded public page checks")
+	}
+	sources, e := readMenuSources(".")
+	if e != nil {
+		t.Fatal(e)
+	}
+	files := map[string]string{"arnolds-singapore-guide": "food-new-menu-.html", "dominos-singapore-official": "food-new-menu-menu-pizza.html", "more-batter": "food-discovery-more-batter-menu.html", "guide-mr-bean": "food-menu-guide-sample.html", "guide-pepper-lunch": "food-guide-pepper-lunch-menu-singapore.html", "guide-sanook-kitchen": "food-guide-sanook-kitchen-menu-singapore.html"}
+	for _, source := range sources {
+		if files[source.ID] == "" {
+			continue
+		}
+		body, e := os.ReadFile(filepath.Join(root, files[source.ID]))
+		if e != nil {
+			t.Fatal(e)
+		}
+		items, _, e := parseMenuPage(body, source, source.URL)
+		if e != nil || len(items) < 10 {
+			t.Fatal(source.ID, len(items), e)
+		}
+		t.Log(source.ID, len(items))
+	}
+}

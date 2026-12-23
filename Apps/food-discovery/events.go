@@ -65,7 +65,7 @@ func jsonLD(body []byte) ([]Row, error) {
 	return rows, nil
 }
 
-var eventWords = regexp.MustCompile(`(?i)food|bazaar|pasar malam|salam\s*fest|salaam\s*fest|twilight|makbesar|flea|gastrobeats`)
+var eventWords = regexp.MustCompile(`(?i)food[ -]*(?:fest(?:ival)?|fair|expo|market|bazaar|carnival)|bazaar|pasar[ -]*malam|salam\s*fest|salaam\s*fest|twilight|mak[ -]*besar|flea|gastrobeats|night[ -]*market|matsuri`)
 
 func parseEventPage(body []byte, source string) ([]Row, error) {
 	nodes, e := jsonLD(body)
@@ -219,6 +219,9 @@ func upcomingEvents(rows []Row, at time.Time) []Row {
 	seen := map[string]Row{}
 	sgt := time.FixedZone("SGT", 8*3600)
 	for _, r := range rows {
+		if !eventWords.MatchString(str(r, "name")) {
+			continue
+		}
 		if cancelled, _ := r["cancelled"].(bool); cancelled {
 			continue
 		}

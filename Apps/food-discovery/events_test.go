@@ -16,6 +16,15 @@ func TestEventParsingAndExpiry(t *testing.T) {
 	if got := upcomingEvents(append(rows, rows...), at); len(got) != 1 {
 		t.Fatal(got)
 	}
+	class := clone(rows[0])
+	class["name"] = "A Little Taste of Watercolor Food Illustration Class"
+	if len(upcomingEvents([]Row{class}, at)) != 0 {
+		t.Fatal("food art class included as bazaar")
+	}
+	classBody := strings.Replace(string(body), "Salam Fest", str(class, "name"), 1)
+	if classes, _ := parseEventPage([]byte(classBody), "https://example.com/class"); len(classes) != 0 {
+		t.Fatal("art class collected", classes)
+	}
 	after, _ := parseTime("2026-12-28T00:00:00+08:00")
 	if len(upcomingEvents(rows, after)) != 0 {
 		t.Fatal("ended event retained")

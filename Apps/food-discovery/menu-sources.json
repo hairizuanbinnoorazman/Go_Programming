@@ -315,5 +315,34 @@
     "require_price": true,
     "source_kind": "Third-party menu guide",
     "price_note": "Publisher-reported shared menu. Prices and outlet participation have not been verified with the operator; check before ordering."
+  },
+  {
+    "id": "arnolds-singapore-guide",
+    "names": [
+      "ARNOLD'S"
+    ],
+    "url": "https://menuprices.sg/arnold-fried-chicken-menu-singapore/",
+    "currency": "SGD",
+    "item_selector": "table tbody tr",
+    "name_selector": "td:first-child",
+    "price_selector": "td.p",
+    "require_price": true,
+    "source_kind": "Third-party menu listing",
+    "price_note": "Publisher-reported operator online-store prices. Shared reference only; check the selected outlet, order channel and current prices."
+  },
+  {
+    "id": "dominos-singapore-official",
+    "names": [
+      "DOMINO'S PIZZA SINGAPORE PTE LTD",
+      "DOMINO'S PIZZA SINGAPORE PTE. LTD",
+      "DOMINO'S PIZZA SINGAPORE PTE. LTD.",
+      "DOMINO\u2019S PIZZA SINGAPORE PTE LTD"
+    ],
+    "url": "https://www.dominos.com.sg/menu-pizza",
+    "currency": "SGD",
+    "item_selector": "a.product-page-link[href^=\"/menu-pizza/\"]",
+    "name_selector": ".menu-entry",
+    "require_price": false,
+    "price_note": "Official pizza names only. Domino\u2019s requires a selected store for local prices; prices are not inferred from promotional bundles."
   }
 ]
