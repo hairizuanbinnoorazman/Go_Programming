@@ -121,6 +121,11 @@ func (s *FireStore) Put(ctx context.Context, table, key string, r Row, insertOnl
 				for _, k := range []string{"first_seen", "city", "source"} {
 					v[k] = old[k]
 				}
+				for _, k := range []string{"source_kind", "establishment_type", "scheme"} {
+					if v[k] == nil {
+						v[k] = old[k]
+					}
+				}
 			}
 			if table == "health" && str(v, "success") == "" {
 				v["success"] = old["success"]
@@ -134,6 +139,48 @@ func (s *FireStore) Put(ctx context.Context, table, key string, r Row, insertOnl
 	})
 }
 func (s *FireStore) Close() error { return s.client.Close() }
+
+// Bulk catalogue refreshes run under the existing ingestion lease. Preserve the
+// first observation while avoiding thousands of serial read/write transactions.
+func (s *FireStore) PutRows(ctx context.Context, table string, rows map[string]Row) error {
+	old, e := s.List(ctx, table)
+	if e != nil {
+		return e
+	}
+	previous := map[string]Row{}
+	for _, r := range old {
+		key := str(r, "key")
+		if table == "menus" {
+			key = str(r, "id")
+		}
+		previous[key] = r
+	}
+	bw := s.client.BulkWriter(ctx)
+	defer bw.End()
+	jobs := []*firestore.BulkWriterJob{}
+	for key, r := range rows {
+		v := clone(r)
+		if prior := previous[key]; prior != nil && table == "outlets" {
+			v["first_seen"] = prior["first_seen"]
+		}
+		b, e := json.Marshal(v)
+		if e != nil {
+			return e
+		}
+		job, e := bw.Set(s.doc(table, key), map[string]any{"json": string(b)})
+		if e != nil {
+			return e
+		}
+		jobs = append(jobs, job)
+	}
+	bw.Flush()
+	for _, job := range jobs {
+		if _, e = job.Results(); e != nil {
+			return e
+		}
+	}
+	return nil
+}
 
 // Cache bodies are immutable, content-addressed chunks below Firestore's 1 MiB limit.
 const chunkSize = 384 * 1024

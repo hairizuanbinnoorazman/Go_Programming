@@ -7,6 +7,7 @@ if [[ -f .env ]]; then source .env; fi
 : "${FIRESTORE_DATABASE:=food-discovery}"
 : "${SERVICE_NAME:=food-discovery}"
 : "${ARTIFACT_REPOSITORY:=food-discovery}"
+: "${OCR_IMAGE_LIMIT:=0}"
 export CLOUDSDK_CORE_PROJECT="$GOOGLE_CLOUD_PROJECT"
 export CLOUDSDK_RUN_REGION="$GOOGLE_CLOUD_REGION"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
@@ -15,6 +16,9 @@ READER="${SERVICE_NAME}-web@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com"
 WRITER="${SERVICE_NAME}-jobs@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com"
 
 gcloud services enable run.googleapis.com firestore.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com iam.googleapis.com
+if (( OCR_IMAGE_LIMIT > 0 )); then
+ gcloud services enable vision.googleapis.com
+fi
 if ! gcloud firestore databases describe --database="$FIRESTORE_DATABASE" >/dev/null 2>&1; then
  gcloud firestore databases create --database="$FIRESTORE_DATABASE" --location="$GOOGLE_CLOUD_REGION" --type=firestore-native --delete-protection
 fi
@@ -38,9 +42,13 @@ for binding in "${READER}|roles/datastore.viewer" "${WRITER}|roles/datastore.use
  gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" --member="serviceAccount:${account}" --role="$role" \
   --condition="expression=resource.name == '${DB_RESOURCE}',title=food-discovery-database" --quiet >/dev/null
 done
+if (( OCR_IMAGE_LIMIT > 0 )); then
+ gcloud projects add-iam-policy-binding "$GOOGLE_CLOUD_PROJECT" --member="serviceAccount:${WRITER}" \
+  --role=roles/serviceusage.serviceUsageConsumer --condition=None --quiet >/dev/null
+fi
 # Uses the project's configured Cloud Build identity; it needs Artifact Registry Writer.
 gcloud builds submit --config=cloudbuild.yaml --substitutions="_IMAGE=${IMAGE}" .
-ENV_VARS="GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},FIRESTORE_DATABASE=${FIRESTORE_DATABASE}"
+ENV_VARS="GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},FIRESTORE_DATABASE=${FIRESTORE_DATABASE},OCR_IMAGE_LIMIT=${OCR_IMAGE_LIMIT}"
 for task in seed refresh; do
  command=refresh; [[ "$task" == seed ]] && command=import-seed
  gcloud run jobs deploy "${SERVICE_NAME}-${task}" --image="$IMAGE" --region="$GOOGLE_CLOUD_REGION" \

@@ -51,5 +51,7 @@
     "NeNe Chicken",
     "Fried Chicken Master"
   ],
-  "cache_hours": 24
+  "cache_hours": 24,
+  "directory_snapshot_url": "https://raw.githubusercontent.com/zootato/singapore-halal-establishments/main/halal_establishments.json",
+  "public_menu_api": "https://muslimowned.sg/api/v1/public/halal?page=1"
 }

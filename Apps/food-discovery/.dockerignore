@@ -5,3 +5,6 @@ index.html
 digest.json
 output
 *_test.go
+.aws
+.codex
+.agents

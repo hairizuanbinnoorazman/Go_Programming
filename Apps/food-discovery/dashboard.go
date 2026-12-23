@@ -150,7 +150,11 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		if fastFood.MatchString(str(r, "name")) {
 			continue
 		}
-		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "reason": "Observed in a MUIS keyword search. This is a directory find, with no opening date established.", "category": "Directory find", "status": "MUIS directory observation", "claim": "Directory reference " + str(r, "number"), "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": "MUIS directory", "date": r["last_seen"]}}})
+		label := "MUIS directory"
+		if str(r, "source_kind") != "" {
+			label = str(r, "source_kind")
+		}
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "outlet_key": r["key"], "establishment_type": r["establishment_type"], "reason": "Saved directory observation. Check the current outlet certificate; no opening date is established.", "category": "Directory find", "status": "Directory observation", "claim": "Directory reference " + str(r, "number"), "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": label, "date": r["last_seen"]}}})
 	}
 	filtered := []Row{}
 	for _, r := range restaurants {
@@ -191,9 +195,18 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		return nil, e
 	}
 	attachMenus(filtered, data["menus"].([]Row))
+	menuSummaries := []Row{}
+	dishCount := 0
+	for _, m := range data["menus"].([]Row) {
+		dishCount += len(asRows(m["items"]))
+		menuSummaries = append(menuSummaries, menuSummary(m))
+	}
+	data["menus"] = menuSummaries
+	data["menu_item_count"] = dishCount
 	attachMapLinks(filtered)
 	sortRestaurants(filtered, "opening")
 	data["restaurants"] = filtered
+	data["coverage"] = coverageReport(filtered)
 	data["seasonal"] = groupSeasonal(seasonal)
 	sources, e := readFastFoodSources(root)
 	if e != nil {

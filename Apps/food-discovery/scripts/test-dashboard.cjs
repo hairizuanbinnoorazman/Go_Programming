@@ -24,4 +24,8 @@ const profile={chain_id:'mcdonalds',name:"McDonald's",market:'Singapore',cities:
 vm.runInContext('DATA.fast_food='+JSON.stringify([profile,{...profile,market:'Malaysia',cities:['Johor Bahru','Penang']}])+';',context);
 nodes.view.value='fastfood';nodes.menuOnly.checked=true;vm.runInContext('render()',context);assert.equal(order().length,1);assert.match(nodes.cards.innerHTML,/Malaysia/);assert.match(nodes.cards.innerHTML,/Manual check needed/);
 assert.match(html,/<option>Johor Bahru<\/option>/);
-console.log('Dashboard search, menus, sorting, Johor Bahru and grouped fast food passed.');
+vm.runInContext('DATA.restaurants='+JSON.stringify(Array.from({length:65},(_,i)=>row('Place '+String(i).padStart(2,'0'),'','')))+';',context);
+nodes.view.value='discover';nodes.city.value='All cities';nodes.menuOnly.checked=false;vm.runInContext('render()',context);assert.equal(order().length,60);
+vm.runInContext('resultPage=1;render(true)',context);assert.equal(order().length,5);
+nodes.search.value='Place 00';vm.runInContext('render()',context);assert.deepEqual(order(),['Place 00']);
+console.log('Dashboard search, menus, sorting, city filters, chain grouping and pagination passed.');

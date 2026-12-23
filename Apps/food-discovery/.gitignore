@@ -3,3 +3,6 @@ food-discovery
 index.html
 digest.json
 output/
+.aws
+.codex
+.agents

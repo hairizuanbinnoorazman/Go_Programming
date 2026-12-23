@@ -121,6 +121,20 @@ The script reads project, region, service and hostname from environment variable
 
 ## Data and behavior
 
+### Expanded directory and the 80% menu target
+
+`directory_snapshot_url` imports eating-establishment records from the attributed community mirror of MUIS. Central kitchens and catering companies are excluded. This is broader than the keyword watchlist, but is not a claim to include every Singapore restaurant or to verify every certificate in real time. Saved source, certificate number, address and observation date stay attached to each outlet.
+
+`public_menu_api` follows the documented public MuslimOwned.sg halal catalogue pagination. Menu records attach by certificate identity rather than similar names. Only explicit dish/price lines count; placeholders such as “No published price list found yet” do not. Third-party prices are labelled and can differ from dine-in prices. Source refreshes retain existing menus when a provider fails.
+
+`go run . refresh-catalogue` imports the broad directory and public menus; the regular `refresh` also includes these steps. Bulk writes preserve first-observation dates and use the existing ingestion lease. Source errors and partial coverage appear in source health. `/digest.json` includes `coverage` with the outlet denominator, menus, percentage, target and remaining outlet count. The target remains **80%**; importing the directory does not imply the target has been met.
+
+The dashboard renders 60 result cards per page while retaining search over all saved records. Menu metadata avoids duplicating the full dish list inside every source reference. Individual menu items remain in each restaurant's `menu_items`; top-level menu records expose `item_count`, with the aggregate in `menu_item_count`.
+
+Optional photo OCR uses Cloud Vision with the runtime identity, without embedded keys. `OCR_IMAGE_LIMIT=0` disables it; a positive value caps new public-photo checks per run at at most 1,000. OCR results are cached by photo URL. Only photos with at least two same-line dish/currency/price pairs produce a partial menu, labelled as machine transcription with the original photo linked. Food photographs without readable menu prices never count. No Google Places photo collection is performed by this adapter.
+
+Vision usage can incur charges. The deployment helper enables Vision and permits the job identity to use APIs when OCR is enabled. Credentials and local account/project configuration remain excluded from Git and build uploads. The public catalogue and OCR cannot guarantee 80% coverage: unavailable menus remain an explicit backlog.
+
 ### Fast-food coverage and source merging
 
 Eatbook's main feed remains configured. Its verified Johor Bahru category feed adds city-specific leads at `https://eatbook.sg/category/johor-bahru/feed/`. Feeds supply research leads; they do not automatically create restaurant cards or establish halal suitability.

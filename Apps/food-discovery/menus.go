@@ -307,20 +307,32 @@ func asStrings(v any) []string {
 	_ = json.Unmarshal(b, &ss)
 	return ss
 }
+func menuSummary(m Row) Row {
+	c := clone(m)
+	delete(c, "items")
+	c["item_count"] = len(asRows(m["items"]))
+	return c
+}
 func attachMenus(restaurants []Row, menus []Row) {
+	byName := map[string][]Row{}
+	byOutlet := map[string][]Row{}
+	for _, m := range menus {
+		keys := asStrings(m["outlet_keys"])
+		if len(keys) > 0 {
+			for _, key := range keys {
+				byOutlet[key] = append(byOutlet[key], m)
+			}
+			continue
+		}
+		for _, name := range asStrings(m["names"]) {
+			key := restaurantName(name)
+			byName[key] = append(byName[key], m)
+		}
+	}
 	for _, r := range restaurants {
-		chain, branch := []Row{}, []Row{}
-		for _, m := range menus {
-			matches := false
-			for _, name := range asStrings(m["names"]) {
-				if restaurantName(name) == restaurantName(str(r, "name")) {
-					matches = true
-					break
-				}
-			}
-			if !matches {
-				continue
-			}
+		chain := []Row{}
+		branch := append([]Row{}, byOutlet[str(r, "outlet_key")]...)
+		for _, m := range byName[restaurantName(str(r, "name"))] {
 			if str(m, "branch") == "" {
 				chain = append(chain, m)
 			} else if restaurantName(str(m, "branch")) == restaurantName(str(r, "address")) {
@@ -333,23 +345,25 @@ func attachMenus(restaurants []Row, menus []Row) {
 			selected = branch
 			scope = "Branch menu"
 		}
-		r["menus"] = selected
-		r["menu_scope"] = scope
-		r["menu_items"] = []Row{}
+		summaries := []Row{}
 		items := []Row{}
 		seen := map[string]bool{}
 		for _, m := range selected {
+			summaries = append(summaries, menuSummary(m))
 			for _, v := range asRows(m["items"]) {
-				k := restaurantName(str(v, "name"))
-				if !seen[k] {
-					seen[k] = true
+				key := restaurantName(str(v, "name"))
+				if !seen[key] {
+					seen[key] = true
 					items = append(items, v)
 				}
 			}
 		}
+		r["menus"] = summaries
+		r["menu_scope"] = scope
 		r["menu_items"] = items
 	}
 }
+
 func validateOpening(r Row) error {
 	date := str(r, "opening_date")
 	if date == "" {

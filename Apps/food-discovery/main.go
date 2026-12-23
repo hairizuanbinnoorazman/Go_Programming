@@ -102,7 +102,7 @@ func run() error {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "refresh-menus", "refresh-fast-food", "probe":
+	case "serve", "refresh", "render", "import-evidence", "import-seed", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "probe":
 	default:
 		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, refresh-menus, refresh-fast-food or probe", command)
 	}
@@ -120,7 +120,7 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" {
+	if command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
 		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
 		defer stop()
 		ctx = bounded
@@ -133,6 +133,18 @@ func run() error {
 	switch command {
 	case "serve":
 		return serve(ctx, s, *root)
+	case "refresh-catalogue":
+		c, e := readConfig(filepath.Join(*root, "sources.json"))
+		if e != nil {
+			return e
+		}
+		if e = refreshDirectory(ctx, s, c); e != nil {
+			return e
+		}
+		if e = refreshPublicMenus(ctx, s, c); e != nil {
+			return e
+		}
+		return render(ctx, s, *root, *out)
 	case "import-seed":
 		if *file == "" {
 			*file = filepath.Join(*root, "seed.json")
@@ -163,6 +175,12 @@ func run() error {
 		}
 		c, e := readConfig(*config)
 		if e != nil {
+			return e
+		}
+		if e = refreshDirectory(ctx, s, c); e != nil {
+			return e
+		}
+		if e = refreshPublicMenus(ctx, s, c); e != nil {
 			return e
 		}
 		if e = refresh(ctx, s, c); e != nil {

@@ -20,9 +20,11 @@ gcloud run jobs add-iam-policy-binding "${SERVICE_NAME}-refresh" --region="$GOOG
 URI="https://run.googleapis.com/v2/projects/${GOOGLE_CLOUD_PROJECT}/locations/${GOOGLE_CLOUD_REGION}/jobs/${SERVICE_NAME}-refresh:run"
 operation=create
 if gcloud scheduler jobs describe "${SERVICE_NAME}-weekly-refresh" --location="$GOOGLE_CLOUD_REGION" "${common[@]}" >/dev/null 2>&1; then operation=update; fi
+headers=(--headers='Content-Type=application/json')
+if [[ "$operation" == update ]]; then headers=(--update-headers='Content-Type=application/json'); fi
 gcloud scheduler jobs "$operation" http "${SERVICE_NAME}-weekly-refresh" \
  --location="$GOOGLE_CLOUD_REGION" --schedule="$REFRESH_SCHEDULE" --time-zone="$REFRESH_TIMEZONE" \
- --uri="$URI" --http-method=POST --headers='Content-Type=application/json' --message-body='{}' \
+ --uri="$URI" --http-method=POST "${headers[@]}" --message-body='{}' \
  --oauth-service-account-email="$SCHEDULER_ACCOUNT" --oauth-token-scope=https://www.googleapis.com/auth/cloud-platform \
  --attempt-deadline=60s --max-retry-attempts=0 "${common[@]}" \
  --format='json(schedule,timeZone,state,scheduleTime)'

@@ -74,9 +74,11 @@ type Feed struct {
 	URL  string `json:"url"`
 }
 type Config struct {
-	Feeds   []Feed   `json:"feeds"`
-	Queries []string `json:"muis_queries"`
-	Hours   float64  `json:"cache_hours"`
+	Feeds             []Feed   `json:"feeds"`
+	Queries           []string `json:"muis_queries"`
+	Hours             float64  `json:"cache_hours"`
+	DirectorySnapshot string   `json:"directory_snapshot_url"`
+	PublicMenuAPI     string   `json:"public_menu_api"`
 }
 
 func readConfig(path string) (Config, error) {
