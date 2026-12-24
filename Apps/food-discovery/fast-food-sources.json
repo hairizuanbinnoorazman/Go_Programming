@@ -79,6 +79,9 @@
         "label": "Singapore tourism halal dining guide; confirm current outlet certification",
         "date": "2026-12-23T12:19:48+00:00"
       }
+    ],
+    "updates_urls": [
+      "https://www.foodyas.com/SG/Singapore/123597837665573/Texas-Chicken-Singapore"
     ]
   },
   {
@@ -98,7 +101,11 @@
         "label": "Singapore tourism halal dining guide; confirm current outlet certification",
         "date": "2026-12-23T12:19:48+00:00"
       }
-    ]
+    ],
+    "updates_urls": [
+      "https://popeyes.com.sg/"
+    ],
+    "seasonal_feed": "https://popeyes.com.sg/data/article.js"
   },
   {
     "id": "long-john-silvers",
@@ -157,7 +164,12 @@
         "label": "Mall operator marks the VivoCity outlet halal-certified",
         "date": "2026-12-23T12:19:48+00:00"
       }
-    ]
+    ],
+    "updates_urls": [
+      "https://jollibee.com.sg/our-deals",
+      "https://sgdtips.com/jollibee-promotions/"
+    ],
+    "product_page": "https://jollibee.com.sg/our-deals"
   },
   {
     "id": "4fingers",
@@ -197,6 +209,9 @@
         "label": "Operator states its outlets are halal-certified",
         "date": "2026-12-23T12:19:48+00:00"
       }
+    ],
+    "updates_urls": [
+      "https://www.foodpanda.sg/chain/cm1kh/jinjja-chicken"
     ]
   },
   {
@@ -237,6 +252,9 @@
         "label": "Publisher reports matched MUIS outlet records in December 2026",
         "date": "2026-12-23T12:19:48+00:00"
       }
+    ],
+    "updates_urls": [
+      "https://sg.everydayonsales.com/tag/wingstop/"
     ]
   },
   {
@@ -288,7 +306,8 @@
       "Singapore"
     ],
     "aliases": [
-      "Dominos"
+      "Dominos",
+      "Dominoes"
     ],
     "url": "https://www.dominos.com.sg/",
     "checked": "2026-12-23T12:19:48+00:00",
@@ -299,6 +318,10 @@
         "label": "Historical 2018 MUIS directory; not current certification evidence",
         "date": "2026-12-23T12:26:32+00:00"
       }
+    ],
+    "research_only": true,
+    "updates_urls": [
+      "https://www.dominos.com.sg/menu-pizza"
     ]
   },
   {
@@ -318,6 +341,9 @@
         "label": "Mall operator identifies halal-certified outlets; check current certificate",
         "date": "2026-12-23T12:19:48+00:00"
       }
+    ],
+    "updates_urls": [
+      "https://www.pizzahut.com.sg/order/FESTIVE"
     ]
   },
   {
@@ -532,7 +558,8 @@
         "label": "Operator reports IOI City Mall certified; other branches need verification",
         "date": "2026-12-23T12:19:48+00:00"
       }
-    ]
+    ],
+    "research_only": true
   },
   {
     "id": "4fingers",
@@ -618,7 +645,8 @@
         "label": "Publisher reports certified Sarawak outlets; target-city certificates need checking",
         "date": "2026-12-23T12:19:48+00:00"
       }
-    ]
+    ],
+    "research_only": true
   },
   {
     "id": "nene-chicken",
@@ -757,6 +785,117 @@
         "label": "Operator directs customers to verify the host outlet and its certificate",
         "date": "2026-12-23T14:30:20+00:00"
       }
+    ],
+    "updates_urls": [
+      "https://morebatter.com.sg/",
+      "https://www.foodpanda.sg/restaurant/v4ez/swensens-singpost-centre"
     ]
+  },
+  {
+    "id": "crave",
+    "name": "CRAVE",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Crave Nasi Lemak"
+    ],
+    "url": "https://www.kioskscollective.com/crave",
+    "checked": "2026-12-24",
+    "halal_status": "Current outlet certification needs checking",
+    "references": [
+      {
+        "url": "https://www.kioskscollective.com/crave",
+        "label": "Brand reference; current outlet certification needs checking",
+        "date": "2026-12-24"
+      }
+    ],
+    "updates_urls": [
+      "https://www.foodpanda.sg/restaurant/v1ae/crave-sun-plaza",
+      "https://cravenasilemak.oddle.me/en_SG"
+    ],
+    "product_page": "https://cravenasilemak.oddle.me/en_SG"
+  },
+  {
+    "id": "ordinary-burgers",
+    "name": "Ordinary Burgers",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Ordinary Burger"
+    ],
+    "url": "https://www.sunplaza.com.sg/ordinary-burgers",
+    "checked": "2026-12-24",
+    "halal_status": "Current outlet certification needs checking",
+    "references": [
+      {
+        "url": "https://www.sunplaza.com.sg/ordinary-burgers",
+        "label": "Brand reference; current outlet certification needs checking",
+        "date": "2026-12-24"
+      }
+    ],
+    "updates_urls": [
+      "https://www.foodyas.com/SG/Kampong-Bugis/1056582971193464/Ordinary-Burgers"
+    ],
+    "seasonal_review": {
+      "status": "none_reported",
+      "checked": "2026-12-24T06:05:11+00:00",
+      "source": "user_report"
+    }
+  },
+  {
+    "id": "stuffd",
+    "name": "Stuff’d",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Stuff'd",
+      "Stuffd",
+      "Stuff D"
+    ],
+    "url": "https://www.stuffd.com/sg/",
+    "checked": "2026-12-24",
+    "halal_status": "Current outlet certification needs checking",
+    "references": [
+      {
+        "url": "https://www.stuffd.com/sg/",
+        "label": "Brand reference; current outlet certification needs checking",
+        "date": "2026-12-24"
+      }
+    ],
+    "updates_urls": [
+      "https://www.stuffd.com/sg/food/"
+    ]
+  },
+  {
+    "id": "epik-kebabs",
+    "name": "EPIKebabs",
+    "market": "Singapore",
+    "cities": [
+      "Singapore"
+    ],
+    "aliases": [
+      "Epik Kebabs"
+    ],
+    "url": "https://epikebabs.com/",
+    "checked": "2026-12-24",
+    "halal_status": "Current outlet certification needs checking",
+    "references": [
+      {
+        "url": "https://epikebabs.com/",
+        "label": "Brand reference; current outlet certification needs checking",
+        "date": "2026-12-24"
+      }
+    ],
+    "updates_urls": [
+      "https://epikebabs.getz.co/Category/limited-time-menu.html",
+      "https://order.epikebabs.com/"
+    ],
+    "product_page": "https://epikebabs.getz.co/Category/limited-time-menu.html"
   }
 ]

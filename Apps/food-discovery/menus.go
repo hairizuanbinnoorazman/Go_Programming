@@ -28,6 +28,7 @@ type MenuSource struct {
 	Brands        []string `json:"brands,omitempty"`
 	URL           string   `json:"url"`
 	Currency      string   `json:"currency"`
+	Format        string   `json:"format,omitempty"`
 	Branch        string   `json:"branch,omitempty"`
 	ItemSelector  string   `json:"item_selector"`
 	NameSelector  string   `json:"name_selector"`
@@ -67,8 +68,14 @@ func readMenuSources(root string) ([]MenuSource, error) {
 		if _, e = safeURL(s.URL); e != nil {
 			return nil, e
 		}
-		if s.ItemSelector == "" || s.NameSelector == "" {
+		if s.Format != "" && s.Format != "jsonld-menu" {
+			return nil, errors.New("unsupported menu source format")
+		}
+		if s.Format != "jsonld-menu" && (s.ItemSelector == "" || s.NameSelector == "") {
 			return nil, errors.New("menu source needs item and name selectors")
+		}
+		if s.Format == "jsonld-menu" && s.Currency != "SGD" && s.Currency != "MYR" {
+			return nil, errors.New("structured menu needs an explicit supported currency")
 		}
 		for _, selector := range []string{s.ItemSelector, s.NameSelector, s.PriceSelector, s.NextSelector} {
 			if selector != "" {
@@ -123,11 +130,75 @@ var bareSGDPrice = regexp.MustCompile(`(?i)^(?:from\s+)?\d{1,4}\.\d{2}(?:\s*[–
 var menuNameHeaders = map[string]bool{"menu item": true, "menu items": true, "item": true, "items": true, "menu": true, "drink": true, "drinks": true, "beverage": true, "beverages": true, "food": true, "foods": true, "product": true, "products": true, "pizza": true, "pizzas": true, "makanan": true, "minuman": true, "hidangan": true, "nama menu": true, "nama item": true}
 
 var menuPrice = regexp.MustCompile(`(?i)(?:S\$|SGD|RM|MYR|\$)\s*\d[\d,.]*(?:\s*\+\+)?`)
+var structuredMenuAmount = regexp.MustCompile(`^\d{1,4}(?:\.\d{1,2})?$`)
+
+// Only MenuItem nodes qualify. Product inventories, section names and editorial
+// descriptions do not become dishes. Each published offer must name its currency.
+func parseStructuredMenu(doc *html.Node, source MenuSource, pageURL string) []Row {
+	items := []Row{}
+	seen := map[string]bool{}
+	var visit func(any)
+	visit = func(value any) {
+		switch v := value.(type) {
+		case []any:
+			for _, child := range v {
+				visit(child)
+			}
+		case map[string]any:
+			if v["@type"] == "MenuItem" {
+				name, _ := v["name"].(string)
+				name = strings.Join(strings.Fields(name), " ")
+				key := restaurantName(name)
+				prices := []string{}
+				offers := []any{v["offers"]}
+				if list, ok := v["offers"].([]any); ok {
+					offers = list
+				}
+				for _, raw := range offers {
+					offer, ok := raw.(map[string]any)
+					if !ok || offer["priceCurrency"] != source.Currency {
+						continue
+					}
+					amount := fmt.Sprint(offer["price"])
+					if structuredMenuAmount.MatchString(amount) && strings.Trim(amount, "0.") != "" {
+						prices = append(prices, source.Currency+" "+amount)
+					}
+				}
+				if !seen[key] && len([]rune(name)) >= 2 && len([]rune(name)) <= 200 && !menuPrice.MatchString(name) && (len(prices) > 0 || !source.RequirePrice) {
+					seen[key] = true
+					items = append(items, Row{"name": name, "price": strings.Join(prices, " / "), "currency": source.Currency, "url": pageURL})
+				}
+			}
+			for _, child := range v {
+				visit(child)
+			}
+		}
+	}
+	selector := cascadia.MustCompile(`script[type="application/ld+json"]`)
+	for _, script := range cascadia.QueryAll(doc, selector) {
+		var payload any
+		// nodeText intentionally suppresses script content; JSON-LD is parsed as
+		// data, never executed or treated as page prose.
+		var body strings.Builder
+		for child := script.FirstChild; child != nil; child = child.NextSibling {
+			if child.Type == html.TextNode {
+				body.WriteString(child.Data)
+			}
+		}
+		if json.Unmarshal([]byte(body.String()), &payload) == nil {
+			visit(payload)
+		}
+	}
+	return items
+}
 
 func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, string, error) {
 	doc, e := html.Parse(bytes.NewReader(body))
 	if e != nil {
 		return nil, "", e
+	}
+	if source.Format == "jsonld-menu" {
+		return parseStructuredMenu(doc, source, pageURL), "", nil
 	}
 	selector, e := cascadia.Compile(source.ItemSelector)
 	if e != nil {
@@ -184,6 +255,9 @@ func parseMenuPage(body []byte, source MenuSource, pageURL string) ([]Row, strin
 				header := ""
 				if table != nil {
 					header = strings.ToUpper(selectText(table, "thead th:last-child"))
+					if header == "" {
+						header = strings.ToUpper(selectText(table, "tr:first-child th:last-child"))
+					}
 				}
 				explicit := source.Currency == "SGD" && (strings.Contains(header, "SGD") || strings.Contains(header, "S$")) || source.Currency == "MYR" && regexp.MustCompile(`\b(?:MYR|RM)\b`).MatchString(header)
 				if explicit {
@@ -383,7 +457,7 @@ func asStrings(v any) []string {
 func menuSummary(m Row) Row {
 	c := clone(m)
 	delete(c, "items")
-	c["item_count"] = len(asRows(m["items"]))
+	c["item_count"] = len(rowSlice(m["items"]))
 	return c
 }
 func attachMenus(restaurants []Row, menus []Row) {
@@ -411,7 +485,11 @@ func attachMenus(restaurants []Row, menus []Row) {
 	for _, r := range restaurants {
 		chain := []Row{}
 		branch := []Row{}
-		for _, m := range byOutlet[str(r, "outlet_key")] {
+		outletMenus := []Row{}
+		for _, key := range append([]string{str(r, "outlet_key")}, asStrings(r["alias_outlet_keys"])...) {
+			outletMenus = append(outletMenus, byOutlet[key]...)
+		}
+		for _, m := range outletMenus {
 			if menuInCity(m, str(r, "city")) {
 				if str(m, "scope") == "shared" {
 					chain = append(chain, m)
@@ -465,7 +543,9 @@ func attachMenus(restaurants []Row, menus []Row) {
 			}
 			seenSources[sourceKey] = true
 			summaries = append(summaries, menuSummary(m))
-			for _, v := range asRows(m["items"]) {
+			// Menu items are immutable source observations. Reuse their maps
+			// across matching branches instead of JSON-copying the full menu.
+			for _, v := range rowSlice(m["items"]) {
 				key := restaurantName(str(v, "name"))
 				if !seen[key] {
 					seen[key] = true

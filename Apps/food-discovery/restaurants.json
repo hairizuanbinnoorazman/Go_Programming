@@ -20,7 +20,8 @@
         "date": "2026-12-23"
       }
     ],
-    "address_confirmed": true
+    "address_confirmed": true,
+    "excluded_reason": "Research shortlist only: independent halal suitability and exact public branch eligibility review incomplete"
   },
   {
     "name": "Nasi Dalca Tok Chacha",
@@ -37,7 +38,8 @@
         "label": "Publisher's halal-food coverage",
         "date": "2026-06-25"
       }
-    ]
+    ],
+    "excluded_reason": "Research shortlist only: independent halal suitability and exact public branch eligibility review incomplete"
   },
   {
     "name": "Irama Dining",
@@ -54,6 +56,7 @@
         "label": "Publisher's restaurant coverage",
         "date": "2025-01-09"
       }
-    ]
+    ],
+    "excluded_reason": "Research shortlist only: independent halal suitability and exact public branch eligibility review incomplete"
   }
 ]

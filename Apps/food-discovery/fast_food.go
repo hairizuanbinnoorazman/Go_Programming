@@ -20,15 +20,20 @@ import (
 )
 
 type FastFoodSource struct {
-	ID          string   `json:"id"`
-	Name        string   `json:"name"`
-	Market      string   `json:"market"`
-	Cities      []string `json:"cities"`
-	Aliases     []string `json:"aliases"`
-	URL         string   `json:"url"`
-	Checked     string   `json:"checked"`
-	HalalStatus string   `json:"halal_status"`
-	References  []Row    `json:"references"`
+	ID             string   `json:"id"`
+	Name           string   `json:"name"`
+	Market         string   `json:"market"`
+	Cities         []string `json:"cities"`
+	Aliases        []string `json:"aliases"`
+	URL            string   `json:"url"`
+	Checked        string   `json:"checked"`
+	HalalStatus    string   `json:"halal_status"`
+	References     []Row    `json:"references"`
+	ResearchOnly   bool     `json:"research_only"`
+	UpdatesURLs    []string `json:"updates_urls"`
+	SeasonalFeed   string   `json:"seasonal_feed"`
+	ProductPage    string   `json:"product_page"`
+	SeasonalReview Row      `json:"seasonal_review"`
 }
 
 func readFastFoodSources(root string) ([]FastFoodSource, error) {
@@ -49,6 +54,27 @@ func readFastFoodSources(root string) ([]FastFoodSource, error) {
 		seen[key] = true
 		if _, e = safeURL(s.URL); e != nil {
 			return nil, e
+		}
+		if len(s.UpdatesURLs) > 2 {
+			return nil, errors.New("at most two additional fast-food update sources are supported")
+		}
+		for _, link := range s.UpdatesURLs {
+			if _, e = safeURL(link); e != nil {
+				return nil, e
+			}
+		}
+		if s.SeasonalFeed != "" {
+			feed, err := safeURL(s.SeasonalFeed)
+			if err != nil || s.ID != "popeyes" || s.Market != "Singapore" || (feed.Host != "popeyes.com.sg" && feed.Host != "www.popeyes.com.sg") || feed.Path != "/data/article.js" {
+				return nil, errors.New("unsupported seasonal operator feed")
+			}
+		}
+		if s.ProductPage != "" {
+			page, err := safeURL(s.ProductPage)
+			valid := err == nil && ((s.ID == "epik-kebabs" && page.Host == "epikebabs.getz.co" && page.Path == "/Category/limited-time-menu.html") || (s.ID == "jollibee" && page.Host == "jollibee.com.sg" && page.Path == "/our-deals") || (s.ID == "crave" && page.Host == "cravenasilemak.oddle.me" && page.Path == "/en_SG"))
+			if !valid || s.Market != "Singapore" {
+				return nil, errors.New("unsupported seasonal product page")
+			}
 		}
 		for _, r := range s.References {
 			if _, e = safeURL(str(r, "url")); e != nil {
@@ -76,10 +102,14 @@ func matchesChain(name string, s FastFoodSource) bool {
 func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row) []Row {
 	rows := []Row{}
 	for _, s := range sources {
-		row := Row{"chain_id": s.ID, "name": s.Name, "market": s.Market, "cities": s.Cities, "url": s.URL, "status": s.HalalStatus, "checked": s.Checked, "references": append([]Row{}, s.References...), "outlets": []Row{}, "announcements": []Row{}, "collection_status": "Not checked yet"}
+		row := Row{"chain_id": s.ID, "name": s.Name, "market": s.Market, "cities": s.Cities, "url": s.URL, "status": s.HalalStatus, "checked": s.Checked, "references": append([]Row{}, s.References...), "updates_urls": s.UpdatesURLs, "outlets": []Row{}, "announcements": []Row{}, "collection_status": "Not checked yet"}
+		row["seasonal_review"] = s.SeasonalReview
 		matches := []Row{}
 		seen := map[string]bool{}
 		for _, outlet := range outlets {
+			if !publicCatalogueOutlet(outlet) {
+				continue
+			}
 			inCity := false
 			for _, city := range s.Cities {
 				if city == str(outlet, "city") {
@@ -94,10 +124,11 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 				continue
 			}
 			seen[key] = true
-			matches = append(matches, Row{"name": outlet["name"], "address": outlet["address"], "outlet_key": outlet["key"], "city": outlet["city"], "checked": outlet["last_seen"], "url": outlet["source"]})
+			matches = append(matches, Row{"name": outlet["name"], "brand": outlet["brand"], "address": outlet["address"], "outlet_key": outlet["key"], "alias_outlet_keys": outlet["alias_outlet_keys"], "city": outlet["city"], "checked": outlet["last_seen"], "url": outlet["source"]})
 		}
 		sort.Slice(matches, func(i, j int) bool { return str(matches[i], "address") < str(matches[j], "address") })
 		row["outlets"] = matches
+		row["research_only"] = s.ResearchOnly && len(matches) == 0
 		if len(matches) > 0 {
 			row["status"] = "MUIS outlet observations; check current certificate"
 			if s.Market != "Singapore" {
@@ -109,6 +140,7 @@ func fastFoodRecords(sources []FastFoodSource, outlets, healthRows, leads []Row)
 				row["collection_status"] = h["status"]
 				row["collection_detail"] = h["detail"]
 				row["collected"] = h["checked"]
+				row["source_checks"] = h["source_checks"]
 				if a, ok := h["announcements"]; ok {
 					row["announcements"] = a
 				}
@@ -158,7 +190,7 @@ func attachChainMenus(chains, menus []Row) {
 			attachMenus(outlets, menus)
 		}
 		for _, outlet := range outlets {
-			dishes := asRows(outlet["menu_items"])
+			dishes := rowSlice(outlet["menu_items"])
 			outlet["menu_item_count"] = len(dishes)
 			if len(dishes) > 0 {
 				covered++
@@ -253,37 +285,81 @@ func refreshFastFood(ctx context.Context, s Store, root string, hours float64) e
 			return e
 		}
 		name := "Fast food · " + source.ID + " · " + source.Market
-		row := Row{"source": name, "checked": now(), "status": "REVIEW", "url": source.URL, "announcements": []Row{}}
-		var body []byte
-		// Bound slow sources so the complete watchlist fits within the refresh job.
-		pageCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
-		e = menuRobots(pageCtx, f, source.URL)
-		if e == nil {
-			body, _, _, e = f.cached(pageCtx, source.URL)
+		row := Row{"source": name, "checked": now(), "status": "GAP", "url": source.URL}
+		announcements, checks := []Row{}, []Row{}
+		seen, visited := map[string]bool{}, map[string]bool{}
+		accepted, failures := 0, 0
+		add := func(link Row) {
+			key := str(link, "url") + "|" + str(link, "title")
+			if !seen[key] {
+				seen[key] = true
+				announcements = append(announcements, link)
+			}
 		}
-		cancel()
-		var links []Row
-		if e == nil {
-			links, e = fastFoodAnnouncements(body, source.URL)
+		for _, page := range append([]string{source.URL}, source.UpdatesURLs...) {
+			if visited[page] {
+				continue
+			}
+			visited[page] = true
+			// Independent per-page budgets let a fallback run after a blocked homepage.
+			pageCtx, cancel := context.WithTimeout(ctx, 4*time.Second)
+			err := menuRobots(pageCtx, f, page)
+			var body []byte
+			if err == nil {
+				body, _, _, err = f.cached(pageCtx, page)
+			}
+			cancel()
+			var links []Row
+			if err == nil {
+				links, err = fastFoodAnnouncements(body, page)
+			}
+			if err != nil {
+				failures++
+				checks = append(checks, Row{"url": page, "status": "ERROR", "detail": err.Error()})
+				continue
+			}
+			accepted++
+			// A configured article itself is also a lead, even with no outgoing links.
+			// It still goes through dated, market-specific seasonal validation later.
+			doc, _ := html.Parse(bytes.NewReader(body))
+			title := selectText(doc, "h1")
+			if matchesChain(title, source) && foodWords.MatchString(title) && announcementWords.MatchString(title) {
+				links = append(links, Row{"title": title, "url": page, "status": "Needs seasonal and availability review"})
+			}
+			status := "REVIEW"
+			if len(links) == 0 {
+				status = "GAP"
+			}
+			checks = append(checks, Row{"url": page, "status": status, "detail": fmt.Sprintf("%d review leads", len(links))})
+			for _, link := range links {
+				link["discovery_url"] = page
+				add(link)
+			}
 		}
-		if e != nil {
-			row["status"] = "ERROR"
-			row["detail"] = e.Error()
+		row["source_checks"] = checks
+		if failures > 0 {
 			old, err := s.Get(ctx, "health", name)
 			if err != nil && !errors.Is(err, errMissing) {
 				return err
 			}
 			if old != nil {
-				if old["announcements"] != nil {
-					row["announcements"] = old["announcements"]
+				for _, link := range rowSlice(old["announcements"]) {
+					add(link)
 				}
 				row["success"] = old["success"]
 			}
-		} else {
-			row["announcements"] = links
-			row["success"] = now()
-			row["detail"] = fmt.Sprintf("%d announcement links for review. Image/social/app-only offers and undated availability need manual checks.", len(links))
+			row["status"] = "PARTIAL"
 		}
+		if accepted == 0 {
+			row["status"] = "ERROR"
+		} else {
+			row["success"] = now()
+			if failures == 0 && len(announcements) > 0 {
+				row["status"] = "REVIEW"
+			}
+		}
+		row["announcements"] = announcements
+		row["detail"] = fmt.Sprintf("%d review leads; %d/%d source pages readable; %d failed. No collected products means a collection gap, not no offers. Image/social/app-only offers may be missing.", len(announcements), accepted, len(checks), failures)
 		if e = s.Put(ctx, "health", name, row, false); e != nil {
 			return e
 		}
@@ -353,4 +429,33 @@ func groupSeasonal(rows []Row) []Row {
 		}
 	}
 	return groups
+}
+
+// Include tracked chains even when no eligible products are recorded. An empty
+// card describes collection coverage, never an assertion that no offer exists.
+func seasonalWatchlist(groups, chains []Row) []Row {
+	result := append([]Row{}, groups...)
+	byChain := map[string]Row{}
+	for _, group := range result {
+		byChain[str(group, "chain_id")+"|"+str(group, "market")] = group
+	}
+	for _, chain := range chains {
+		key := str(chain, "chain_id") + "|" + str(chain, "market")
+		group := byChain[key]
+		if group == nil {
+			group = Row{"chain_id": chain["chain_id"], "chain": chain["name"], "market": chain["market"], "items": []Row{}}
+			byChain[key] = group
+			result = append(result, group)
+		}
+		// Watchlist cities stay visible even when products only cover one city.
+		for _, field := range []string{"cities", "url", "status", "collection_status", "collection_detail", "collected", "announcements", "updates_urls", "source_checks", "seasonal_review"} {
+			group[field] = chain[field]
+		}
+		review := object(chain["seasonal_review"])
+		if date, err := parseTime(str(review, "checked")); err == nil && str(review, "status") == "none_reported" && !date.After(time.Now()) && time.Now().Before(date.AddDate(0, 0, 7)) && len(rowSlice(group["items"])) == 0 {
+			group["seasonal_status"] = "none_reported"
+			group["reviewed"] = review["checked"]
+		}
+	}
+	return result
 }

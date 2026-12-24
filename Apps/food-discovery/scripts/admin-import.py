@@ -7,7 +7,7 @@ importer performs validation and holds the same ingestion lease as production.
 import argparse,json,os,pathlib,shlex,subprocess
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--file',type=pathlib.Path);ap.add_argument('--command',choices=['import-catalogue','refresh-ratings','refresh-regional','refresh-menus'],default='import-catalogue');ap.add_argument('--binary',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,default=pathlib.Path('/tmp/food-catalogue-import-output'));args=ap.parse_args()
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--file',type=pathlib.Path);ap.add_argument('--command',choices=['import-catalogue','refresh-ratings','refresh-regional','refresh-menus','publish-catalogue','export-collection-input','export-overture-review'],default='import-catalogue');ap.add_argument('--month');ap.add_argument('--binary',type=pathlib.Path,required=True);ap.add_argument('--out',type=pathlib.Path,default=pathlib.Path('/tmp/food-catalogue-import-output'));args=ap.parse_args()
  env=os.environ.copy();dotenv=pathlib.Path('.env')
  if dotenv.exists():
   for line in dotenv.read_text().splitlines():
@@ -21,6 +21,9 @@ def main():
  if not env.get('GOOGLE_CLOUD_PROJECT'):raise ValueError('Configure the cloud project outside Git')
  env['FOOD_ADMIN_ACCESS_TOKEN']=subprocess.check_output(['gcloud','auth','print-access-token'],text=True).strip()
  command=[str(args.binary.resolve()),args.command,'--out='+str(args.out.resolve())]
+ if args.month:
+  if args.command!='export-overture-review':raise ValueError('--month applies only to export-overture-review')
+  command.append('--overture-month='+args.month)
  if args.command=='import-catalogue':
   if not args.file:raise ValueError('--file is required for imports')
   command.append('--file='+str(args.file.resolve()))

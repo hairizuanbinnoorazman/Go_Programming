@@ -17,6 +17,9 @@ import (
 )
 
 func handler(s Store, root string) http.Handler {
+	if reader, ok := s.(browseReader); ok {
+		return browseHandler(s, reader, root)
+	}
 	mux := http.NewServeMux()
 	var mu sync.Mutex
 	var cached Row
@@ -107,11 +110,15 @@ func run() error {
 	file := flags.String("file", "", "input file")
 	config := flags.String("config", "", "sources configuration")
 	out := flags.String("out", ".", "offline export directory")
+	overtureFile := flags.String("overture-file", "", "staged known-only Overture refresh")
+	overtureReview := flags.String("overture-review", "", "private Overture review artifact")
+	overtureError := flags.String("overture-error", "", "monthly read-only staging failure")
+	overtureMonth := flags.String("overture-month", time.Now().UTC().Format("2006-01"), "private Overture review month")
 	if e := flags.Parse(args); e != nil {
 		return e
 	}
 	switch command {
-	case "serve", "refresh", "render", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "refresh-discovery", "import-catalogue", "refresh-regional", "refresh-ratings", "probe":
+	case "serve", "refresh", "render", "publish-catalogue", "import-evidence", "import-seed", "import-menus", "refresh-menus", "refresh-fast-food", "refresh-catalogue", "refresh-discovery", "import-catalogue", "refresh-regional", "refresh-ratings", "probe", "export-collection-input", "export-overture-review":
 	default:
 		return fmt.Errorf("unknown command %q; use serve, refresh, render, import-evidence, import-seed, import-menus, refresh-menus, refresh-fast-food, refresh-catalogue or probe", command)
 	}
@@ -129,8 +136,14 @@ func run() error {
 	}
 	defer s.Close()
 
-	if command == "refresh-ratings" || command == "import-catalogue" || command == "refresh-regional" || command == "refresh-discovery" || command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
-		bounded, stop := context.WithTimeout(ctx, 10*time.Minute)
+	if command == "publish-catalogue" || command == "refresh-ratings" || command == "import-catalogue" || command == "refresh-regional" || command == "refresh-discovery" || command == "refresh" || command == "import-seed" || command == "import-evidence" || command == "import-menus" || command == "probe" || command == "refresh-menus" || command == "refresh-fast-food" || command == "refresh-catalogue" {
+		// Finish before the fifteen-minute ingestion lease expires, including
+		// source collection, native read-model publication and export storage.
+		timeout, err := ingestionTimeout()
+		if err != nil {
+			return err
+		}
+		bounded, stop := context.WithTimeout(ctx, timeout)
 		defer stop()
 		ctx = bounded
 		release, e := s.acquireLease(ctx)
@@ -140,33 +153,62 @@ func run() error {
 		defer release()
 	}
 	switch command {
+	case "export-collection-input":
+		return exportCollectionInput(ctx, s, *out)
+	case "export-overture-review":
+		return exportOvertureReview(ctx, s, *overtureMonth, *out)
 	case "serve":
 		return serve(ctx, s, *root)
+	case "publish-catalogue":
+		data, err := collect(ctx, s, *root)
+		if err != nil {
+			return err
+		}
+		return s.PublishBrowse(ctx, data)
 	case "import-catalogue":
 		if e = importCatalogue(ctx, s, *file); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh-ratings":
 		if e = refreshRatings(ctx, s, *root); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh-regional":
-		if e = refreshRegional(ctx, s, *root); e != nil {
-			return e
+		if *overtureError != "" {
+			if e = recordOvertureFailure(ctx, s, *overtureError); e != nil {
+				return e
+			}
 		}
-		return render(ctx, s, *root, *out)
+		if *overtureFile != "" {
+			if e = importKnownOvertureRefresh(ctx, s, *overtureFile, *overtureReview); e != nil {
+				if e = recordOvertureFailure(ctx, s, e.Error()); e != nil {
+					return e
+				}
+			}
+		}
+		collection, stopCollection := regionalCollectionContext(ctx)
+		defer stopCollection()
+		if e = refreshRegional(collection, s, *root); e != nil {
+			if collection.Err() == nil || ctx.Err() != nil {
+				return e
+			}
+			if e = health(ctx, s, "Regional collection backlog", "PARTIAL", "Collection deadline reached; saved observations retained. Publication and lease cleanup have reserved time.", now()); e != nil {
+				return e
+			}
+		}
+		return publishAndRender(ctx, s, *root, *out)
 	case "import-menus":
 		if e = importMenus(ctx, s, *file); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh-discovery":
 		if e = refreshDiscovery(ctx, s, *root); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh-catalogue":
 		c, e := readConfig(filepath.Join(*root, "sources.json"))
 		if e != nil {
@@ -178,17 +220,20 @@ func run() error {
 		if e = refreshPublicMenus(ctx, s, c); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "import-seed":
 		if *file == "" {
 			*file = filepath.Join(*root, "seed.json")
 		}
-		return importSeed(ctx, s, *file)
+		if e = importSeed(ctx, s, *file); e != nil {
+			return e
+		}
+		return publishAndRender(ctx, s, *root, *out)
 	case "import-evidence":
 		if e = importEvidence(ctx, s, *file); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh-menus", "refresh-fast-food":
 		c, e := readConfig(filepath.Join(*root, "sources.json"))
 		if e != nil {
@@ -196,13 +241,16 @@ func run() error {
 		}
 		if command == "refresh-fast-food" {
 			e = refreshFastFood(ctx, s, *root, c.Hours)
+			if e == nil {
+				e = refreshSeasonal(ctx, s, *root, c.Hours)
+			}
 		} else {
 			e = refreshMenus(ctx, s, *root, c.Hours)
 		}
 		if e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "refresh":
 		if *config == "" {
 			*config = filepath.Join(*root, "sources.json")
@@ -232,7 +280,7 @@ func run() error {
 		if e = refreshEvents(ctx, s, *root, c.Hours); e != nil {
 			return e
 		}
-		return render(ctx, s, *root, *out)
+		return publishAndRender(ctx, s, *root, *out)
 	case "probe":
 		f := newFetcher(s, 0)
 		n, total, _, e := f.muis(ctx, "ramen")

@@ -1,0 +1,13 @@
+ARG APP_IMAGE
+FROM ${APP_IMAGE} AS native
+
+FROM python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 AWS_EC2_METADATA_DISABLED=true
+WORKDIR /app
+COPY --from=native /app/ /app/
+COPY scripts/requirements-regional.txt /app/scripts/requirements-regional.txt
+RUN pip install --no-cache-dir -r /app/scripts/requirements-regional.txt
+COPY scripts/regional-entrypoint.py scripts/collect-malaysia.py scripts/public_sources.py /app/scripts/
+USER 65532:65532
+ENTRYPOINT ["python", "/app/scripts/regional-entrypoint.py"]
+CMD ["refresh-regional", "--out=/tmp/output"]

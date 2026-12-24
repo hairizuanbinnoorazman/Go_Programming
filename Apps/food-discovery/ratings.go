@@ -63,7 +63,11 @@ func attachRatings(outlets, ratings []Row) {
 	for _, r := range outlets {
 		rows := []Row{}
 		seen := map[string]bool{}
-		for _, rating := range byKey[str(r, "outlet_key")] {
+		candidates := []Row{}
+		for _, key := range append([]string{str(r, "outlet_key")}, asStrings(r["alias_outlet_keys"])...) {
+			candidates = append(candidates, byKey[key]...)
+		}
+		for _, rating := range candidates {
 			if str(rating, "city") != str(r, "city") {
 				continue
 			}
@@ -78,8 +82,37 @@ func attachRatings(outlets, ratings []Row) {
 	}
 }
 
-// Include every stored outlet, including fast food, without counting a chain
-// profile or a second source as another restaurant. Curated cards remain included.
+// Apply the same public-place scope to cards, coverage and the active export.
+func publicCatalogueOutlet(r Row) bool {
+	if !knownCity(str(r, "city")) || str(r, "duplicate_of") != "" || str(r, "excluded_reason") != "" {
+		return false
+	}
+	kind := chainName(str(r, "establishment_type"))
+	name := chainName(str(r, "name"))
+	if kind == "school" || kind == "school premises" {
+		return false
+	}
+	for _, restricted := range []string{"school canteen", "school staff canteen", "student canteen", "student only canteen", "kantin sekolah"} {
+		if strings.Contains(kind, restricted) || strings.Contains(name, restricted) {
+			return false
+		}
+	}
+	verifiedPublicAccess := r["public_access"] == true && str(r, "public_access_evidence") != ""
+	if !verifiedPublicAccess {
+		for _, restricted := range []string{"staff canteen", "kantin kakitangan"} {
+			if strings.Contains(kind, restricted) || strings.Contains(name, restricted) {
+				return false
+			}
+		}
+	}
+	if str(r, "city") != "Singapore" {
+		if expiry := str(r, "certificate_expires"); expiry != "" && expiry < regionalDay(time.Now()) {
+			return false
+		}
+	}
+	return true
+}
+
 func allLocationCoverage(outlets, curated, menus, ratings []Row) Row {
 	rows := []Row{}
 	seen := map[string]bool{}
@@ -87,13 +120,8 @@ func allLocationCoverage(outlets, curated, menus, ratings []Row) Row {
 		return str(r, "city") + "|" + restaurantName(str(r, "name")) + "|" + restaurantName(str(r, "address"))
 	}
 	for _, o := range outlets {
-		if !knownCity(str(o, "city")) {
+		if !publicCatalogueOutlet(o) {
 			continue
-		}
-		if str(o, "city") != "Singapore" {
-			if expiry := str(o, "certificate_expires"); expiry != "" && expiry < regionalDay(time.Now()) {
-				continue
-			}
 		}
 		r := clone(o)
 		r["outlet_key"] = o["key"]
@@ -101,7 +129,7 @@ func allLocationCoverage(outlets, curated, menus, ratings []Row) Row {
 		seen[identity(r)] = true
 	}
 	for _, r := range curated {
-		if str(r, "outlet_key") != "" || seen[identity(r)] {
+		if str(r, "outlet_key") != "" || seen[identity(r)] || !publicCuratedRestaurant(r) {
 			continue
 		}
 		rows = append(rows, clone(r))
@@ -126,23 +154,24 @@ func allLocationCoverage(outlets, curated, menus, ratings []Row) Row {
 		c["target_percent"] = 80
 		c["additional_outlets_needed"] = max(0, (total*80+99)/100-count)
 		target := 0
-		if city != "Singapore" {
-			target = 300
+		if city == "Johor Bahru" || city == "Kuala Lumpur" || city == "Penang" {
+			target = 1000
 		}
 		c["restaurant_target"] = target
 		c["restaurant_target_met"] = total >= target
+		c["additional_restaurants_needed"] = max(0, target-total)
 		c["menu_target_met"] = total > 0 && count*100 >= 80*total
 		c["with_ratings"] = 0
 	}
 	rated := 0
 	for _, r := range rows {
-		if len(asRows(r["ratings"])) > 0 {
+		if len(rowSlice(r["ratings"])) > 0 {
 			rated++
 			c := byCity[str(r, "city")]
 			c["with_ratings"] = c["with_ratings"].(int) + 1
 		}
 	}
 	result["with_ratings"] = rated
-	result["scope"] = "All distinct outlets, including fast food, plus curated restaurants"
+	result["scope"] = "All eligible public halal outlets, including fast food, plus curated restaurants"
 	return result
 }

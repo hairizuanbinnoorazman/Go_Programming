@@ -1,4 +1,102 @@
 [
- {"name":"Go Makan","url":"https://go-makan.com/restaurants","parser":"go-makan"},
- {"name":"MoreBetter halal restaurants","url":"https://morebetter.sg/blog/best-halal-restaurants-singapore","parser":"morebetter"}
+  {
+    "name": "Go Makan",
+    "url": "https://go-makan.com/restaurants",
+    "parser": "go-makan"
+  },
+  {
+    "name": "MoreBetter halal restaurants",
+    "url": "https://morebetter.sg/blog/best-halal-restaurants-singapore",
+    "parser": "morebetter"
+  },
+  {
+    "name": "Have Halal Will Travel · Penang",
+    "city": "Penang",
+    "parser": "hhwt",
+    "url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=malaysia&region_slug=penang"
+  },
+  {
+    "name": "Have Halal Will Travel · Johor Bahru",
+    "city": "Johor Bahru",
+    "parser": "hhwt",
+    "url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=malaysia&region_slug=johor-bahru"
+  },
+  {
+    "name": "Have Halal Will Travel · Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "parser": "hhwt",
+    "url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=malaysia&region_slug=kuala-lumpur"
+  },
+  {
+    "name": "Have Halal Will Travel · Singapore",
+    "city": "Singapore",
+    "parser": "hhwt",
+    "url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=singapore"
+  },
+  {
+    "name": "FoodTrip · george-town",
+    "city": "Penang",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/george-town"
+  },
+  {
+    "name": "FoodTrip · george-town-gurney-drive",
+    "city": "Penang",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/george-town-gurney-drive"
+  },
+  {
+    "name": "FoodTrip · george-town-little-india",
+    "city": "Penang",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/george-town-little-india"
+  },
+  {
+    "name": "FoodTrip · johor-bahru",
+    "city": "Johor Bahru",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/johor-bahru"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-bangsar",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-bangsar"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-bukit-bintang",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-bukit-bintang"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-klcc",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-klcc"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-petaling-street",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-petaling-street"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-brickfields",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-brickfields"
+  },
+  {
+    "name": "FoodTrip · kuala-lumpur-kampung-baru",
+    "city": "Kuala Lumpur",
+    "parser": "foodtrip",
+    "url": "https://foodtripapp.com/area/kuala-lumpur-kampung-baru"
+  }
 ]

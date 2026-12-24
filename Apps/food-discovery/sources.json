@@ -24,6 +24,21 @@
       "name": "Eatbook · Johor Bahru",
       "city": "Johor Bahru",
       "url": "https://eatbook.sg/category/johor-bahru/feed/"
+    },
+    {
+      "name": "Great Deals Singapore food leads",
+      "city": "Singapore",
+      "url": "https://www.greatdeals.com.sg/feed"
+    },
+    {
+      "name": "EverydayOnSales Singapore food leads",
+      "city": "Singapore",
+      "url": "https://sg.everydayonsales.com/feed/"
+    },
+    {
+      "name": "HungryGoWhere Singapore food leads",
+      "city": "Singapore",
+      "url": "https://hungrygowhere.com/feed/"
     }
   ],
   "muis_queries": [
@@ -49,9 +64,14 @@
     "Canadian Pizza",
     "Pezzo",
     "NeNe Chicken",
-    "Fried Chicken Master"
+    "Fried Chicken Master",
+    "More Batter",
+    "Crave",
+    "Ordinary Burger",
+    "Stuff",
+    "Epik"
   ],
-  "cache_hours": 24,
+  "cache_hours": 12,
   "directory_snapshot_url": "https://raw.githubusercontent.com/zootato/singapore-halal-establishments/main/halal_establishments.json",
   "public_menu_api": "https://muslimowned.sg/api/v1/public/halal?page=1"
 }

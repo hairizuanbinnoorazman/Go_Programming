@@ -46,6 +46,18 @@ func TestChainMenusPreserveBranchPricesWithoutDuplicateCards(t *testing.T) {
 	}
 }
 
+func TestChainOutletRetainsBrandMenuMatch(t *testing.T) {
+	sources := []FastFoodSource{{ID: "mcdonalds", Name: "McDonald's", Market: "Malaysia", Cities: []string{"Johor Bahru"}}}
+	outlets := []Row{{"key": "branch", "name": "McDonald's New Branch", "brand": "McDonalds Malaysia", "city": "Johor Bahru", "address": "1 Public Street"}}
+	menus := []Row{{"id": "national", "brands": []string{"McDonalds Malaysia"}, "cities": []string{"Johor Bahru"}, "scope": "shared", "items": []Row{{"name": "Chicken Burger", "price": "RM 10", "currency": "MYR"}}}}
+	chains := fastFoodRecords(sources, outlets, nil, nil)
+	attachChainMenus(chains, menus)
+	branches := rowSlice(chains[0]["outlets"])
+	if len(branches) != 1 || branches[0]["menu_item_count"] != 1 || chains[0]["menu_outlet_count"] != 1 {
+		t.Fatal(chains)
+	}
+}
+
 func TestFastFoodAnnouncementReviewLeads(t *testing.T) {
 	body := `<a href="/maple?utm_source=mail"><img alt="New Maple BBQ Burger"></a><a href="/maple">New Maple BBQ Burger</a><a href="https://other.example/new">New festive chicken</a><a href="javascript:alert(1)">New Chicken</a><a href="/jobs">New careers</a><a href="/regular">Chicken Burger</a>`
 	rows, e := fastFoodAnnouncements([]byte(body), "https://example.com/")

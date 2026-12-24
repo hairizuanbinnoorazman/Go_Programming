@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-var fastFood = regexp.MustCompile(`(?i)\b(?:KFC|Kentucky Fried Chicken|McDonald'?s?|Burger King|4Fingers|Jinjja|Chic[- ]?A[- ]?Boo|Popeyes|Texas Chicken|Subway|MOS Burger|Long John Silver|A&W|Wendy'?s?|Marrybrown|Domino'?s?|Pizza Hut|Jollibee|Five Guys|Shake Shack|Wingstop|NeNe ?Chicken|KyoChon|Arnold'?s?|Canadian (?:2 For 1 )?Pizza|Pezzo|Fried Chicken Master)\b`)
+var fastFood = regexp.MustCompile(`(?i)\b(?:KFC|Kentucky Fried Chicken|McDonald'?s?|Burger King|4Fingers|Jinjja|Chic[- ]?A[- ]?Boo|Popeyes|Texas Chicken|Subway|MOS Burger|Long John Silver|A&W|Wendy'?s?|Marrybrown|Domino'?s?|Pizza Hut|Jollibee|Five Guys|Shake Shack|Wingstop|NeNe ?Chicken|KyoChon|Arnold'?s?|Canadian (?:2 For 1 )?Pizza|Pezzo|Fried Chicken Master|More Batter|CRAVE|Ordinary Burgers?|Stuff[’' ]?d|EPIK ?Kebabs)\b`)
 var kinds = map[string]bool{"official_directory": true, "operator_statement": true, "muslim_owned_claim": true, "publisher_recommendation": true, "personal_acceptance": true}
 
 func readRows(path string) ([]Row, error) {
@@ -80,6 +80,14 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 	today := at.In(time.FixedZone("SGT", 8*3600)).Format("2006-01-02")
 	output := []Row{}
 	for _, r := range rows {
+		// Article headlines and broad promotion announcements are review leads.
+		// Only extraction of a named product can promote an automatic record.
+		if r["inactive"] == true {
+			continue
+		}
+		if r["announcement"] == true && r["product_verified"] != true {
+			continue
+		}
 		for _, k := range []string{"chain", "item", "city", "market", "reason", "url", "checked", "evidence"} {
 			if str(r, k) == "" {
 				return nil, fmt.Errorf("seasonal record missing %s", k)
@@ -112,7 +120,9 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 		if anchor == "" {
 			anchor = str(r, "checked")
 		}
-		if date, err := parseTime(anchor); end == "" && err == nil && at.After(date.AddDate(0, 0, 60)) {
+		observed, observedErr := parseTime(str(r, "last_observed"))
+		currentListing := str(r, "managed_source") != "" && observedErr == nil && !observed.After(at) && at.Before(observed.Add(48*time.Hour))
+		if date, err := parseTime(anchor); !currentListing && end == "" && err == nil && at.After(date.AddDate(0, 0, 60)) {
 			continue
 		}
 		if end != "" && end < today {
@@ -124,6 +134,9 @@ func seasonalRecords(rows []Row, at time.Time) ([]Row, error) {
 			availability = "Upcoming"
 		} else if start != "" && end != "" {
 			availability = "Within announced dates"
+		}
+		if str(r, "source_status") == "ERROR" {
+			availability = "Source check failed; showing last observed listing"
 		}
 		r["availability"] = availability
 		output = append(output, r)
@@ -139,6 +152,15 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		}
 		data[table] = rows
 	}
+	// Raw observations remain internal. Every public view and the full active
+	// export share the same reviewed public-place eligibility scope.
+	activeOutlets := []Row{}
+	for _, outlet := range data["outlets"].([]Row) {
+		if publicCatalogueOutlet(outlet) {
+			activeOutlets = append(activeOutlets, outlet)
+		}
+	}
+	data["outlets"] = activeOutlets
 	restaurants, e := readRows(filepath.Join(root, "restaurants.json"))
 	if e != nil {
 		return nil, e
@@ -154,9 +176,20 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		if exists {
 			continue
 		}
-		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["branch"], "reason": "Saved operator or personal evidence", "category": "Saved place", "status": strings.ReplaceAll(str(r, "kind"), "_", " "), "claim": r["claim"], "checked": r["checked"], "references": []Row{{"url": r["url"], "label": "Saved evidence", "date": r["checked"]}}})
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["branch"], "reason": "Saved operator evidence", "category": "Saved place", "status": strings.ReplaceAll(str(r, "kind"), "_", " "), "claim": r["claim"], "checked": r["checked"], "halal_eligible": r["halal_eligible"], "halal_evidence": r["halal_evidence"], "public_access": r["public_access"], "public_access_evidence": r["public_access_evidence"], "excluded_reason": r["excluded_reason"], "references": []Row{{"url": r["url"], "label": "Saved evidence", "date": r["checked"]}}})
 	}
+	reviewedCurated := []Row{}
+	for _, restaurant := range restaurants {
+		if publicCuratedRestaurant(restaurant) {
+			reviewedCurated = append(reviewedCurated, restaurant)
+		}
+	}
+	restaurants = reviewedCurated
+	data["menus"], data["ratings"] = publicCatalogueEvidence(activeOutlets, data["menus"].([]Row), data["ratings"].([]Row), restaurants)
 	for _, r := range data["outlets"].([]Row) {
+		if str(r, "duplicate_of") != "" || str(r, "excluded_reason") != "" {
+			continue
+		}
 		if str(r, "city") != "Singapore" {
 			if expiry := str(r, "certificate_expires"); expiry != "" && expiry < regionalDay(time.Now()) {
 				continue
@@ -175,7 +208,14 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 			reason = "Public directory observation with checked location. " + str(r, "geographic_scope") + ". No opening date is established."
 			claim = str(r, "claim")
 		}
-		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "outlet_key": r["key"], "brand": r["brand"], "establishment_type": r["establishment_type"], "reason": reason, "category": "Directory find", "status": "Directory observation", "claim": claim, "checked": r["last_seen"], "first_seen": r["first_seen"], "references": []Row{{"url": r["source"], "label": label, "date": r["last_seen"]}}})
+		references := []Row{{"url": r["source"], "label": label, "date": r["last_seen"]}}
+		if r["public_access"] == true && str(r, "public_access_evidence") != "" {
+			if _, err := safeURL(str(r, "public_access_evidence")); err == nil {
+				reason += " Official public-access information is linked in the references."
+				references = append(references, Row{"url": r["public_access_evidence"], "label": "Official public-access information", "date": r["last_seen"]})
+			}
+		}
+		restaurants = append(restaurants, Row{"name": r["name"], "city": r["city"], "address": r["address"], "outlet_key": r["key"], "alias_outlet_keys": r["alias_outlet_keys"], "brand": r["brand"], "establishment_type": r["establishment_type"], "reason": reason, "category": "Directory find", "status": "Directory observation", "claim": claim, "checked": r["last_seen"], "first_seen": r["first_seen"], "references": references})
 	}
 	filtered := []Row{}
 	for _, r := range restaurants {
@@ -222,7 +262,7 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 	menuSummaries := []Row{}
 	dishCount := 0
 	for _, m := range data["menus"].([]Row) {
-		dishCount += len(asRows(m["items"]))
+		dishCount += len(rowSlice(m["items"]))
 		menuSummaries = append(menuSummaries, menuSummary(m))
 	}
 	data["menus"] = menuSummaries
@@ -238,6 +278,14 @@ func collect(ctx context.Context, s Store, root string) (Row, error) {
 		return nil, e
 	}
 	chains := fastFoodRecords(sources, data["outlets"].([]Row), data["health"].([]Row), data["leads"].([]Row))
+	data["seasonal"] = seasonalWatchlist(data["seasonal"].([]Row), chains)
+	eligibleChains := []Row{}
+	for _, chain := range chains {
+		if chain["research_only"] != true {
+			eligibleChains = append(eligibleChains, chain)
+		}
+	}
+	chains = eligibleChains
 	attachChainMenus(chains, storedMenus)
 	for _, chain := range chains {
 		outlets := asRows(chain["outlets"])
@@ -295,6 +343,43 @@ func render(ctx context.Context, s Store, root, out string) error {
 		return e
 	}
 	if e = os.MkdirAll(out, 0755); e != nil {
+		return e
+	}
+	if e = os.WriteFile(filepath.Join(out, "index.html"), b, 0644); e != nil {
+		return e
+	}
+	b, e = json.MarshalIndent(data, "", "  ")
+	if e != nil {
+		return e
+	}
+	return os.WriteFile(filepath.Join(out, "digest.json"), b, 0644)
+}
+
+func publishAndRender(ctx context.Context, s Store, root, out string) (result error) {
+	started := time.Now()
+	defer func() { logPublicationUsage("publication_finished", started, result == nil) }()
+	data, e := collect(ctx, s, root)
+	if e != nil {
+		return e
+	}
+	logPublicationUsage("publication_collected", started, true)
+	if publisher, ok := s.(interface {
+		PublishBrowse(context.Context, Row) error
+	}); ok {
+		if e = publisher.PublishBrowse(ctx, data); e != nil {
+			return e
+		}
+	}
+	// The full offline files are explicitly requested by local administrators;
+	// scheduled jobs only publish queryable cards and the compressed export.
+	if os.Getenv("FOOD_BUILD_OFFLINE_EXPORT") == "0" {
+		return nil
+	}
+	if e = os.MkdirAll(out, 0755); e != nil {
+		return e
+	}
+	b, e := dashboard(data, root)
+	if e != nil {
 		return e
 	}
 	if e = os.WriteFile(filepath.Join(out, "index.html"), b, 0644); e != nil {

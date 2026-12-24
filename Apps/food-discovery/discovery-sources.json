@@ -1,5 +1,214 @@
 [
- {"city":"Johor Bahru","url":"https://carimakanhalal.com/kawasan/johor","target":300,"scope":"Johor Bahru district / metropolitan area; other Johor districts excluded"},
- {"city":"Kuala Lumpur","url":"https://carimakanhalal.com/kawasan/kuala-lumpur","target":300,"scope":"Kuala Lumpur city; Selangor and Putrajaya excluded"},
- {"city":"Penang","url":"https://carimakanhalal.com/kawasan/pulau-pinang","target":300,"scope":"Penang state, including island and mainland"}
+  {
+    "city": "Johor Bahru",
+    "url": "https://carimakanhalal.com/kawasan/johor",
+    "listings_url": "https://carimakanhalal.com/api/listings?north=1.75&south=1.35&east=104.02&west=103.45",
+    "target": 1000,
+    "scope": "Johor Bahru district / metropolitan area; other Johor districts excluded",
+    "overture_review_holds": {
+      "1e6a5e63-6d8d-4fae-9cbd-3a9aa53eeab3": "Postcode conflicts with JB city geography; independent branch verification required",
+      "b43c24d0-5ae3-44fc-9f8b-826fe3e5df0d": "Postcode conflicts with JB city geography; independent branch verification required",
+      "36bf0d7c-1678-479f-bfd7-45aa45349f30": "Marketing/food business public eating-out access not independently established",
+      "4f4d9d95-08f0-4ab8-bbe7-1378c0271ddd": "Generic neighbourhood/area label rather than independently identified restaurant"
+    }
+  },
+  {
+    "city": "Kuala Lumpur",
+    "url": "https://carimakanhalal.com/kawasan/kuala-lumpur",
+    "listings_url": "https://carimakanhalal.com/api/listings?north=3.30&south=3.03&east=101.80&west=101.60",
+    "target": 1000,
+    "scope": "Kuala Lumpur city; Selangor and Putrajaya excluded"
+  },
+  {
+    "city": "Penang",
+    "url": "https://carimakanhalal.com/kawasan/pulau-pinang",
+    "listings_url": "https://carimakanhalal.com/api/listings?north=5.61&south=4.99&east=100.63&west=100.13",
+    "target": 1000,
+    "scope": "Penang state, including island and mainland",
+    "overture_review_holds": {
+      "1b8d20be-04e4-4b58-9474-6c6ea686459c": "Villa/event/public-restaurant access not independently established",
+      "74202b0e-6416-4c5a-af6b-d29c617bd212": "Generic road/area label rather than independently identified restaurant",
+      "bab22a57-9020-4199-8b7b-ea87afaa4110": "Conflicting Penang/Perak border locality; hold pending precise state-boundary confirmation",
+      "777826f9-d94e-4bc2-af69-881058936d8b": "Generic neighbourhood/area label rather than independently identified restaurant"
+    },
+    "reviewed_brochures": [
+      {
+        "url": "https://mypenang.gov.my/uploads/downloads/PSF-ENG2026-1.pdf",
+        "sha256": "805e45fab5684b26bde9504f084fa6f83696fcae8c594263b1c9fcf524020490",
+        "edition": "PSF-ENG2026-1",
+        "reviewed_keys": [
+          "my|Penang|pgt-street-food|12",
+          "my|Penang|pgt-street-food|13",
+          "my|Penang|pgt-street-food|14",
+          "my|Penang|pgt-street-food|15",
+          "my|Penang|pgt-street-food|19",
+          "my|Penang|pgt-street-food|34",
+          "my|Penang|pgt-street-food|35",
+          "my|Penang|pgt-street-food|37",
+          "my|Penang|pgt-street-food|49",
+          "my|Penang|pgt-street-food|6",
+          "my|Penang|pgt-street-food|64",
+          "my|Penang|pgt-street-food|65",
+          "my|Penang|pgt-street-food|71",
+          "my|Penang|pgt-street-food|72",
+          "my|Penang|pgt-street-food|73",
+          "my|Penang|pgt-street-food|74",
+          "my|Penang|pgt-street-food|75",
+          "my|Penang|pgt-street-food|8",
+          "my|Penang|pgt-street-food|80",
+          "my|Penang|pgt-street-food|81",
+          "my|Penang|pgt-street-food|82",
+          "my|Penang|pgt-street-food|83",
+          "my|Penang|pgt-street-food|84",
+          "my|Penang|pgt-street-food|85",
+          "my|Penang|pgt-street-food|87",
+          "my|Penang|pgt-street-food|92"
+        ]
+      },
+      {
+        "url": "https://mypenang.gov.my/uploads/downloads/PTF-ENG2026-2.pdf",
+        "sha256": "18430fa4fde7f30b5c56072de167fa0c2d483442d9e3e0f840b5e263f193f781",
+        "edition": "PTF-ENG2026-2",
+        "reviewed_keys": [
+          "my|Penang|government-trail-2026|64cd0c7461597c9d44f215fc138d2f1f0e2bc756c6234d52ba8bbbd0d0744d2c",
+          "my|Penang|government-trail-2026|7fdf302f490938350de107540a3c2aae6e852d2deabca2e661e65a7495a6b611",
+          "my|Penang|government-trail-2026|d7a7d3789fbd7f4bb731761fb56f2ae9f837d06f53cca5bf066aada8f6015b97",
+          "my|Penang|government-trail-2026|dcb89c4372b35b02e7bb6c0e65fbb80e0ecfbd5f0e4869dc1f837a4a60a51e21",
+          "my|Penang|pgt-halal-trail|092310d0d7c188f44b032ed56bf96cab97d7e183e0d95fdaa24b58f603a4c796",
+          "my|Penang|pgt-halal-trail|20cdf599d81e0c986390984f724993d5c57cba6db718d428d69ceec08f6acadd",
+          "my|Penang|pgt-halal-trail|402434d59060e15a9e23b24d7cf3b9b6e14e4cc9d772362266ad3f67cfcc2f59",
+          "my|Penang|pgt-halal-trail|508cee8ea034946f03004e1151a7464b2e0a1a1aa0fc6c087236cf24567e0031",
+          "my|Penang|pgt-halal-trail|c7e35a5b13ed63ddbfbfb01b4f79320a6646717e4b7438ab3a5a8e0c521f2436",
+          "my|Penang|pgt-halal-trail|f09b9b88d215f826442d8590f7c248b99fb229bdf9b300475022560699261237"
+        ]
+      },
+      {
+        "url": "https://mypenang.gov.my/uploads/downloads/SPSF-ENG2026-1.pdf",
+        "sha256": "be6ae2fbe460f9f9a0e1cd2e779540a2ad6a4da9528ec8e7a2d779abd5d66d8b",
+        "edition": "SPSF-ENG2026-1",
+        "reviewed_keys": [
+          "my|Penang|government-tourism-2026|15e549c57c54e4ceefbbd36967d24aa54d91feb13ecfdb67707830d57927f965",
+          "my|Penang|government-tourism-2026|3339d1a21f1de0822351f6ebcfaaf375b61f76fa6d7465a64696fc0c3a7d1cab",
+          "my|Penang|government-tourism-2026|5f8aba32904e0624817bdf09cb3b109ba008f5f3d2c0a551fac8fbffcc4175af",
+          "my|Penang|government-tourism-2026|61818843962368c0f692b217dd03c6dc245bc965089af892ff72b751b88ea039",
+          "my|Penang|government-tourism-2026|69bd72fd17b4c5a3045535bb4b7e3e4f4b4abf8fa22e38a1d3e6c0ce2b302d6a",
+          "my|Penang|government-tourism-2026|6c5691cbcf8b42e7ae38ead9bd81ba7a77937ac24c765af32b4a9147d7bb356b",
+          "my|Penang|government-tourism-2026|812df29259d9baa0247675ea82d07f3d206194c3a72da2774bb3f88ce4250e64",
+          "my|Penang|government-tourism-2026|897d168a3173306fbc8fe71efc0040c08dd26f91a0b70742d784a14e493c97b9",
+          "my|Penang|government-tourism-2026|aef35540d77247167fecb44192dda7ab61a13ce002b3bc6948d9f4c0966c6a5d",
+          "my|Penang|government-tourism-2026|b9185ca710f21695e0a9ada19eef356d3ea3706c317e36577976bb13fcc25f57",
+          "my|Penang|government-tourism-2026|d5a07343f5a9b54fbf7a69a30ba9d9446231aaa16163f159fd2586a7d7c434a1",
+          "my|Penang|government-tourism-2026|de86d13b94fea10f56ab2302139485cf77b1922ca3f5917981d2e01a78588081",
+          "my|Penang|government-tourism-2026|e11a94fcb69a69d0f49582ad81ffd8c05dfe3f507f144b65b1a9c824bd546c88",
+          "my|Penang|government-tourism-2026|fdb8f3b4d03afc5c9e0bcdffd30868eea093c1f8ce8519375fe7dde6e29b080f"
+        ]
+      }
+    ]
+  },
+  {
+    "city": "Johor Bahru",
+    "provider": "HHWT",
+    "url": "https://www.havehalalwilltravel.com/halal-restaurants/malaysia/johor-bahru",
+    "listings_url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=malaysia&region_slug=johor-bahru",
+    "target": 1000,
+    "scope": "Public detailed outlets with explicit suitable publisher halal labels; blank/vegetarian/alcohol-only/closed profiles excluded",
+    "skip_urls": {
+      "https://www.havehalalwilltravel.com/halal-restaurants/detail/nippon-sushi-pasir-gudang": "Pending branch review: same address/name as another observed public outlet or potentially superseded venue",
+      "https://www.havehalalwilltravel.com/halal-restaurants/detail/café-para-para": "Pending branch review: same address/name as another observed public outlet or potentially superseded venue",
+      "https://www.havehalalwilltravel.com/halal-restaurants/detail/ads-corner-larkin": "Pending branch review: same address/name as another observed public outlet or potentially superseded venue"
+    }
+  },
+  {
+    "city": "Penang",
+    "provider": "HHWT",
+    "url": "https://www.havehalalwilltravel.com/halal-restaurants/malaysia/penang",
+    "listings_url": "https://hhwt-admin.havehalalwilltravel.com/api/tribes/get-venue-by-cat/?category_slug=eat&limit=24&page=1&country_slug=malaysia&region_slug=penang",
+    "target": 1000,
+    "scope": "Public detailed outlets with explicit suitable publisher halal labels; blank/vegetarian/alcohol-only/closed profiles excluded"
+  },
+  {
+    "city": "Johor Bahru",
+    "provider": "Foodyas",
+    "url": "https://www.foodyas.com/MY/Johor-Bahru/1476137/genre/193694197335994/Halal%2BRestaurant",
+    "category_urls": [
+      "https://www.foodyas.com/MY/Johor-Bahru/1476137/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Masai/161793/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Pasir-Gudang/161888/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Gelang-Patah/160856/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Skudai/162163/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Ulu-Tiram/162342/genre/193694197335994/Halal%2BRestaurant"
+    ],
+    "target": 1000,
+    "scope": "Publisher-listed halal restaurants; branch addresses and coordinates checked; category is not certification",
+    "skip_urls": {
+      "https://www.foodyas.com/MY/Johor-Bahru/1661186874164209/Warung-Kak-Zie-Asam-Pedas": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Johor-Bahru/100393509361961/PortHutan": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Masai/110826180618452/Dapur-indofood-Marketing": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Masai/340653976301889/Rumah-Rimba": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Masai/358461888117305/Asam-Pedas-Anak-Ledang-D%27kontena-Permas-Jaya-Johor": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Pasir-Gudang/369299933512056/Dzarif%27s-Kitchen-1975": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Johor-Bahru/200137393191257/Cupchai.tmiyc": "Incomplete distinct street/premise identity or unclear public eating-out operation"
+    }
+  },
+  {
+    "city": "Penang",
+    "provider": "Foodyas",
+    "url": "https://www.foodyas.com/MY/George-Town/160867/genre/193694197335994/Halal%2BRestaurant",
+    "category_urls": [
+      "https://www.foodyas.com/MY/George-Town/160867/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bukit-Mertajam/160779/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Penang-Island/435385/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Butterworth/160795/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bayan-Lepas/1477071/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Kepala-Batas/161587/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Simpang-Ampat/162148/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Penang/161914/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Nibong-Tebal/1493605/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Pinang-George-Town/161956/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Georgetown/498253/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Dato%27-Kramat/160839/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Sungai-Pinang/162210/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Malaysia%EF%BC%8CSungai-Pinang%EF%BC%8CPenang/832884/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Pinang/161955/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Persiaran-Gurney/1104356/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Jelutong/160924/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Pulau-Tikus/161990/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Jalan-Mahsuri/1204654/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bayan-Baru-/258821/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Kampong-Sungai-Tiram/161379/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Sungai-Ara/162186/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Relau/162012/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/gelugor/160857/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Kampong-Permatang-Damar-Laut/722110/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bagan-Batu-Maung/160629/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Greenlane/871572/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Png/1292236/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bandar-Baru-Air-Itam/556530/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bagan-Ayer-Itam/160628/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Bandar-Baru-Air-Itam%28Farlim%29%09/1135485/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Ayer-Itam/160621/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Ayer-Hitam/160620/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Jalan-Air-Itam/982515/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Batu-Lanchang-Lama/1135487/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Pulau-Pinang/161987/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Glugor/160874/genre/193694197335994/Halal%2BRestaurant",
+      "https://www.foodyas.com/MY/Air-Itam/568044/genre/193694197335994/Halal%2BRestaurant"
+    ],
+    "target": 1000,
+    "scope": "Publisher-listed halal restaurants; branch addresses and coordinates checked; category is not certification",
+    "skip_urls": {
+      "https://www.foodyas.com/MY/Butterworth/451145391620389/Cendol-Maklom": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Butterworth/669489493238378/Warung-Warisan-Pak-Hassan": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Butterworth/1799682483621676/Nasi-Kandar-Nur-Rizq": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/Bayan-Lepas/1464112587172973/Restoran-%26-Hotel-Pen-Mutiara": "Incomplete distinct street/premise identity or unclear public eating-out operation",
+      "https://www.foodyas.com/MY/George-Town/1427820177487657/Mee-kari-udang-ketak": "Incomplete distinct street/premise identity or unclear public eating-out operation"
+    },
+    "profile_claims": {
+      "https://www.foodyas.com/MY/Bukit-Mertajam/680746545394370/So-Sushi%2C-Bandar-Perda%2C-Bukit-Mertajam": "SO SUSHI Bandar Perda is Halal Certified by JAKIM",
+      "https://www.foodyas.com/MY/Bukit-Mertajam/920275444506615/MFS-Burger-%26-Chicken": "MFS Chicken & Burger is a halal-certified fast-food restaurant",
+      "https://www.foodyas.com/MY/George-Town/932979159903170/Belford-Resto-Cafe": "BELFORD RESTO CAFE is a Halal British heritage-inspired café",
+      "https://www.foodyas.com/MY/Simpang-Ampat/216280751574058/Restoran-Ayam-Kampung---Penang": "Pemilik Melayu - Makanan Halal",
+      "https://www.foodyas.com/MY/Kampong-Batu-Kawan/570606139458617/Thong-ne-thae-penang": "Premium restaurant Halal Thai Authentic Cuisine"
+    }
+  }
 ]

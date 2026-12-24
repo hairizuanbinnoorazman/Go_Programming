@@ -25,6 +25,24 @@ func TestMenuItemsAndPrices(t *testing.T) {
 		t.Fatal(rows)
 	}
 }
+
+func TestMenuBarePriceCurrencyInInlineTableHeader(t *testing.T) {
+	source := MenuSource{Currency: "SGD", SourceKind: "Third-party menu guide", ItemSelector: "table tbody tr", NameSelector: "td:first-child", PriceSelector: "td:last-child", RequirePrice: true}
+	body := `<table><tbody><tr><th>Item</th><th>Price (S$)</th></tr><tr><td>Chicken Pie</td><td>3.00</td></tr></tbody></table><table><tbody><tr><th>Item</th><th>Price</th></tr><tr><td>Ambiguous currency pie</td><td>4.00</td></tr></tbody></table>`
+	rows, _, err := parseMenuPage([]byte(body), source, "https://example.com/menu")
+	if err != nil || len(rows) != 1 || str(rows[0], "name") != "Chicken Pie" || str(rows[0], "price") != "3.00" {
+		t.Fatal(rows, err)
+	}
+}
+
+func TestStructuredMenuRequiresMenuItemsAndExplicitMatchingOffers(t *testing.T) {
+	source := MenuSource{Format: "jsonld-menu", Currency: "SGD", RequirePrice: true}
+	body := `<script type="application/ld+json">{"@graph":[{"@type":"MenuSection","name":"Pizzas"},{"@type":"Product","name":"Unrelated inventory","offers":{"price":10,"priceCurrency":"SGD"}},{"@type":"MenuItem","name":"Chicken Pizza","offers":{"price":31.2,"priceCurrency":"SGD"}},{"@type":"MenuItem","name":"Wrong market","offers":{"price":12,"priceCurrency":"MYR"}},{"@type":"MenuItem","name":"Unlabelled price","offers":{"price":12}},{"@type":"MenuItem","name":"Chicken Pizza","offers":{"price":31.2,"priceCurrency":"SGD"}},{"@type":"MenuItem","name":"Free item","offers":{"price":"0.0","priceCurrency":"SGD"}}]}</script>`
+	rows, next, err := parseMenuPage([]byte(body), source, "https://example.com/menu")
+	if err != nil || next != "" || len(rows) != 1 || str(rows[0], "name") != "Chicken Pizza" || str(rows[0], "price") != "SGD 31.2" {
+		t.Fatal(rows, next, err)
+	}
+}
 func TestChainMenuSharingAndBranchOverride(t *testing.T) {
 	rs := []Row{{"name": "  Woke  Ramen ", "address": "A"}, {"name": "WOKE RAMEN", "address": "B"}, {"name": "Different Ramen", "address": "C"}}
 	menus := []Row{{"names": []string{"WOKE RAMEN"}, "items": []Row{{"name": "Chain ramen"}}}, {"names": []string{"woke ramen"}, "branch": "B", "items": []Row{{"name": "Branch special"}}}}

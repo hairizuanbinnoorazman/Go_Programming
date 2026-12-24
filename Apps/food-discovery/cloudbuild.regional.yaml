@@ -1,0 +1,7 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, --build-arg, 'APP_IMAGE=${_APP_IMAGE}', -f, Dockerfile.regional, -t, '${_REGIONAL_IMAGE}', .]
+  - name: gcr.io/cloud-builders/docker
+    args: [run, --rm, --entrypoint, python, '${_REGIONAL_IMAGE}', -c, 'import boto3, botocore, pyarrow, bs4; print("Pinned regional imports passed", boto3.__version__, botocore.__version__, pyarrow.__version__, bs4.__version__)']
+images: ['${_REGIONAL_IMAGE}']
+timeout: 600s

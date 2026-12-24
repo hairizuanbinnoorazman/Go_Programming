@@ -21,7 +21,7 @@ import (
 
 const directory = "https://halal.muis.gov.sg/halal/establishments"
 
-var foodWords = regexp.MustCompile(`(?i)food|eat|restaurant|cafe|café|coffee|bakery|bake|dining|dinner|lunch|breakfast|halal|ramen|chicken|beef|kebab|pizza|burger|dessert|cake|buffet|stall|menu|steamboat|hotpot|meal|noodle|rice|donut|doughnut|roti|nasi|sushi|hawker|kopi|makanan|kedai makan|masakan|restoran|kafe`)
+var foodWords = regexp.MustCompile(`(?i)sandwich|\bsubs?\b|wings?|drumlets?|sundae|chocolate|birria|food|eat|restaurant|cafe|café|coffee|bakery|bake|dining|dinner|lunch|breakfast|halal|ramen|chicken|beef|kebab|pizza|burger|dessert|cake|buffet|stall|menu|steamboat|hotpot|meal|noodle|rice|donut|doughnut|roti|nasi|sushi|hawker|kopi|makanan|kedai makan|masakan|restoran|kafe`)
 var openingWords = regexp.MustCompile(`(?i)\b(?:opens?|opened|opening|launch(?:es|ed)?|new restaurant|new cafe)\b`)
 
 func safeURL(raw string) (*url.URL, error) {

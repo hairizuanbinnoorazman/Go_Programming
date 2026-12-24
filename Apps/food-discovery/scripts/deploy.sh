@@ -8,6 +8,7 @@ if [[ -f .env ]]; then source .env; fi
 : "${SERVICE_NAME:=food-discovery}"
 : "${ARTIFACT_REPOSITORY:=food-discovery}"
 : "${OCR_IMAGE_LIMIT:=0}"
+: "${OVERTURE_MONTHLY_REFRESH:=1}"
 export CLOUDSDK_CORE_PROJECT="$GOOGLE_CLOUD_PROJECT"
 export CLOUDSDK_RUN_REGION="$GOOGLE_CLOUD_REGION"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
@@ -24,9 +25,10 @@ if ! gcloud firestore databases describe --database="$FIRESTORE_DATABASE" >/dev/
 fi
 MODE=$(gcloud firestore databases describe --database="$FIRESTORE_DATABASE" --format='value(type)')
 [[ "$MODE" == FIRESTORE_NATIVE ]] || { echo 'The selected database must be Firestore Native.' >&2; exit 1; }
-for collection in leads outlets evidence health cache cache_chunks menus events seasonal ratings; do
+for collection in leads outlets evidence health cache cache_chunks menus events seasonal ratings browse_cards public_meta; do
  gcloud firestore indexes fields update json --collection-group="food_${collection}" --database="$FIRESTORE_DATABASE" --disable-indexes --async --quiet
  done
+python3 scripts/create-browse-indexes.py --project="$GOOGLE_CLOUD_PROJECT" --database="$FIRESTORE_DATABASE" --wait
 if ! gcloud artifacts repositories describe "$ARTIFACT_REPOSITORY" --location="$GOOGLE_CLOUD_REGION" >/dev/null 2>&1; then
  gcloud artifacts repositories create "$ARTIFACT_REPOSITORY" --repository-format=docker --location="$GOOGLE_CLOUD_REGION"
 fi
@@ -48,19 +50,28 @@ if (( OCR_IMAGE_LIMIT > 0 )); then
 fi
 # Uses the project's configured Cloud Build identity; it needs Artifact Registry Writer.
 gcloud builds submit --config=cloudbuild.yaml --substitutions="_IMAGE=${IMAGE}" .
+REGIONAL_IMAGE="$IMAGE"
+if [[ "$OVERTURE_MONTHLY_REFRESH" == 1 ]]; then
+ APP_DIGEST=$(gcloud artifacts docker images describe "$IMAGE" --format='value(image_summary.digest)')
+ [[ "$APP_DIGEST" == sha256:* ]] || { echo 'Could not resolve the native application image digest.' >&2; exit 1; }
+ REGIONAL_IMAGE="${IMAGE}-regional"
+ gcloud builds submit --config=cloudbuild.regional.yaml --substitutions="_APP_IMAGE=${IMAGE%:*}@${APP_DIGEST},_REGIONAL_IMAGE=${REGIONAL_IMAGE}" .
+fi
 ENV_VARS="GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},FIRESTORE_DATABASE=${FIRESTORE_DATABASE},OCR_IMAGE_LIMIT=${OCR_IMAGE_LIMIT}"
 for task in seed refresh discovery regional; do
+ TASK_IMAGE="$IMAGE"
+ [[ "$task" == regional ]] && TASK_IMAGE="$REGIONAL_IMAGE"
  command=refresh; [[ "$task" == seed ]] && command=import-seed
  [[ "$task" == discovery ]] && command=refresh-discovery
  [[ "$task" == regional ]] && command=refresh-regional
- gcloud run jobs deploy "${SERVICE_NAME}-${task}" --image="$IMAGE" --region="$GOOGLE_CLOUD_REGION" \
-  --service-account="$WRITER" --set-env-vars="$ENV_VARS" --args="$command,--out=/tmp/output" \
-  --tasks=1 --parallelism=1 --max-retries=0 --task-timeout=600s --memory=512Mi --cpu=1
+ gcloud run jobs deploy "${SERVICE_NAME}-${task}" --image="$TASK_IMAGE" --region="$GOOGLE_CLOUD_REGION" \
+  --service-account="$WRITER" --set-env-vars="${ENV_VARS},GOMEMLIMIT=768MiB,FOOD_BUILD_OFFLINE_EXPORT=0" --args="$command,--out=/tmp/output" \
+  --tasks=1 --parallelism=1 --max-retries=0 --task-timeout=900s --memory=1Gi --cpu=1
  done
 gcloud run jobs execute "${SERVICE_NAME}-seed" --region="$GOOGLE_CLOUD_REGION" --wait
 # Public read-only dashboard; database writes remain limited to jobs.
 gcloud run deploy "$SERVICE_NAME" --image="$IMAGE" --region="$GOOGLE_CLOUD_REGION" \
- --service-account="$READER" --set-env-vars="$ENV_VARS" --no-invoker-iam-check \
+ --service-account="$READER" --set-env-vars="${ENV_VARS},GOMEMLIMIT=384MiB" --no-invoker-iam-check \
  --min=0 --min-instances=0 --max=10 --max-instances=10 --concurrency=40 --cpu=1 --memory=512Mi \
  --timeout=60s --port=8080 --cpu-throttling
 if [[ -n "${REFRESH_SCHEDULE:-}" ]]; then ./scripts/schedule-refresh.sh; fi

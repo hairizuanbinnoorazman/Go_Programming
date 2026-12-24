@@ -14,7 +14,7 @@ import (
 )
 
 var limitedFood = regexp.MustCompile(`(?i)limited[ -]time|limited[ -]run|seasonal|festive|while stocks last`)
-var offerOnly = regexp.MustCompile(`(?i)\b(voucher|coupon|cashback|promo code|merchandise|collectible)\b|\d+\s*%\s*off`)
+var offerOnly = regexp.MustCompile(`(?i)\b(vouchers?|coupons?|cashback|promo codes?|merchandise|collectibles?)\b|\d+\s*%\s*off`)
 
 func seasonalKey(r Row) string {
 	return str(r, "chain_id") + "|" + str(r, "market") + "|" + str(r, "city") + "|" + chainName(str(r, "item")) + "|" + str(r, "url")
@@ -97,22 +97,9 @@ func refreshSeasonal(ctx context.Context, s Store, root string, hours float64) e
 	if e != nil {
 		return e
 	}
-	leads, e := s.List(ctx, "leads")
-	if e != nil {
-		return e
-	}
 	healthRows, e := s.List(ctx, "health")
 	if e != nil {
 		return e
-	}
-	candidates := []Row{}
-	for _, chain := range fastFoodRecords(chains, nil, healthRows, leads) {
-		for _, a := range asRows(chain["announcements"]) {
-			c := clone(a)
-			c["chain_id"] = chain["chain_id"]
-			c["market"] = chain["market"]
-			candidates = append(candidates, c)
-		}
 	}
 	f := newFetcher(s, hours)
 	fetched := map[string][]byte{}
@@ -151,44 +138,78 @@ func refreshSeasonal(ctx context.Context, s Store, root string, hours float64) e
 			r = clone(r)
 			r["announced"] = anchor
 		}
-		body := fetch(str(r, "url"))
-		if body != nil {
-			doc, _ := html.Parse(bytes.NewReader(body))
-			content := cascadia.Query(doc, cascadia.MustCompile("article, main"))
-			if content != nil && limitedFood.MatchString(nodeText(content)) {
-				r = clone(r)
-				r["source_checked"] = now()
-				count++
-			}
-		}
 		writes[seasonalKey(r)] = r
 	}
-	// Bound discovery work independently of accumulated feed history.
-	attempted := 0
-	for _, c := range candidates {
-		if attempted >= 30 {
-			break
-		}
-		for _, chain := range chains {
-			if chain.ID != str(c, "chain_id") || chain.Market != str(c, "market") {
+	// Legacy/manual observations are never discovery queries. Surface a failed
+	// registered source check without fetching old product/article URLs again.
+	for _, h := range healthRows {
+		for _, check := range rowSlice(h["source_checks"]) {
+			if str(check, "status") != "ERROR" {
 				continue
 			}
-			if !foodWords.MatchString(str(c, "title")) || offerOnly.MatchString(str(c, "title")) {
-				continue
-			}
-			attempted++
-			body := fetch(str(c, "url"))
-			if body == nil {
-				continue
-			}
-			for _, city := range chain.Cities {
-				r, ok := seasonalAnnouncement(body, str(c, "url"), chain, city, time.Now())
-				if !ok {
-					continue
+			for key, r := range writes {
+				if str(r, "url") == str(check, "url") {
+					stale := clone(r)
+					stale["source_status"] = "ERROR"
+					writes[key] = stale
 				}
-				writes[seasonalKey(r)] = r
-				count++
 			}
+		}
+	}
+	for _, chain := range chains {
+		if chain.ProductPage == "" {
+			continue
+		}
+		body := fetch(chain.ProductPage)
+		status, detail := "ERROR", "Product page unavailable; saved observations retained."
+		if body != nil {
+			products, err := seasonalProductPage(body, chain, time.Now())
+			if err != nil {
+				failures++
+				detail = err.Error()
+			} else {
+				status = "OK"
+				if len(products) == 0 {
+					status = "GAP"
+				}
+				detail = fmt.Sprintf("%d named products read from the operator’s scoped menu cards.", len(products))
+				applySeasonalSnapshot(writes, chain.ID+"|"+chain.Market+"|"+chain.ProductPage, products, time.Now())
+				count += len(products)
+			}
+		}
+		if status == "ERROR" {
+			markSeasonalSourceFailure(writes, chain.ID+"|"+chain.Market+"|"+chain.ProductPage)
+		}
+		if err := health(ctx, s, "Product page · "+chain.ID+" · "+chain.Market, status, detail, now()); err != nil {
+			return err
+		}
+	}
+	for _, chain := range chains {
+		if chain.SeasonalFeed == "" {
+			continue
+		}
+		body := fetch(chain.SeasonalFeed)
+		status, detail := "ERROR", "Operator seasonal feed could not be fetched; saved observations retained."
+		if body != nil {
+			observed, err := popeyesSeasonalFeed(body, chain, time.Now())
+			if err != nil {
+				failures++
+				detail = err.Error()
+			} else {
+				status = "OK"
+				if len(observed) == 0 {
+					status = "GAP"
+				}
+				detail = fmt.Sprintf("%d explicit seasonal operator announcements read from the public website data feed. No AI session is involved.", len(observed))
+				applySeasonalSnapshot(writes, chain.ID+"|"+chain.Market+"|"+chain.SeasonalFeed, observed, time.Now())
+				count += len(observed)
+			}
+		}
+		if status == "ERROR" {
+			markSeasonalSourceFailure(writes, chain.ID+"|"+chain.Market+"|"+chain.SeasonalFeed)
+		}
+		if err := health(ctx, s, "Seasonal feed · "+chain.ID+" · "+chain.Market, status, detail, now()); err != nil {
+			return err
 		}
 	}
 	if e = writeCatalogueRows(ctx, s, "seasonal", writes); e != nil {
@@ -198,7 +219,7 @@ func refreshSeasonal(ctx context.Context, s Store, root string, hours float64) e
 	if failures > 0 {
 		status = "PARTIAL"
 	}
-	return health(ctx, s, "Seasonal offer renewal", status, fmt.Sprintf("%d source checks/announcements accepted; %d unavailable pages. Confirmed ends expire automatically; unknown ends age out after 60 days from announcement. A recheck never extends availability.", count, failures), now())
+	return health(ctx, s, "Seasonal offer renewal", status, fmt.Sprintf("%d named products observed from current registered listings; %d unavailable pages. Successful complete listings retire disappeared products. Source failures retain stale observations. Unmanaged observations with unknown ends age out after 60 days.", count, failures), now())
 }
 
 func refreshDiscovery(ctx context.Context, s Store, root string) error {
@@ -208,6 +229,9 @@ func refreshDiscovery(ctx context.Context, s Store, root string) error {
 	}
 	c.Queries = nil
 	if e = refresh(ctx, s, c); e != nil {
+		return e
+	}
+	if e = refreshFastFood(ctx, s, root, c.Hours); e != nil {
 		return e
 	}
 	if e = refreshSeasonal(ctx, s, root, c.Hours); e != nil {

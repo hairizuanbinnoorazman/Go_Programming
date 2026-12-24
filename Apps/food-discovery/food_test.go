@@ -215,8 +215,13 @@ func TestSeedDashboardAndImports(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if len(data["restaurants"].([]Row)) != 104 {
+	if len(data["restaurants"].([]Row)) != 100 {
 		t.Fatal("restaurant count", len(data["restaurants"].([]Row)))
+	}
+	for _, row := range data["restaurants"].([]Row) {
+		if str(row, "outlet_key") == "" && !publicCuratedRestaurant(row) {
+			t.Fatal("Unreviewed shortlist or evidence entered active restaurants", row)
+		}
 	}
 	data["injection"] = "</script><script>alert(1)</script>"
 	b, e := dashboard(data, ".")

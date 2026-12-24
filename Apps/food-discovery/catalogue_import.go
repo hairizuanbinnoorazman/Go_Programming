@@ -54,6 +54,7 @@ func importCatalogue(ctx context.Context, s Store, file string) error {
 		if writes["outlets"][key] != nil {
 			return fmt.Errorf("duplicate imported outlet")
 		}
+		retainOutletReview(r, byKey[key])
 		byKey[key] = r
 		writes["outlets"][key] = r
 	}

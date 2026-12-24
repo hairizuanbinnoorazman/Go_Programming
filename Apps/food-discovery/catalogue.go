@@ -48,6 +48,14 @@ func writeCatalogueRows(ctx context.Context, s Store, table string, rows map[str
 	return nil
 }
 
+func retainOutletReview(row, previous Row) {
+	for _, field := range []string{"duplicate_of", "alias_outlet_keys", "identity_review", "excluded_reason", "exclusion_evidence", "public_access", "public_access_evidence"} {
+		if _, supplied := row[field]; !supplied && previous[field] != nil {
+			row[field] = previous[field]
+		}
+	}
+}
+
 func refreshDirectory(ctx context.Context, s Store, c Config) error {
 	if c.DirectorySnapshot == "" {
 		return nil
@@ -60,6 +68,18 @@ func refreshDirectory(ctx context.Context, s Store, c Config) error {
 	}
 	if e != nil {
 		return health(ctx, s, "Singapore directory snapshot", "ERROR", e.Error()+". Saved outlets retained.", "")
+	}
+	previous, e := s.List(ctx, "outlets")
+	if e != nil {
+		return e
+	}
+	for _, old := range previous {
+		if row := rows[str(old, "key")]; row != nil {
+			retainOutletReview(row, old)
+			if str(old, "first_seen") != "" {
+				row["first_seen"] = old["first_seen"]
+			}
+		}
 	}
 	if e = writeCatalogueRows(ctx, s, "outlets", rows); e != nil {
 		return e
@@ -204,11 +224,12 @@ func coverageReport(restaurants []Row) Row {
 		}
 		c := byCity[city]
 		c["total"] = c["total"].(int) + 1
-		if len(asRows(r["menu_items"])) > 0 {
+		items := rowSlice(r["menu_items"])
+		if len(items) > 0 {
 			covered++
 			c["with_menus"] = c["with_menus"].(int) + 1
 		}
-		for _, item := range asRows(r["menu_items"]) {
+		for _, item := range items {
 			if str(item, "price") != "" {
 				priced++
 				break

@@ -111,3 +111,12 @@ func TestRegionalDateUsesSingaporeMidnight(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestPenangStreetNamedPerakIsInsidePenang(t *testing.T) {
+	if !regionalGeo("Penang", "1 Jalan Perak, 10150 George Town, Pulau Pinang", 5.4, 100.31) {
+		t.Fatal("Penang street name mistaken for neighbouring state")
+	}
+	if regionalGeo("Penang", "1 Road, 14000 Border, Perak, Malaysia", 5.1, 100.5) {
+		t.Fatal("Neighbouring state's address accepted")
+	}
+}

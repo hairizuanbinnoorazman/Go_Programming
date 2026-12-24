@@ -102,11 +102,24 @@ func (s *FireStore) List(ctx context.Context, table string) ([]Row, error) {
 		}
 		result = append(result, r)
 	}
-	sort.Slice(result, func(i, j int) bool {
-		a, _ := json.Marshal(result[i])
-		b, _ := json.Marshal(result[j])
-		return string(a) < string(b)
-	})
+	// Serialize once per record, rather than allocating large menu encodings on
+	// every comparison while background jobs build their snapshot.
+	type orderedRow struct {
+		row Row
+		key string
+	}
+	ordered := make([]orderedRow, len(result))
+	for i, row := range result {
+		b, err := json.Marshal(row)
+		if err != nil {
+			return nil, err
+		}
+		ordered[i] = orderedRow{row, string(b)}
+	}
+	sort.Slice(ordered, func(i, j int) bool { return ordered[i].key < ordered[j].key })
+	for i, row := range ordered {
+		result[i] = row.row
+	}
 	return result, nil
 }
 func (s *FireStore) Put(ctx context.Context, table, key string, r Row, insertOnly bool) error {
@@ -126,6 +139,9 @@ func (s *FireStore) Put(ctx context.Context, table, key string, r Row, insertOnl
 				return e
 			}
 			if table == "leads" || table == "outlets" {
+				if table == "outlets" {
+					retainOutletReview(v, old)
+				}
 				for _, k := range []string{"first_seen", "city", "source"} {
 					v[k] = old[k]
 				}
@@ -151,17 +167,15 @@ func (s *FireStore) Close() error { return s.client.Close() }
 // Bulk catalogue refreshes run under the existing ingestion lease. Preserve the
 // first observation while avoiding thousands of serial read/write transactions.
 func (s *FireStore) PutRows(ctx context.Context, table string, rows map[string]Row) error {
-	old, e := s.List(ctx, table)
-	if e != nil {
-		return e
-	}
 	previous := map[string]Row{}
-	for _, r := range old {
-		key := str(r, "key")
-		if table == "menus" {
-			key = str(r, "id")
+	if table == "outlets" {
+		old, e := s.List(ctx, table)
+		if e != nil {
+			return e
 		}
-		previous[key] = r
+		for _, r := range old {
+			previous[str(r, "key")] = r
+		}
 	}
 	bw := s.client.BulkWriter(ctx)
 	defer bw.End()
@@ -170,6 +184,7 @@ func (s *FireStore) PutRows(ctx context.Context, table string, rows map[string]R
 		v := clone(r)
 		if prior := previous[key]; prior != nil && table == "outlets" {
 			v["first_seen"] = prior["first_seen"]
+			retainOutletReview(v, prior)
 		}
 		b, e := json.Marshal(v)
 		if e != nil {
@@ -183,7 +198,7 @@ func (s *FireStore) PutRows(ctx context.Context, table string, rows map[string]R
 	}
 	bw.Flush()
 	for _, job := range jobs {
-		if _, e = job.Results(); e != nil {
+		if _, e := job.Results(); e != nil {
 			return e
 		}
 	}
@@ -262,7 +277,7 @@ func importSeed(ctx context.Context, s Store, path string) error {
 }
 
 // A bounded lease prevents overlapping import/refresh jobs from racing observation dates.
-// Mutating commands have a ten-minute deadline, shorter than this lease.
+// Mutating commands have at most a fourteen-minute deadline, shorter than this lease.
 func (s *FireStore) acquireLease(ctx context.Context) (func(), error) {
 	ref := s.client.Collection(s.prefix + "locks").Doc("ingestion")
 	owner := id(fmt.Sprintf("%d", time.Now().UnixNano()))

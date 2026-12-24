@@ -1,0 +1,22 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const nodes={};for(const key of ['city','view','sort','menuOnly','search','stamp','context','count','cards','health','prevPage','nextPage','pageInfo','coverageOverview'])nodes[key]={value:'',checked:false,disabled:false,textContent:'',innerHTML:'',listeners:{},addEventListener(event,fn){this.listeners[event]=fn}};
+nodes.city.value='All cities';nodes.view.value='discover';nodes.sort.value='opening';
+const row={name:'Cafe A',city:'Penang',address:'1 Road',status:'Directory observation',references:[],menus:[],menu_items:[{name:'Mushroom Ramen'}]};
+const calls=[];let next='page-two';
+const data={remote:true,generated:'2026-12-24',health:[],restaurants:[],fast_food:[],seasonal:[],events:[]};
+const document={querySelector:s=>nodes[s.slice(1)],getElementById:id=>nodes[id]};
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','template.html'),'utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('const DATA=__DATA__;','const DATA='+JSON.stringify(data)+';');
+const context=vm.createContext({document,console,URLSearchParams,AbortController,setTimeout:fn=>{queueMicrotask(fn);return 1},clearTimeout(){},fetch:async url=>{calls.push(new URL(url,'https://example.com'));return {ok:true,json:async()=>({items:[row],next_cursor:next,sort:'name'})}}});
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+(async()=>{
+ vm.runInContext(script,context);await settle();
+ assert.equal(calls[0].pathname,'/api/catalogue');assert.equal(calls[0].searchParams.get('limit'),'24');assert.match(nodes.cards.innerHTML,/Cafe A/);assert.equal(nodes.nextPage.disabled,false);
+ nodes.city.value='Penang';nodes.city.listeners.change();await settle();assert.equal(calls.at(-1).searchParams.get('city'),'Penang');assert.equal(calls.at(-1).searchParams.has('cursor'),false);
+ nodes.nextPage.listeners.click();await settle();assert.equal(calls.at(-1).searchParams.get('cursor'),'page-two');assert.equal(nodes.pageInfo.textContent,'Page 2');
+ nodes.prevPage.listeners.click();await settle();assert.equal(calls.at(-1).searchParams.has('cursor'),false);assert.equal(nodes.pageInfo.textContent,'Page 1');
+ nodes.search.value='mush';nodes.search.listeners.input();await settle();assert.equal(calls.at(-1).searchParams.get('q'),'mush');assert.equal(nodes.sort.value,'name');assert.equal(nodes.sort.disabled,true);assert.match(nodes.cards.innerHTML,/Mushroom Ramen/);
+ nodes.search.value='';nodes.search.listeners.input();await settle();assert.equal(nodes.sort.disabled,false);assert.equal(nodes.sort.value,'opening');
+ nodes.menuOnly.checked=true;next='';nodes.menuOnly.listeners.change();await settle();assert.equal(calls.at(-1).searchParams.get('menus'),'1');assert.equal(nodes.nextPage.disabled,true);
+ assert.match(html,/connect-src 'self'/);console.log('Database pagination, cursor reset, search and menu filters passed.');
+})().catch(error=>{console.error(error);process.exitCode=1});
