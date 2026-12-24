@@ -4,7 +4,7 @@ import Browser
 import Browser.Navigation as Nav
 import Html exposing (..)
 import Html.Attributes exposing (..)
-import Http as Http
+import Http
 import Json.Decode as Decode exposing (Decoder, bool, decodeString, float, int, list, null, string)
 import Json.Decode.Pipeline as Pipeline
 import Json.Encode as Encode
@@ -43,6 +43,8 @@ type alias Model =
     , serverSettings : Flags
     , dialogOpen : Bool
     , dialogItem : String
+    , busy : Bool
+    , error : String
     , shoppingItems : List ShoppingItem
     }
 
@@ -76,6 +78,8 @@ init flags url key =
             , serverSettings = flags
             , dialogOpen = False
             , dialogItem = ""
+            , busy = True
+            , error = ""
             , shoppingItems = []
             }
     in
@@ -86,6 +90,7 @@ type Msg
     = LinkClicked Browser.UrlRequest
     | UrlChanged Url.Url
     | Clicked
+    | Submitted
     | Closed
     | ValueChanged String
     | GetShoppingItemListResponse (Result Http.Error ShoppingItemListResp)
@@ -98,77 +103,112 @@ type Msg
 
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
-    case msg of
-        UrlChanged url ->
-            let
-                indexURL =
-                    { url | path = model.serverSettings.ingressPath ++ "/" }
-            in
-            ( model, Cmd.none )
+    if model.busy && isInteraction msg then
+        ( model, Cmd.none )
 
-        LinkClicked urlRequest ->
-            case urlRequest of
-                Browser.Internal url ->
-                    ( model, Nav.pushUrl model.key (Url.toString url) )
+    else
+        case msg of
+            UrlChanged url ->
+                let
+                    indexURL =
+                        { url | path = model.serverSettings.ingressPath ++ "/" }
+                in
+                ( model, Cmd.none )
 
-                Browser.External href ->
-                    ( model, Nav.load href )
+            LinkClicked urlRequest ->
+                case urlRequest of
+                    Browser.Internal url ->
+                        ( model, Nav.pushUrl model.key (Url.toString url) )
 
-        Clicked ->
-            ( { model | dialogOpen = True, dialogItem = "" }, Cmd.none )
+                    Browser.External href ->
+                        ( model, Nav.load href )
 
-        Closed ->
-            ( { model | dialogOpen = False, dialogItem = "" }, Cmd.batch [ apiCreateShoppingItem model.serverSettings.serverEndpoint model.dialogItem ] )
+            Clicked ->
+                ( { model | dialogOpen = True, dialogItem = "", error = "" }, Cmd.none )
 
-        ValueChanged zzz ->
-            ( { model | dialogItem = zzz }, Cmd.none )
+            Closed ->
+                ( { model | dialogOpen = False }, Cmd.none )
 
-        GetShoppingItemListResponse result ->
-            case result of
-                Ok zzz ->
-                    ( { model | shoppingItems = zzz.items }, Cmd.none )
+            Submitted ->
+                if String.isEmpty (String.trim model.dialogItem) then
+                    ( { model | error = "Enter an item name." }, Cmd.none )
 
-                Err zzz ->
+                else
+                    ( { model | dialogOpen = False, busy = True, error = "" }
+                    , apiCreateShoppingItem model.serverSettings.serverEndpoint (String.trim model.dialogItem)
+                    )
+
+            ValueChanged zzz ->
+                ( { model | dialogItem = zzz }, Cmd.none )
+
+            GetShoppingItemListResponse result ->
+                case result of
+                    Ok zzz ->
+                        ( { model | shoppingItems = zzz.items, busy = False }, Cmd.none )
+
+                    Err err ->
+                        ( { model | busy = False, error = errorToString err }, Cmd.none )
+
+            SingleItemClicked item ->
+                ( { model | busy = True, error = "" }
+                , apiUpdateShoppingItem model.serverSettings.serverEndpoint item.id (toggleStatusString item.status)
+                )
+
+            ToggleShoppingItem result ->
+                mutationResponse result model
+
+            DeleteShoppingItemResponse result ->
+                mutationResponse result model
+
+            CreateShoppingItemResponse result ->
+                case result of
+                    Ok _ ->
+                        ( { model | dialogItem = "" }, apiListShoppingItems model.serverSettings.serverEndpoint )
+
+                    Err err ->
+                        ( { model | busy = False, dialogOpen = True, error = errorToString err }, Cmd.none )
+
+            ClearClicked ->
+                let
+                    incartItems =
+                        List.filter (filterItem "in-cart") model.shoppingItems
+                in
+                if List.isEmpty incartItems then
                     ( model, Cmd.none )
 
-        SingleItemClicked item ->
-            let
-                updatedItems =
-                    List.map (toggleStatus item.id) model.shoppingItems
-            in
-            ( { model | shoppingItems = updatedItems }, Cmd.batch [ apiUpdateShoppingItem model.serverSettings.serverEndpoint item.id (toggleStatusString item.status) ] )
+                else
+                    ( { model | busy = True, error = "" }
+                    , apiDeleteShoppingItems model.serverSettings.serverEndpoint (List.map .id incartItems)
+                    )
 
-        ToggleShoppingItem result ->
-            ( model, Cmd.none )
 
-        DeleteShoppingItemResponse result ->
-            ( model, Cmd.none )
+isInteraction : Msg -> Bool
+isInteraction msg =
+    case msg of
+        Clicked ->
+            True
 
-        CreateShoppingItemResponse result ->
-            ( model, Cmd.batch [ apiListShoppingItems model.serverSettings.serverEndpoint ] )
+        Submitted ->
+            True
 
         ClearClicked ->
-            let
-                incartItems =
-                    List.filter (filterItem "in-cart") model.shoppingItems
+            True
 
-                activeItems =
-                    List.filter (filterItem "active") model.shoppingItems
+        SingleItemClicked _ ->
+            True
 
-                deleteCommands =
-                    deleteCmds model.serverSettings.serverEndpoint incartItems
-            in
-            ( { model | shoppingItems = activeItems }, Cmd.batch deleteCommands )
+        _ ->
+            False
 
 
-deleteCmds : String -> List ShoppingItem -> List (Cmd Msg)
-deleteCmds mgrUrl items =
-    List.map (deleteCmd mgrUrl) items
+mutationResponse : Result Http.Error () -> Model -> ( Model, Cmd Msg )
+mutationResponse result model =
+    case result of
+        Ok _ ->
+            ( model, apiListShoppingItems model.serverSettings.serverEndpoint )
 
-
-deleteCmd : String -> ShoppingItem -> Cmd Msg
-deleteCmd mgrURL item =
-    apiDeleteShoppingItem mgrURL item.id
+        Err err ->
+            ( { model | busy = False, error = errorToString err }, Cmd.none )
 
 
 filterItem : String -> ShoppingItem -> Bool
@@ -242,7 +282,8 @@ view model =
                 |> Dialog.setOnClose Closed
             )
             { content =
-                [ TextField.filled
+                [ p [ attribute "role" "alert" ] [ text model.error ]
+                , TextField.filled
                     (TextField.config
                         |> TextField.setLabel (Just "Item at Shopping List")
                         |> TextField.setValue (Just model.dialogItem)
@@ -252,7 +293,8 @@ view model =
             , actions =
                 [ Button.text
                     (Button.config
-                        |> Button.setOnClick Closed
+                        |> Button.setOnClick Submitted
+                        |> Button.setDisabled (model.busy || String.isEmpty (String.trim model.dialogItem))
                         |> Button.setAttributes [ Dialog.defaultAction ]
                     )
                     "Submit"
@@ -261,11 +303,21 @@ view model =
         , LayoutGrid.layoutGrid [ LayoutGrid.span12 ]
             [ h1 [] [ text "Shopping List" ]
             , Button.text
-                (Button.config |> Button.setOnClick Clicked)
+                (Button.config |> Button.setOnClick Clicked |> Button.setDisabled model.busy)
                 "Add item"
             , Button.text
-                (Button.config |> Button.setOnClick ClearClicked)
+                (Button.config |> Button.setOnClick ClearClicked |> Button.setDisabled (model.busy || not (List.any (filterItem "in-cart") model.shoppingItems)))
                 "Clear in-cart items"
+            , p [ attribute "role" "status", attribute "aria-live" "polite" ]
+                [ text
+                    (if model.busy then
+                        "Saving / loading…"
+
+                     else
+                        ""
+                    )
+                ]
+            , p [ attribute "role" "alert" ] [ text model.error ]
             , LayoutGrid.inner []
                 [ LayoutGrid.cell [ LayoutGrid.span12 ]
                     [ List.list List.config
@@ -378,14 +430,14 @@ apiUpdateShoppingItem mgrURL shoppingItemID status =
         }
 
 
-apiDeleteShoppingItem : String -> String -> Cmd Msg
-apiDeleteShoppingItem mgrURL shoppingItemID =
+apiDeleteShoppingItems : String -> List String -> Cmd Msg
+apiDeleteShoppingItems mgrURL shoppingItemIDs =
     let
         url =
-            mgrURL ++ "/api/shopping-list/v1/item/" ++ shoppingItemID
+            mgrURL ++ "/api/shopping-list/v1/item"
     in
     Http.request
-        { body = Http.emptyBody
+        { body = Http.jsonBody (Encode.object [ ( "ids", Encode.list Encode.string shoppingItemIDs ) ])
         , method = "DELETE"
         , url = url
         , headers = []

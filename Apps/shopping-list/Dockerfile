@@ -1,4 +1,4 @@
-FROM golang:1.19 as builder
+FROM golang:1.23.8 AS builder
 WORKDIR /shopping-list
 COPY go.mod go.sum .
 RUN go mod download

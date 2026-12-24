@@ -8,6 +8,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"sort"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/datastore"
@@ -96,6 +98,9 @@ func main() {
 		Datastore:   *dsClient,
 		EntityTable: entityTable,
 	}).Methods("GET")
+	r.Handle("/api/shopping-list/v1/item", DeleteShoppingItems{
+		Logger: logger, Datastore: *dsClient, EntityTable: entityTable,
+	}).Methods("DELETE")
 	r.Handle("/api/shopping-list/v1/item/{id}", ModifyShoppingItem{
 		Logger:      logger,
 		Datastore:   *dsClient,
@@ -230,7 +235,7 @@ var (
 )
 
 type ShoppingItem struct {
-	ID      *datastore.Key `datastore:"__key__",json:"id"`
+	ID      *datastore.Key `datastore:"__key__" json:"ID"`
 	Name    string         `json:"name"`
 	Created time.Time      `json:"created"`
 	Status  status         `json:"status"`
@@ -259,7 +264,15 @@ func (h AddShoppingItem) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req addShoppingListReq
-	json.Unmarshal(raw, &req)
+	if err := json.Unmarshal(raw, &req); err != nil {
+		http.Error(w, "invalid item", http.StatusBadRequest)
+		return
+	}
+	req.Name = strings.TrimSpace(req.Name)
+	if req.Name == "" {
+		http.Error(w, "item name is required", http.StatusBadRequest)
+		return
+	}
 
 	uid, _ := uuid.NewV4()
 
@@ -373,6 +386,49 @@ func (h DeleteShoppingItem) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("delete ok"))
 }
 
+// DeleteShoppingItems removes the supplied items in one atomic commit.
+type DeleteShoppingItems struct {
+	Logger      Logger
+	Datastore   datastore.Client
+	EntityTable string
+}
+
+func (h DeleteShoppingItems) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		IDs []string `json:"ids"`
+	}
+	raw, err := ioutil.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	if err != nil || json.Unmarshal(raw, &req) != nil || len(req.IDs) == 0 || len(req.IDs) > 500 {
+		http.Error(w, "provide between 1 and 500 item IDs", http.StatusBadRequest)
+		return
+	}
+	keys := make([]*datastore.Key, 0, len(req.IDs))
+	seen := make(map[string]bool)
+	for _, id := range req.IDs {
+		key, err := datastore.DecodeKey(id)
+		if err != nil || key.Kind != h.EntityTable || key.Parent != nil || key.Namespace != "" || key.Incomplete() {
+			http.Error(w, "invalid item ID", http.StatusBadRequest)
+			return
+		}
+		if !seen[id] {
+			keys = append(keys, key)
+			seen[id] = true
+		}
+	}
+	// Once accepted, a refresh must not interrupt the commit. Bound its lifetime.
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 30*time.Second)
+	defer cancel()
+	_, err = h.Datastore.RunInTransaction(ctx, func(tx *datastore.Transaction) error {
+		return tx.DeleteMulti(keys)
+	})
+	if err != nil {
+		h.Logger.Errorf("unable to delete items :: %v", err)
+		http.Error(w, "unable to delete items; please retry", http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 type ListShoppingItems struct {
 	Logger      Logger
 	Datastore   datastore.Client
@@ -400,6 +456,15 @@ func (h ListShoppingItems) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		items = []ShoppingItem{}
 	}
 
+	// Sort in memory so legacy records without an indexed Created property remain visible.
+	sort.Slice(items, func(i, j int) bool {
+		if items[i].Created.Equal(items[j].Created) {
+			return items[i].ID.Encode() < items[j].ID.Encode()
+		}
+		return items[i].Created.Before(items[j].Created)
+	})
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
 	resp := map[string]interface{}{}
 	resp["items"] = items
 	respRaw, _ := json.Marshal(resp)
