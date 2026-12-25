@@ -287,8 +287,10 @@ func (h AddShoppingItem) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	e.ID = key
+	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
-	w.Write([]byte("created"))
+	json.NewEncoder(w).Encode(e)
 }
 
 type ModifyShoppingItem struct {

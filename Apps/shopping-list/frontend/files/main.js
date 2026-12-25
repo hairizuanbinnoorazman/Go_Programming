@@ -6153,7 +6153,7 @@ var $NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required = F3(
 	});
 var $author$project$App$ShoppingItem = F4(
 	function (id, name, created, status) {
-		return {b9: created, F: id, aX: name, B: status};
+		return {b9: created, G: id, aX: name, C: status};
 	});
 var $elm$json$Json$Decode$string = _Json_decodeString;
 var $author$project$App$shoppingItemDecoder = A3(
@@ -6196,7 +6196,7 @@ var $elm$browser$Browser$Navigation$pushUrl = _Browser_pushUrl;
 var $author$project$App$Index = 0;
 var $elm$url$Url$Parser$State = F5(
 	function (visited, unvisited, params, frag, value) {
-		return {v: frag, z: params, t: unvisited, bZ: value, C: visited};
+		return {u: frag, y: params, s: unvisited, bZ: value, D: visited};
 	});
 var $elm$url$Url$Parser$getFirstMatch = function (states) {
 	getFirstMatch:
@@ -6206,7 +6206,7 @@ var $elm$url$Url$Parser$getFirstMatch = function (states) {
 		} else {
 			var state = states.a;
 			var rest = states.b;
-			var _v1 = state.t;
+			var _v1 = state.s;
 			if (!_v1.b) {
 				return $elm$core$Maybe$Just(state.bZ);
 			} else {
@@ -6316,10 +6316,10 @@ var $elm$url$Url$Parser$parse = F2(
 var $elm$url$Url$Parser$Parser = $elm$core$Basics$identity;
 var $elm$url$Url$Parser$mapState = F2(
 	function (func, _v0) {
-		var visited = _v0.C;
-		var unvisited = _v0.t;
-		var params = _v0.z;
-		var frag = _v0.v;
+		var visited = _v0.D;
+		var unvisited = _v0.s;
+		var params = _v0.y;
+		var frag = _v0.u;
 		var value = _v0.bZ;
 		return A5(
 			$elm$url$Url$Parser$State,
@@ -6333,10 +6333,10 @@ var $elm$url$Url$Parser$map = F2(
 	function (subValue, _v0) {
 		var parseArg = _v0;
 		return function (_v1) {
-			var visited = _v1.C;
-			var unvisited = _v1.t;
-			var params = _v1.z;
-			var frag = _v1.v;
+			var visited = _v1.D;
+			var unvisited = _v1.s;
+			var params = _v1.y;
+			var frag = _v1.u;
 			var value = _v1.bZ;
 			return A2(
 				$elm$core$List$map,
@@ -6374,10 +6374,10 @@ var $elm$url$Url$Parser$oneOf = function (parsers) {
 };
 var $elm$url$Url$Parser$s = function (str) {
 	return function (_v0) {
-		var visited = _v0.C;
-		var unvisited = _v0.t;
-		var params = _v0.z;
-		var frag = _v0.v;
+		var visited = _v0.D;
+		var unvisited = _v0.s;
+		var params = _v0.y;
+		var frag = _v0.u;
 		var value = _v0.bZ;
 		if (!unvisited.b) {
 			return _List_Nil;
@@ -6447,14 +6447,14 @@ var $author$project$App$urlToPage = F2(
 var $author$project$App$init = F3(
 	function (flags, url, key) {
 		var initialAppState = {
-			e: true,
+			d: true,
 			m: '',
-			u: false,
+			t: false,
 			f: '',
 			aQ: key,
 			bK: A2($author$project$App$urlToPage, flags.O, url),
-			s: flags,
-			G: _List_Nil,
+			B: flags,
+			r: _List_Nil,
 			I: url
 		};
 		return _Utils_Tuple2(
@@ -6463,7 +6463,7 @@ var $author$project$App$init = F3(
 				_List_fromArray(
 					[
 						A2($elm$browser$Browser$Navigation$pushUrl, key, flags.O + '/'),
-						$author$project$App$apiListShoppingItems(flags.r)
+						$author$project$App$apiListShoppingItems(flags.A)
 					])));
 	});
 var $elm$core$Platform$Sub$batch = _Platform_batch;
@@ -6473,23 +6473,6 @@ var $author$project$App$subscriptions = function (model) {
 };
 var $author$project$App$CreateShoppingItemResponse = function (a) {
 	return {$: 10, a: a};
-};
-var $elm$http$Http$expectBytesResponse = F2(
-	function (toMsg, toResult) {
-		return A3(
-			_Http_expect,
-			'arraybuffer',
-			_Http_toDataView,
-			A2($elm$core$Basics$composeR, toResult, toMsg));
-	});
-var $elm$http$Http$expectWhatever = function (toMsg) {
-	return A2(
-		$elm$http$Http$expectBytesResponse,
-		toMsg,
-		$elm$http$Http$resolve(
-			function (_v0) {
-				return $elm$core$Result$Ok(0);
-			}));
 };
 var $elm$http$Http$jsonBody = function (value) {
 	return A2(
@@ -6525,7 +6508,7 @@ var $author$project$App$apiCreateShoppingItem = F2(
 		return $elm$http$Http$request(
 			{
 				L: statusBody,
-				aa: $elm$http$Http$expectWhatever($author$project$App$CreateShoppingItemResponse),
+				aa: A2($elm$http$Http$expectJson, $author$project$App$CreateShoppingItemResponse, $author$project$App$shoppingItemDecoder),
 				ad: _List_Nil,
 				aj: 'POST',
 				at: $elm$core$Maybe$Nothing,
@@ -6535,6 +6518,23 @@ var $author$project$App$apiCreateShoppingItem = F2(
 	});
 var $author$project$App$DeleteShoppingItemResponse = function (a) {
 	return {$: 9, a: a};
+};
+var $elm$http$Http$expectBytesResponse = F2(
+	function (toMsg, toResult) {
+		return A3(
+			_Http_expect,
+			'arraybuffer',
+			_Http_toDataView,
+			A2($elm$core$Basics$composeR, toResult, toMsg));
+	});
+var $elm$http$Http$expectWhatever = function (toMsg) {
+	return A2(
+		$elm$http$Http$expectBytesResponse,
+		toMsg,
+		$elm$http$Http$resolve(
+			function (_v0) {
+				return $elm$core$Result$Ok(0);
+			}));
 };
 var $elm$json$Json$Encode$list = F2(
 	function (func, entries) {
@@ -6627,7 +6627,7 @@ var $elm$core$List$filter = F2(
 	});
 var $author$project$App$filterItem = F2(
 	function (status, item) {
-		return _Utils_eq(item.B, status) ? true : false;
+		return _Utils_eq(item.C, status) ? true : false;
 	});
 var $elm$core$List$isEmpty = function (xs) {
 	if (!xs.b) {
@@ -6657,14 +6657,14 @@ var $author$project$App$mutationResponse = F2(
 		if (!result.$) {
 			return _Utils_Tuple2(
 				model,
-				$author$project$App$apiListShoppingItems(model.s.r));
+				$author$project$App$apiListShoppingItems(model.B.A));
 		} else {
 			var err = result.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						e: false,
+						d: false,
 						f: $author$project$App$errorToString(err)
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -6720,7 +6720,7 @@ var $author$project$App$toggleStatusString = function (status) {
 var $elm$core$String$trim = _String_trim;
 var $author$project$App$update = F2(
 	function (msg, model) {
-		if (model.e && $author$project$App$isInteraction(msg)) {
+		if (model.d && $author$project$App$isInteraction(msg)) {
 			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 		} else {
 			switch (msg.$) {
@@ -6728,7 +6728,7 @@ var $author$project$App$update = F2(
 					var url = msg.a;
 					var indexURL = _Utils_update(
 						url,
-						{cn: model.s.O + '/'});
+						{cn: model.B.O + '/'});
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				case 0:
 					var urlRequest = msg.a;
@@ -6750,13 +6750,13 @@ var $author$project$App$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{m: '', u: true, f: ''}),
+							{m: '', t: true, f: ''}),
 						$elm$core$Platform$Cmd$none);
 				case 4:
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{u: false}),
+							{t: false}),
 						$elm$core$Platform$Cmd$none);
 				case 3:
 					return $elm$core$String$isEmpty(
@@ -6767,10 +6767,10 @@ var $author$project$App$update = F2(
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{e: true, u: false, f: ''}),
+							{d: true, t: false, f: ''}),
 						A2(
 							$author$project$App$apiCreateShoppingItem,
-							model.s.r,
+							model.B.A,
 							$elm$core$String$trim(model.m)));
 				case 5:
 					var zzz = msg.a;
@@ -6786,7 +6786,7 @@ var $author$project$App$update = F2(
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{e: false, G: zzz.bE}),
+								{d: false, r: zzz.bE}),
 							$elm$core$Platform$Cmd$none);
 					} else {
 						var err = result.a;
@@ -6794,7 +6794,7 @@ var $author$project$App$update = F2(
 							_Utils_update(
 								model,
 								{
-									e: false,
+									d: false,
 									f: $author$project$App$errorToString(err)
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -6804,12 +6804,12 @@ var $author$project$App$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{e: true, f: ''}),
+							{d: true, f: ''}),
 						A3(
 							$author$project$App$apiUpdateShoppingItem,
-							model.s.r,
-							item.F,
-							$author$project$App$toggleStatusString(item.B)));
+							model.B.A,
+							item.G,
+							$author$project$App$toggleStatusString(item.C)));
 				case 8:
 					var result = msg.a;
 					return A2($author$project$App$mutationResponse, result, model);
@@ -6819,19 +6819,27 @@ var $author$project$App$update = F2(
 				case 10:
 					var result = msg.a;
 					if (!result.$) {
+						var item = result.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{m: ''}),
-							$author$project$App$apiListShoppingItems(model.s.r));
+								{
+									d: false,
+									m: '',
+									r: _Utils_ap(
+										model.r,
+										_List_fromArray(
+											[item]))
+								}),
+							$elm$core$Platform$Cmd$none);
 					} else {
 						var err = result.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									e: false,
-									u: true,
+									d: false,
+									t: true,
 									f: $author$project$App$errorToString(err)
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -6840,18 +6848,18 @@ var $author$project$App$update = F2(
 					var incartItems = A2(
 						$elm$core$List$filter,
 						$author$project$App$filterItem('in-cart'),
-						model.G);
+						model.r);
 					return $elm$core$List$isEmpty(incartItems) ? _Utils_Tuple2(model, $elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{e: true, f: ''}),
+							{d: true, f: ''}),
 						A2(
 							$author$project$App$apiDeleteShoppingItems,
-							model.s.r,
+							model.B.A,
 							A2(
 								$elm$core$List$map,
 								function ($) {
-									return $.F;
+									return $.G;
 								},
 								incartItems)));
 			}
@@ -7595,7 +7603,7 @@ var $aforemny$material_components_web_elm$Material$Dialog$Config = $elm$core$Bas
 var $aforemny$material_components_web_elm$Material$Dialog$config = {ay: _List_Nil, cc: true, ab: false, ap: $elm$core$Maybe$Nothing, a4: false, bf: true};
 var $aforemny$material_components_web_elm$Material$List$Item$config = {ay: _List_Nil, M: false, N: $elm$core$Maybe$Nothing, ag: false, a1: $elm$core$Maybe$Nothing, ar: false, cs: $elm$core$Maybe$Nothing, bl: $elm$core$Maybe$Nothing};
 var $aforemny$material_components_web_elm$Material$TextField$Config = $elm$core$Basics$identity;
-var $aforemny$material_components_web_elm$Material$TextField$config = {ay: _List_Nil, M: false, aI: false, ac: false, aR: $elm$core$Maybe$Nothing, bF: $elm$core$Maybe$Nothing, w: $elm$core$Maybe$Nothing, ai: $elm$core$Maybe$Nothing, y: $elm$core$Maybe$Nothing, ak: $elm$core$Maybe$Nothing, a$: $elm$core$Maybe$Nothing, a0: $elm$core$Maybe$Nothing, a3: $elm$core$Maybe$Nothing, a7: $elm$core$Maybe$Nothing, aq: $elm$core$Maybe$Nothing, a9: $elm$core$Maybe$Nothing, bd: false, R: $elm$core$Maybe$Nothing, bk: $elm$core$Maybe$Nothing, av: $elm$core$Maybe$Nothing, bp: $elm$core$Maybe$Nothing, bq: true, bZ: $elm$core$Maybe$Nothing};
+var $aforemny$material_components_web_elm$Material$TextField$config = {ay: _List_Nil, M: false, aI: false, ac: false, aR: $elm$core$Maybe$Nothing, bF: $elm$core$Maybe$Nothing, v: $elm$core$Maybe$Nothing, ai: $elm$core$Maybe$Nothing, x: $elm$core$Maybe$Nothing, ak: $elm$core$Maybe$Nothing, a$: $elm$core$Maybe$Nothing, a0: $elm$core$Maybe$Nothing, a3: $elm$core$Maybe$Nothing, a7: $elm$core$Maybe$Nothing, aq: $elm$core$Maybe$Nothing, a9: $elm$core$Maybe$Nothing, bd: false, R: $elm$core$Maybe$Nothing, bk: $elm$core$Maybe$Nothing, av: $elm$core$Maybe$Nothing, bp: $elm$core$Maybe$Nothing, bq: true, bZ: $elm$core$Maybe$Nothing};
 var $aforemny$material_components_web_elm$Material$Dialog$defaultAction = A2($elm$html$Html$Attributes$attribute, 'data-mdc-dialog-button-default', '');
 var $aforemny$material_components_web_elm$Material$TextField$disabledCs = function (_v0) {
 	var disabled = _v0.M;
@@ -7923,7 +7931,7 @@ var $aforemny$material_components_web_elm$Material$TextField$maxLengthProp = fun
 				A2($elm$core$Maybe$withDefault, -1, maxLength))));
 };
 var $aforemny$material_components_web_elm$Material$TextField$maxProp = function (_v0) {
-	var max = _v0.w;
+	var max = _v0.v;
 	return $elm$core$Maybe$Just(
 		A2(
 			$elm$html$Html$Attributes$property,
@@ -7944,7 +7952,7 @@ var $aforemny$material_components_web_elm$Material$TextField$minLengthProp = fun
 				A2($elm$core$Maybe$withDefault, -1, minLength))));
 };
 var $aforemny$material_components_web_elm$Material$TextField$minProp = function (_v0) {
-	var min = _v0.y;
+	var min = _v0.x;
 	return $elm$core$Maybe$Just(
 		A2(
 			$elm$html$Html$Attributes$property,
@@ -8389,7 +8397,7 @@ var $aforemny$material_components_web_elm$Material$List$Item$setOnClick = F2(
 			});
 	});
 var $author$project$App$singleShoppingItemRow = function (item) {
-	return (item.B === 'active') ? A2(
+	return (item.C === 'active') ? A2(
 		$aforemny$material_components_web_elm$Material$List$Item$listItem,
 		A2(
 			$aforemny$material_components_web_elm$Material$List$Item$setOnClick,
@@ -8401,7 +8409,7 @@ var $author$project$App$singleShoppingItemRow = function (item) {
 				$elm$html$Html$p,
 				_List_fromArray(
 					[
-						$elm$html$Html$Attributes$id(item.F)
+						$elm$html$Html$Attributes$id(item.G)
 					]),
 				_List_fromArray(
 					[
@@ -8425,7 +8433,7 @@ var $author$project$App$singleShoppingItemRow = function (item) {
 				$elm$html$Html$p,
 				_List_fromArray(
 					[
-						$elm$html$Html$Attributes$id(item.F)
+						$elm$html$Html$Attributes$id(item.G)
 					]),
 				_List_fromArray(
 					[
@@ -8672,7 +8680,7 @@ var $author$project$App$view = function (model) {
 				A2(
 					$aforemny$material_components_web_elm$Material$Dialog$setOnClose,
 					$author$project$App$Closed,
-					A2($aforemny$material_components_web_elm$Material$Dialog$setOpen, model.u, $aforemny$material_components_web_elm$Material$Dialog$config)),
+					A2($aforemny$material_components_web_elm$Material$Dialog$setOpen, model.t, $aforemny$material_components_web_elm$Material$Dialog$config)),
 				{
 					b3: _List_fromArray(
 						[
@@ -8684,7 +8692,7 @@ var $author$project$App$view = function (model) {
 									[$aforemny$material_components_web_elm$Material$Dialog$defaultAction]),
 								A2(
 									$aforemny$material_components_web_elm$Material$Button$setDisabled,
-									model.e || $elm$core$String$isEmpty(
+									model.d || $elm$core$String$isEmpty(
 										$elm$core$String$trim(model.m)),
 									A2($aforemny$material_components_web_elm$Material$Button$setOnClick, $author$project$App$Submitted, $aforemny$material_components_web_elm$Material$Button$config))),
 							'Submit')
@@ -8731,17 +8739,17 @@ var $author$project$App$view = function (model) {
 						$aforemny$material_components_web_elm$Material$Button$text,
 						A2(
 							$aforemny$material_components_web_elm$Material$Button$setDisabled,
-							model.e,
+							model.d,
 							A2($aforemny$material_components_web_elm$Material$Button$setOnClick, $author$project$App$Clicked, $aforemny$material_components_web_elm$Material$Button$config)),
 						'Add item'),
 						A2(
 						$aforemny$material_components_web_elm$Material$Button$text,
 						A2(
 							$aforemny$material_components_web_elm$Material$Button$setDisabled,
-							model.e || (!A2(
+							model.d || (!A2(
 								$elm$core$List$any,
 								$author$project$App$filterItem('in-cart'),
-								model.G)),
+								model.r)),
 							A2($aforemny$material_components_web_elm$Material$Button$setOnClick, $author$project$App$ClearClicked, $aforemny$material_components_web_elm$Material$Button$config)),
 						'Clear in-cart items'),
 						A2(
@@ -8754,7 +8762,7 @@ var $author$project$App$view = function (model) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								model.e ? 'Saving / loading…' : '')
+								model.d ? 'Saving / loading…' : '')
 							])),
 						A2(
 						$elm$html$Html$p,
@@ -8793,7 +8801,7 @@ var $author$project$App$view = function (model) {
 															$elm$html$Html$text('Shopping Items')
 														]))
 												])),
-										A2($elm$core$List$map, $author$project$App$singleShoppingItemRow, model.G))
+										A2($elm$core$List$map, $author$project$App$singleShoppingItemRow, model.r))
 									]))
 							]))
 					]))
@@ -8811,7 +8819,7 @@ _Platform_export({'App':{'init':$author$project$App$main(
 				$elm$json$Json$Decode$andThen,
 				function (ingressPath) {
 					return $elm$json$Json$Decode$succeed(
-						{O: ingressPath, r: serverEndpoint});
+						{O: ingressPath, A: serverEndpoint});
 				},
 				A2($elm$json$Json$Decode$field, 'ingressPath', $elm$json$Json$Decode$string));
 		},

@@ -97,7 +97,7 @@ type Msg
     | SingleItemClicked ShoppingItem
     | ToggleShoppingItem (Result Http.Error ())
     | DeleteShoppingItemResponse (Result Http.Error ())
-    | CreateShoppingItemResponse (Result Http.Error ())
+    | CreateShoppingItemResponse (Result Http.Error ShoppingItem)
     | ClearClicked
 
 
@@ -162,8 +162,14 @@ update msg model =
 
             CreateShoppingItemResponse result ->
                 case result of
-                    Ok _ ->
-                        ( { model | dialogItem = "" }, apiListShoppingItems model.serverSettings.serverEndpoint )
+                    Ok item ->
+                        ( { model
+                            | dialogItem = ""
+                            , busy = False
+                            , shoppingItems = model.shoppingItems ++ [ item ]
+                          }
+                        , Cmd.none
+                        )
 
                     Err err ->
                         ( { model | busy = False, dialogOpen = True, error = errorToString err }, Cmd.none )
@@ -404,7 +410,7 @@ apiCreateShoppingItem mgrURL name =
         , headers = []
         , timeout = Nothing
         , tracker = Nothing
-        , expect = Http.expectWhatever CreateShoppingItemResponse
+        , expect = Http.expectJson CreateShoppingItemResponse shoppingItemDecoder
         }
 
 

@@ -85,6 +85,42 @@ func TestAddRejectsEmptyOrInvalidName(t *testing.T) {
 	}
 }
 
+func TestAddReturnsSavedItem(t *testing.T) {
+	server := &testDatastore{}
+	client := datastoreForTest(t, server)
+	w := httptest.NewRecorder()
+	AddShoppingItem{Logger: logrus.New(), Datastore: *client, EntityTable: entityTable}.ServeHTTP(w,
+		httptest.NewRequest("POST", "/", strings.NewReader(`{"name":"  Milk  "}`)))
+	if w.Code != 201 || w.Header().Get("Content-Type") != "application/json" {
+		t.Fatalf("unexpected response: status %d, headers %v, body %s", w.Code, w.Header(), w.Body)
+	}
+	var item ShoppingItem
+	if err := json.Unmarshal(w.Body.Bytes(), &item); err != nil {
+		t.Fatal(err)
+	}
+	if item.ID == nil || item.ID.Kind != entityTable || item.ID.Name == "" || item.Name != "Milk" || item.Status != active || item.Created.IsZero() {
+		t.Fatalf("unexpected saved item: %+v", item)
+	}
+	if len(server.commits) != 1 || len(server.commits[0].Mutations) != 1 {
+		t.Fatalf("expected one saved item, got %v", server.commits)
+	}
+	saved := server.commits[0].Mutations[0].GetUpsert()
+	if saved.GetKey().GetPath()[0].GetName() != item.ID.Name || saved.Properties["Name"].GetStringValue() != item.Name || saved.Properties["Status"].GetStringValue() != string(item.Status) || !saved.Properties["Created"].GetTimestampValue().AsTime().Equal(item.Created) {
+		t.Fatalf("response does not match saved entity: %s", w.Body)
+	}
+}
+
+func TestAddReportsFailedSave(t *testing.T) {
+	server := &testDatastore{commitError: grpcstatus.Error(codes.PermissionDenied, "rejected")}
+	client := datastoreForTest(t, server)
+	w := httptest.NewRecorder()
+	AddShoppingItem{Logger: logrus.New(), Datastore: *client, EntityTable: entityTable}.ServeHTTP(w,
+		httptest.NewRequest("POST", "/", strings.NewReader(`{"name":"Milk"}`)))
+	if w.Code < 400 {
+		t.Fatalf("failed save returned success: %d: %s", w.Code, w.Body)
+	}
+}
+
 func TestBulkDeleteCommitsTogetherEvenAfterRefresh(t *testing.T) {
 	server := &testDatastore{}
 	client := datastoreForTest(t, server)
